@@ -179,7 +179,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <img class="poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-12.b64" alt="">
   <div class="hero-in">
     <div class="wrap">
-      <span class="kicker">الخرطوم — شرق النيل · جميع ولايات السودان</span>
+      <span class="kicker">الخرطوم · جميع ولايات السودان</span>
       <h1>نبني <span class="swipe">واجهات</span> تليق بالمدينة</h1>
       <p>تصميم وحساب كميات، هيكل خرساني، تشطيبات وتسليم مفتاح — بمسؤولية واحدة من أول مخطط لآخر مفتاح.</p>
       <div class="cta-row">
@@ -225,7 +225,8 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <div class="fld"><label for="h-floors">عدد الطوابق</label>
         <select id="h-floors"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
       <div class="fld"><label for="h-cols">عدد الأعمدة</label><input id="h-cols" type="number" min="0" step="1" placeholder="12" inputmode="numeric"></div>
-      <div class="total"><b>تقدير أولي</b><output id="h-out">—</output></div>
+      <p class="note" id="h-prompt" role="status">أدخل المساحة لعرض التفصيل</p>
+      <div class="total" id="h-breakdown" hidden><b>تقدير أولي</b><output id="h-out" aria-live="polite"></output></div>
       <p class="note">حساب تقديري فقط. السعر النهائي بعد المعاينة وحصر الكميات.</p>
       <a class="btn btn-b" href="calculator.html" style="margin-top:10px">افتح الحاسبة الكاملة</a>
     </div>
@@ -240,7 +241,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <p class="lead">نبني الغد برؤية هندسية متكاملة: تصميم، حصر كميات، تنفيذ، وإشراف على كل مرحلة. نعمل في الخرطوم وفي جميع ولايات السودان بحسب حجم المشروع.</p>
       <div class="chips"><a href="about.html">من نحن</a><a href="projects.html">أعمالنا</a></div>
     </div>
-    <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-16.b64" alt="استقبال مقر الشركة" loading="lazy"></figure>
+    <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-39.b64" alt="اجتماع لمراجعة المخططات في مكتب الشركة" loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain"></figure>
   </div>
 </section>
 
@@ -289,12 +290,12 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 
 <section class="sec sec--paper">
   <div class="wrap">
-    <span class="kick">أخبار</span>
-    <h2 class="t">آخر المستجدات</h2>
+    <span class="kick">مقالات</span>
+    <h2 class="t">ملاحظات هندسية قبل ما تبدأ</h2>
     <div class="grid g3">
-      <a class="card" href="news-1.html"><h3><span class="ph">عنوان الخبر الأول</span></h3><p><span class="ph">التاريخ</span></p></a>
-      <a class="card" href="news-2.html"><h3><span class="ph">عنوان الخبر الثاني</span></h3><p><span class="ph">التاريخ</span></p></a>
-      <a class="card" href="news-3.html"><h3><span class="ph">عنوان الخبر الثالث</span></h3><p><span class="ph">التاريخ</span></p></a>
+      <a class="card" href="news-1.html"><h3>العقد وحصر الكميات</h3><p>راجع النطاق والكميات قبل التوقيع.</p></a>
+      <a class="card" href="news-2.html"><h3>شنو يعني تسليم مفتاح؟</h3><p>حدّد شنو داخل في الاتفاق وشنو خارجه.</p></a>
+      <a class="card" href="news-3.html"><h3>متى يكون الجبس مفيد؟</h3><p>راجع الإضاءة، الخدمات، وارتفاع السقف.</p></a>
     </div>
   </div>
 </section>
