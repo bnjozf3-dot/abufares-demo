@@ -1,239 +1,121 @@
-(function(){var els=document.querySelectorAll('img[data-b64]');for(var i=0;i<els.length;i++){(function(el){var f=el.getAttribute('data-b64');fetch(f).then(function(r){return r.text()}).then(function(t){el.src='data:image/jpeg;base64,'+t.replace(/\s/g,'')}).catch(function(){})})(els[i])}})();
-/* Abu Fares demo site — interactions */
+/* ====== price table (demo values — replace with the company's real rates) ====== */
+const PRICE = {
+  currency: "ج.س",
+  perM2: { 1: 95000, 2: 105000, 3: 115000, 4: 125000, 5: 135000, 6: 145000, 7: 155000 },
+  perColumn: 180000,
+  demo: true
+};
+
+const fmt = n => new Intl.NumberFormat("en-US").format(Math.round(n));
+const CUR = n => fmt(n) + " " + PRICE.currency;
+
+function calc(area, floors, cols) {
+  if (!(area > 0) || !(floors >= 1)) return null;
+  let build = 0;
+  for (let f = 1; f <= floors; f++) build += area * (PRICE.perM2[f] || PRICE.perM2[7]);
+  const columns = (cols > 0 ? cols : 0) * PRICE.perColumn * floors;
+  return { areaTotal: area * floors, build, columns, total: build + columns, floors };
+}
+
+function wire(ids) {
+  const a = document.getElementById(ids.area);
+  const f = document.getElementById(ids.floors);
+  const c = document.getElementById(ids.cols);
+  const out = document.getElementById(ids.out);
+  if (!a || !f || !out) return;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const run = () => {
+    const r = calc(parseFloat(a.value), parseInt(f.value, 10), parseInt(c && c.value, 10) || 0);
+    if (!r) { out.textContent = "—"; ["b-area", "b-build", "b-cols", "b-floors"].forEach(i => set(i, "—")); return; }
+    out.textContent = CUR(r.total);
+    set("b-area", fmt(r.areaTotal) + " م²");
+    set("b-build", CUR(r.build));
+    set("b-cols", c && c.value ? CUR(r.columns) : "—");
+    set("b-floors", r.floors + (r.floors === 1 ? " دور" : " أدوار"));
+  };
+  [a, f, c].forEach(el => el && el.addEventListener("input", run));
+  f && f.addEventListener("change", run);
+  run();
+
+  const rates = document.getElementById("rates");
+  if (rates && !rates.dataset.done) {
+    rates.dataset.done = "1";
+    rates.innerHTML = Object.keys(PRICE.perM2)
+      .map(k => '<tr><td>الدور ' + k + "</td><td>" + CUR(PRICE.perM2[k]) + " / م²</td></tr>")
+      .join("") + '<tr><td>العمود (لكل دور)</td><td>' + CUR(PRICE.perColumn) + "</td></tr>";
+  }
+}
+wire({ area: "h-area", floors: "h-floors", cols: "h-cols", out: "h-out" });
+wire({ area: "area", floors: "floors", cols: "cols", out: "out" });
+
+/* ====== drawer ====== */
 (function () {
-  "use strict";
-
-  /* header solid on scroll */
-  var hdr = document.querySelector(".hdr");
-  function onScroll() {
-    if (!hdr) return;
-    if (window.scrollY > 24) hdr.classList.add("solid");
-    else hdr.classList.remove("solid");
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* mobile drawer */
-  var burger = document.querySelector(".burger");
-  var drawer = document.querySelector(".drawer");
-  if (burger && drawer) {
-    var open = function () {
-      drawer.classList.add("open");
-      document.body.style.overflow = "hidden";
-      burger.setAttribute("aria-expanded", "true");
-    };
-    var close = function () {
-      drawer.classList.remove("open");
-      document.body.style.overflow = "";
-      burger.setAttribute("aria-expanded", "false");
-    };
-    burger.addEventListener("click", open);
-    drawer.querySelectorAll(".x, a").forEach(function (el) {
-      el.addEventListener("click", close);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") close();
-    });
-  }
-
-  /* hero video (base64 -> blob, autoplay muted) */
-  (function () {
-    var v = document.querySelector(".hero .hero-video");
-    var hero = document.querySelector(".hero");
-    if (!v || !hero) return;
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return;
-    Promise.all([1, 2, 3, 4].map(function (k) {
-      return fetch("hero-vid-" + k + ".b64").then(function (r) { return r.ok ? r.text() : ""; });
-    })).then(function (parts) {
-      var t = parts.join("");
-      t = (t || "").replace(/\s+/g, "");
-      if (!t) return;
-      var bin = atob(t), n = bin.length, u = new Uint8Array(n);
-      for (var i = 0; i < n; i++) u[i] = bin.charCodeAt(i);
-      var url = URL.createObjectURL(new Blob([u], { type: "video/mp4" }));
-      v.addEventListener("playing", function () {
-        v.classList.add("ready");
-        hero.classList.add("playing");
-      }, { once: true });
-      v.src = url;
-      var pr = v.play();
-      if (pr && pr.catch) pr.catch(function () {});
-    }).catch(function () {});
-  })();
-
-  /* hero slideshow */
-  var slides = document.querySelectorAll(".hero .slides img");
-  if (slides.length > 1 && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
-    var dots = document.querySelectorAll(".dots button");
-    var i = 0;
-    var timer = null;
-    var show = function (n) {
-      slides.forEach(function (img, k) {
-        img.classList.toggle("on", k === n);
-      });
-      dots.forEach(function (d, k) {
-        d.classList.toggle("on", k === n);
-        d.setAttribute("aria-current", k === n ? "true" : "false");
-      });
-      i = n;
-    };
-    var start = function () {
-      stop();
-      timer = setInterval(function () {
-        show((i + 1) % slides.length);
-      }, 5200);
-    };
-    var stop = function () {
-      if (timer) clearInterval(timer);
-      timer = null;
-    };
-    show(0);
-    start();
-    dots.forEach(function (d, k) {
-      d.addEventListener("click", function () {
-        show(k);
-        start();
-      });
-    });
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop();
-      else start();
-    });
-    /* pause when hero scrolled away */
-    var hero = document.querySelector(".hero");
-    if (hero && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) start();
-          else stop();
-        });
-      }, { threshold: 0.12 }).observe(hero);
-    }
-  }
-
-  /* ---------- estimator ---------- */
-  var est = document.querySelector("[data-est]");
-  if (est) {
-    var state = { floors: 2, cols: 12 };
-    var floorBtns = est.querySelectorAll("[data-floors] .chip");
-    var colOut = est.querySelector("[data-col-out]");
-    var bar = est.querySelector("[data-bar]");
-    var tier = est.querySelector("[data-tier]");
-    var totalOut = est.querySelector("[data-total]");
-    var scoreOut = est.querySelector("[data-score]");
-    var cta = est.querySelector("[data-est-cta]");
-    var MAXC = 40;
-    var MINC = 6;
-
-    function tierFor(p) {
-      if (p < 22) return "نطاق محدود — مبنى سكني بسيط";
-      if (p < 45) return "نطاق متوسط — مبنى سكني متعدد الأدوار";
-      if (p < 72) return "نطاق كثيف — هيكل متعدد الأدوار بأعمدة كثيرة";
-      return "نطاق مكثّف — يحتاج جدولاً زمنياً للمراحل";
-    }
-
-    function paint() {
-      var total = state.floors * state.cols;
-      var pct = Math.round((total / (7 * MAXC)) * 100);
-      if (colOut) colOut.textContent = state.cols;
-      if (totalOut) totalOut.textContent = total;
-      if (scoreOut) scoreOut.textContent = pct + "%";
-      if (bar) bar.style.transform = "scaleX(" + Math.max(0.04, pct / 100) + ")";
-      if (tier) tier.textContent = tierFor(pct);
-      floorBtns.forEach(function (b) {
-        b.setAttribute("aria-pressed", String(Number(b.dataset.f) === state.floors));
-      });
-      if (cta) {
-        cta.href = "contact.html?floors=" + state.floors + "&cols=" + state.cols;
-      }
-    }
-
-    floorBtns.forEach(function (b) {
-      b.addEventListener("click", function () {
-        state.floors = Number(b.dataset.f);
-        paint();
-      });
-    });
-    est.querySelectorAll("[data-step]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var d = Number(b.dataset.step);
-        state.cols = Math.min(MAXC, Math.max(MINC, state.cols + d));
-        paint();
-      });
-    });
-    paint();
-
-    /* prefill from query string (coming from contact CTA) */
-    var q = new URLSearchParams(location.search);
-    if (q.get("floors")) state.floors = Math.min(7, Math.max(1, Number(q.get("floors")) || 1));
-    if (q.get("cols")) state.cols = Math.min(MAXC, Math.max(MINC, Number(q.get("cols")) || 12));
-    paint();
-  }
-
-  /* ---------- forms ---------- */
-  document.querySelectorAll("form[data-demo]").forEach(function (f) {
-    f.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var name = f.querySelector("[name=name]");
-      var phone = f.querySelector("[name=phone]");
-      if (name && !name.value.trim()) {
-        name.focus();
-        name.style.borderColor = "#c0392b";
-        return;
-      }
-      if (phone && !phone.value.trim()) {
-        phone.focus();
-        phone.style.borderColor = "#c0392b";
-        return;
-      }
-      var ok = f.parentNode.querySelector(".ok");
-      if (ok) {
-        var t = ok.querySelector("[data-ok-name]");
-        if (t) t.textContent = name ? name.value.trim() : "";
-        ok.classList.add("show");
-        ok.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      f.reset();
-    });
-    f.addEventListener("input", function (e) {
-      if (e.target.style) e.target.style.borderColor = "";
-    });
-  });
-
-  /* prefilled estimator values into the contact form */
-  var note = document.querySelector("[data-est-prefill]");
-  if (note) {
-    var p = new URLSearchParams(location.search);
-    if (p.get("floors") && p.get("cols")) {
-      note.textContent =
-        "اختيارك من الحاسبة: " +
-        p.get("floors") +
-        " أدوار × " +
-        p.get("cols") +
-        " عموداً في الدور";
-      note.hidden = false;
-      var want = document.querySelector("[name=want]");
-      if (want && !want.value) want.value = "مبنى كامل — تصميم وتنفيذ";
-    }
-  }
-
-  /* year */
-  document.querySelectorAll("[data-year]").forEach(function (el) {
-    el.textContent = String(new Date().getFullYear());
-  });
+  const b = document.getElementById("burger");
+  const d = document.getElementById("drawer");
+  const x = document.getElementById("dclose");
+  if (b && d) b.addEventListener("click", () => d.classList.add("open"));
+  if (x && d) x.addEventListener("click", () => d.classList.remove("open"));
+  if (d) d.addEventListener("click", e => { if (e.target === d) d.classList.remove("open"); });
 })();
 
-/* projects tabs */
-(function(){
-  document.querySelectorAll('[data-proj-tabs]').forEach(function(root){
-    var tabs = root.querySelectorAll('.proj-tab');
-    var cards = root.querySelectorAll('.proj-card');
-    function show(k){
-      tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.pt === k)); });
-      cards.forEach(function(c){ c.classList.toggle('is-on', c.dataset.tab === k); });
-    }
-    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.pt); }); });
-    show('uc');
+/* ====== forms (client-side only, saved locally for the demo) ====== */
+function wireForm(id, errId, okId, fields, kind) {
+  const f = document.getElementById(id);
+  if (!f) return;
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = {};
+    let bad = false;
+    fields.forEach(k => {
+      const el = document.getElementById(k);
+      const v = el ? el.value.trim() : "";
+      data[k] = v;
+      if (!v) { bad = true; el && el.classList.add("bad"); }
+      else el && el.classList.remove("bad");
+    });
+    const err = document.getElementById(errId);
+    const ok = document.getElementById(okId);
+    if (bad) { err.style.display = "block"; ok.style.display = "none"; return; }
+    err.style.display = "none";
+    const all = JSON.parse(localStorage.getItem("abufaris_forms") || "[]");
+    all.push({ kind, at: new Date().toISOString(), data });
+    localStorage.setItem("abufaris_forms", JSON.stringify(all));
+    f.querySelectorAll("input,textarea").forEach(el => { el.value = ""; });
+    ok.style.display = "block";
+    ok.textContent = "تم استلام الطلب — محفوظ في هذه النسخة التجريبية (" + all.length + " طلب).";
+  });
+}
+wireForm("f1", "e1", "o1", ["n1", "p1", "l1", "w1"], "contact");
+wireForm("f2", "e2", "o2", ["p2", "a2", "c2"], "exec");
+wireForm("f3", "e3", "o3", ["p3", "ad3", "l3"], "finish");
+
+/* ====== hero video from base64 parts ====== */
+(function () {
+  const v = document.getElementById("heroVid");
+  if (!v) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const parts = [1, 2, 3, 4];
+  Promise.all(parts.map(n => fetch("hero-vid-" + n + ".b64").then(r => r.text()).catch(() => "")))
+    .then(txts => {
+      const s = txts.join("");
+      if (!s) return;
+      const bin = atob(s);
+      const buf = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([buf], { type: "video/mp4" }));
+      v.src = url;
+      v.addEventListener("canplay", () => { v.classList.add("ready"); const p = v.play(); if (p) p.catch(() => {}); });
+    })
+    .catch(() => {});
+})();
+
+/* ====== hydrate base64 images ====== */
+(function () {
+  document.querySelectorAll('img[data-b64]').forEach(function (img) {
+    var f = img.getAttribute('data-b64');
+    fetch(f).then(function (r) { return r.text(); }).then(function (t) {
+      img.src = 'data:image/jpeg;base64,' + t.trim();
+      img.removeAttribute('data-b64');
+    }).catch(function () {});
   });
 })();
