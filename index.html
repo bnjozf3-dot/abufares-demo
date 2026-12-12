@@ -67,6 +67,7 @@
       <a class="btn btn-y" href="structure.html">شاهد نموذج المرحلة الإنشائية</a>
       <a class="btn btn-o" href="estimator.html">احسب نطاق مشروعك</a>
     </div>
+    <p class="hero-call">اتصال مباشر <a href="tel:+249912789131">0912 789 131</a> <span>·</span> <a href="https://wa.me/249912789131">واتساب</a></p>
     <div class="hero-facts">
       <div><b>4 مراحل</b><span>من التصميم للتسليم</span></div>
       <div><b>حتى 7 أدوار</b><span>أعلى ما نفّذناه</span></div>
@@ -83,6 +84,41 @@
   </div>
 </section>
 <div class="ticks" aria-hidden="true"></div>
+
+<!-- ============ QUICK QUOTE ============ -->
+<section class="sec sec--quote" id="quote">
+  <div class="wrap">
+    <div class="quote-card">
+      <div class="quote-head">
+        <div class="kicker">طلب عرض سعر</div>
+        <h2>أربع معلومات ونبدأ</h2>
+        <p>اسمك، رقمك، مكان الأرض، ونوع العمل المطلوب. بعدها نحدد موعد معاينة، ثم نرجع لك بتصور ونطاق سعر واضح.</p>
+        <p class="quote-call">أو تواصل مباشرة: <a href="tel:+249912789131">0912 789 131</a> · <a href="https://wa.me/249912789131">واتساب</a></p>
+      </div>
+      <form class="form" data-demo novalidate>
+        <div class="f-row two">
+          <div class="fld"><label for="q-name">الاسم</label><input id="q-name" name="name" type="text" autocomplete="name" placeholder="الاسم الكامل" required></div>
+          <div class="fld"><label for="q-phone">الهاتف / واتساب</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XXXXXXXX" required></div>
+        </div>
+        <div class="fld"><label for="q-site">موقع الموقع (الحي / المدينة)</label><input id="q-site" name="site" type="text" placeholder="مثال: كافوري — الخرطوم"></div>
+        <div class="fld"><label for="q-want">ما تحتاجه</label>
+          <select id="q-want" name="want">
+            <option>مبنى كامل — تصميم وتنفيذ</option>
+            <option>تصميم معماري وحصر كميات</option>
+            <option>أعمال خرسانية وإنشائية</option>
+            <option>إدارة تنفيذ وإشراف</option>
+            <option>تصميم داخلي وتشطيب</option>
+            <option>غير محدد — أحتاج استشارة</option>
+          </select>
+        </div>
+        <button class="btn btn-b" type="submit">أرسل الطلب</button>
+        <p class="form-note">نسخة تجريبية للعرض: النموذج لا يُرسل بيانات فعلياً حتى يتم ربطه ببريد الشركة أو واتساب.</p>
+      </form>
+      <div class="ok">تم استلام الطلب باسم <span data-ok-name></span>.<small>نسخة تجريبية: لم تُرسل أي بيانات.</small></div>
+    </div>
+  </div>
+</section>
+
 
 <!-- ============ PROFILE 1 ============ -->
 <section class="sec sec--paper">
@@ -352,6 +388,7 @@
       <div style="display:grid;gap:8px;margin-top:18px">
         <a class="cline" href="tel:+249912789131"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.4 20 4 13.6 4 5.6c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.9 1.7z"/></svg><span>هاتف<small dir="ltr">0912 789 131 · 0922 390 460</small></span></a>
         <a class="cline" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3V5zm2 2v.4l7 4.6 7-4.6V7H5zm0 2.9V17h14V9.9l-7 4.6-7-4.6z"/></svg><span>البريد<small><span class="ph">info@example.com</span></small></span></a>
+        <div class="cline cline--static"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5h-2v6l5 3 1-1.7-4-2.3V7z"/></svg><span>ساعات العمل<small><span class="ph">تُضاف من الشركة</span></small></span></div>
       </div>
     </div>
     <div class="frame">
@@ -372,6 +409,10 @@
   </div>
 </footer>
 
+<div class="callbar" aria-label="تواصل سريع">
+  <a class="cb cb--call" href="tel:+249912789131"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V19c0 .6-.4 1-1 1C10.4 20 4 13.6 4 5.6c0-.6.4-1 1-1h3.1c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-1.9 1.7z"/></svg>اتصل الآن</a>
+  <a class="cb cb--wa" href="https://wa.me/249912789131"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 016.9 12l.7 1.2-1.2-.3A8 8 0 1112 4zm-3 4c-.3 0-.6.1-.8.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.7 2.9.6.4 0 1.3-.5 1.5-1.1.2-.6.2-1 .1-1.1-.1-.1-.3-.2-.6-.3l-1.4-.7c-.2-.1-.4-.1-.5.1l-.7.8c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.4c-.2-.4-.3-.4-.5-.4h-.5z"/></svg>واتساب</a>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
