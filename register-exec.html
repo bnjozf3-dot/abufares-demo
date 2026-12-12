@@ -129,6 +129,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 .total{background:var(--blue);color:#fff;border-radius:var(--r);padding:16px;margin-top:6px}
 .total b{display:block;font-size:12.5px;letter-spacing:.1em;opacity:.85}
 .total output{font-size:clamp(1.5rem,7vw,2.2rem);font-weight:900;color:var(--yellow);display:block;line-height:1.2}
+.estimate-note{background:var(--yellow-s);color:var(--ink);border-radius:10px;padding:9px 11px;margin:8px 0 0;font-weight:900;font-size:14.5px}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px}
 .brk{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:13.5px}
 .brk td{padding:9px 4px;border-bottom:1px dashed rgba(12,23,48,.16);vertical-align:top}
@@ -178,18 +179,23 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <div class="wrap">
     <span class="kick">تسجيل</span>
     <h1>تسجيل تنفيذ مشروع</h1>
-    <p>رقم التليفون، المساحة، الطابق، وعدد الأعمدة.</p>
+    <p>رقم التليفون، المساحة، عدد الطوابق، وعدد الأعمدة.</p>
   </div>
 </section>
 <section class="sec sec--paper"><div class="wrap">
   <form class="calc" id="f2" novalidate>
     <div class="fld"><label for="p2">رقم التليفون / واتساب</label><input id="p2" type="tel" required inputmode="tel" dir="ltr"></div>
-    <div class="fld"><label for="a2">المساحة (م²)</label><input id="a2" type="number" required inputmode="numeric"></div>
-    <div class="fld"><label for="fl2">الطابق</label><select id="fl2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
-    <div class="fld"><label for="c2">عدد الأعمدة</label><input id="c2" type="number" required inputmode="numeric"></div>
-    <p class="err" id="e2">راجع الحقول المطلوبة.</p>
-    <button class="btn btn-b" type="submit">تسجيل</button>
-    <p class="ok" id="o2">تم تسجيل طلب التنفيذ.</p>
+    <div class="fld"><label for="a2">المساحة (م²)</label><input id="a2" type="number" min="0.01" step="any" required inputmode="decimal"></div>
+    <div class="fld"><label for="fl2">عدد الطوابق</label><select id="fl2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    <div class="fld"><label for="c2">عدد الأعمدة</label><input id="c2" type="number" min="0" step="1" required inputmode="numeric"></div>
+    
+    <p class="err" id="e2" role="alert">راجع الحقول المطلوبة والقيم المدخلة.</p>
+    <button class="btn btn-b" type="submit" disabled>افتح الطلب في واتساب</button>
+    <div id="o2" class="ok" hidden style="margin-top:12px" role="status">
+      بيتبعت على واتساب الشركة — كمّل الإرسال هناك
+      <br><a data-wa-reopen target="_blank" rel="noopener noreferrer" style="text-decoration:underline">افتح الرسالة في واتساب مرة تانية</a>
+    </div>
+    <p class="note">لو واتساب ما فتح، اتصل على <a href="tel:+249912789131"><span class="num" dir="ltr">0912 789 131</span></a> أو <a href="tel:+249922390460"><span class="num" dir="ltr">0922 390 460</span></a>.</p>
   </form>
 </div></section>
 <section class="cstrip">
@@ -232,6 +238,6 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <a class="c1" href="tel:+249912789131">☎ اتصل الآن</a>
   <a class="c2" href="https://wa.me/249912789131">واتساب</a>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=wa1"></script>
 </body>
 </html>
