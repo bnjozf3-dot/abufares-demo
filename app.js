@@ -96,7 +96,7 @@ function wireForm(number, title, fields) {
     status.hidden = Boolean(firstInvalid);
     status.style.display = firstInvalid ? "none" : "block";
     if (firstInvalid) { firstInvalid.focus(); return; }
-    const url = "https://wa.me/249912789131?text=" + encodeURIComponent(lines.join("\n"));
+    const url = "https://wa.me/249922390460?text=" + encodeURIComponent(lines.join("\n"));
     reopen.href = url;
     window.open(url, "_blank", "noopener,noreferrer");
     status.scrollIntoView({block:"center"});
