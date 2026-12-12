@@ -37,13 +37,17 @@ a{color:inherit;text-decoration:none}
 .dpanel a:active,.dpanel a:hover{background:rgba(255,255,255,.1)}
 .dclose{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;float:left}
 /* hero */
-.hero{position:relative;background:var(--blue-d);color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
+.identity-sign{width:100%;height:auto;display:block;border-radius:16px}
+.identity-date{color:var(--yellow);font-weight:900;margin:10px 0 2px}
+.hero{isolation:isolate;position:relative;background:var(--blue-d);color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,20,52,.62) 0%,rgba(8,20,52,.35) 38%,rgba(8,20,52,.86) 100%)}
-.hero-in{position:relative;z-index:2;padding:26px 0 22px;width:100%}
+.hero video{z-index:1;opacity:0}
+.hero video.ready{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,20,52,.03) 0%,rgba(8,20,52,.08) 22%,rgba(8,20,52,.63) 46%,rgba(8,20,52,.92) 100%)}
+.hero-in{position:relative;z-index:3;padding:26px 0 22px;width:100%}
 .hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;background:rgba(255,226,122,.18);border:1px solid rgba(255,226,122,.5);color:var(--yellow);padding:6px 12px;border-radius:999px}
-.hero h1{font-size:clamp(1.9rem,8.4vw,3.6rem);line-height:1.14;margin:14px 0 10px;font-weight:900;letter-spacing:-.01em}
-.hero h1 .swipe{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 92%,transparent 92%);color:#fff;padding:0 4px}
+.hero .hero-headline{font-size:clamp(1.9rem,8.4vw,3.6rem);line-height:1.14;margin:14px 0 10px;font-weight:900;letter-spacing:-.01em}
+.hero .hero-headline .swipe{background:var(--yellow);color:var(--ink);border-radius:5px;padding:0 6px}
 .hero p{margin:0 0 18px;font-size:15.5px;max-width:34ch;color:#e8eeff}
 .cta-row{display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:900;font-size:15px;border:0;cursor:pointer}
@@ -160,7 +164,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <button class="dclose" id="dclose" aria-label="إغلاق">✕</button>
     <div style="clear:both"></div>
     <a href="index.html" style="font-weight:900">الرئيسية</a>
-    <h4>الأقسام</h4><a href="dept-arch.html">القسم المعماري</a><a href="dept-struct.html">القسم الإنشائي وإدارة المشاريع</a><a href="dept-interior.html">قسم التصميم الداخلي والتشطيبات</a><a href="dept-procure.html">قسم المشتريات والكميات</a>
+    <h4 data-dept-nav>الأقسام</h4><a href="dept-struct.html">أعمال البناء والتنفيذ</a><a href="dept-arch.html">التصميم المعماري والانشائي</a><a href="dept-renovation.html">ترميم وصيانة المنازل</a><a href="dept-interior.html">أعمال الديكور والواجهات</a><a href="dept-facilities.html">صيانة المباني والمرافق</a>
     <h4>المراحل</h4><a href="stage-1.html">1. التصميم وحساب الكميات</a><a href="stage-2.html">2. الهيكل الخرساني</a><a href="stage-3.html">3. التشطيبات</a><a href="stage-4.html">4. التسليم المفتاح</a>
     <h4>المشاريع والمناطق</h4><a href="projects.html">كل المشاريع</a><a href="area-kafouri.html">كافوري</a><a href="area-sharq.html">شرق النيل</a><a href="area-azhari.html">الأزهري</a><a href="area-omdurman.html">أم درمان</a><a href="area-thawrat.html">الثورات</a><a href="area-abusad.html">أبو سعد</a>
     <h4>المعرض</h4><a href="gallery-facades.html">الواجهات</a><a href="gallery-gypsum.html">أعمال الجبس</a><a href="gallery-structural.html">الأعمال الإنشائية</a><a href="gallery-finishes.html">التشطيبات</a>
@@ -187,7 +191,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 </section>
 <section class="sec prof-2"><div class="wrap">
   <h2 class="t">كيف نعمل</h2>
-  <p class="lead">مقايسة مكتوبة، جدول زمني معلن، إشراف على كل مرحلة، وتسليم مفتاح.</p>
+  <p class="lead">كل مشروع يحمل رؤية جديدة. لأننا في شركة أبوفارس الهندسية لا نُشيّد جدراناً فقط، بل نصنع أفكاراً تتحول إلى واقع حقيقي. نحن نؤمن أن كل مشروع هو فرصة لرؤية مبتكرة وبداية مختلفة.</p><p class="lead">من التخطيط إلى التنفيذ، نرافقك خطوة بخطوة.</p>
   <div class="chips"><a href="about.html" style="border-color:var(--blue-d);color:var(--blue-d)">التعريف الأول</a></div>
 </div></section>
 <section class="cstrip">
@@ -196,7 +200,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <div class="row">
       <a href="tel:+249922390460">☎ <span class="num" dir="ltr">0922 390 460</span></a>
       <span class="secondary-contact">احتياطي: <span class="num" dir="ltr">0912 789 131</span></span>
-      <a class="wa2" href="https://wa.me/249922390460">واتساب</a>
+      <a class="wa2" href="https://wa.me/249922390460"><span>واتساب</span> <span class="num" dir="ltr">0922 390 460</span></a>
       <span class="soon">البريد الإلكتروني — قريباً</span>
       <a href="contact.html">أرسل تفاصيل موقعك</a>
     </div>
@@ -216,6 +220,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <a href="careers.html">الوظائف</a>
       <a href="news.html">مقالات</a>
     </div>
+    <nav class="fnav" data-dept-footer aria-label="أقسام الشركة"><a href="dept-struct.html">أعمال البناء والتنفيذ</a><a href="dept-arch.html">التصميم المعماري والانشائي</a><a href="dept-renovation.html">ترميم وصيانة المنازل</a><a href="dept-interior.html">أعمال الديكور والواجهات</a><a href="dept-facilities.html">صيانة المباني والمرافق</a></nav>
     <p style="margin:0 0 8px"><span class="soon">العنوان — قيد التأكيد</span></p>
     <p style="margin:0 0 8px">اتصال وواتساب: <a href="tel:+249922390460"><span class="num" dir="ltr">0922 390 460</span></a><br>رقم احتياطي: <span class="num" dir="ltr">0912 789 131</span></p>
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
@@ -228,8 +233,9 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 </footer>
 <div class="callbar">
   <a class="c1" href="tel:+249922390460">☎ <span class="num" dir="ltr">0922 390 460</span></a>
-  <a class="c2" href="https://wa.me/249922390460">واتساب</a>
+  <a class="c2" href="https://wa.me/249922390460"><span>واتساب</span> <span class="num" dir="ltr">0922 390 460</span></a>
 </div>
-<script src="app.js?v=primary2"></script>
+
+<script src="app.js?v=render3"></script>
 </body>
 </html>
