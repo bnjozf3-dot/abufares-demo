@@ -43,7 +43,10 @@
     if (!v || !hero) return;
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !window.fetch || !window.Blob || !window.URL || !URL.createObjectURL) return;
-    fetch("hero-vid.b64").then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+    Promise.all([1, 2, 3, 4].map(function (k) {
+      return fetch("hero-vid-" + k + ".b64").then(function (r) { return r.ok ? r.text() : ""; });
+    })).then(function (parts) {
+      var t = parts.join("");
       t = (t || "").replace(/\s+/g, "");
       if (!t) return;
       var bin = atob(t), n = bin.length, u = new Uint8Array(n);
