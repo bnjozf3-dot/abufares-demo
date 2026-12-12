@@ -184,10 +184,10 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 </section>
 <section class="sec sec--paper"><div class="wrap">
   <div class="calc" id="calc">
-    <div class="fld"><label for="area">المساحة (م² للدور)</label><input id="area" type="number" min="0" step="10" inputmode="numeric" placeholder="200"></div>
-    <div class="fld"><label for="floors">عدد الطوابق</label><select id="floors"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
-    <div class="fld"><label for="cols">عدد الأعمدة في الدور</label><input id="cols" type="number" min="0" step="1" inputmode="numeric" placeholder="12"></div>
-    <p class="note" id="calc-prompt" role="status">أدخل المساحة لعرض التفصيل</p>
+    <div class="fld"><label for="area">المساحة (م² للدور)</label><input id="area" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 200" autocomplete="off"></div>
+    <div class="fld"><label for="floors">عدد الطوابق</label><select id="floors" autocomplete="off" required><option value="" selected disabled>اختر الطابق</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    <div class="fld"><label for="cols">عدد الأعمدة في الدور</label><input id="cols" type="number" min="0" step="1" inputmode="numeric" placeholder="مثال 12" autocomplete="off"></div>
+    <p class="note" id="calc-prompt" role="status">أدخل المساحة واختر عدد الطوابق لعرض التفصيل</p>
     <table class="brk" id="calc-breakdown" hidden>
       <tr><td>المساحة الكلية</td><td id="b-area">—</td></tr>
       <tr><td>تكلفة البناء (مساحة × سعر المتر)</td><td id="b-build">—</td></tr>
