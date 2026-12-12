@@ -186,7 +186,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <form class="calc" id="f2" novalidate>
     <div class="fld"><label for="p2">رقم التليفون / واتساب</label><input id="p2" type="tel" required inputmode="tel" dir="ltr"></div>
     <div class="fld"><label for="a2">المساحة (م²)</label><input id="a2" type="number" min="0.01" step="any" required inputmode="decimal"></div>
-    <div class="fld"><label for="fl2">عدد الطوابق</label><select id="fl2"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    <div class="fld"><label for="fl2">عدد الطوابق</label><select id="fl2" autocomplete="off" required><option value="" selected disabled>اختر الطابق</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
     <div class="fld"><label for="c2">عدد الأعمدة</label><input id="c2" type="number" min="0" step="1" required inputmode="numeric"></div>
     
     <p class="err" id="e2" role="alert">راجع الحقول المطلوبة والقيم المدخلة.</p>
