@@ -129,6 +129,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 .total{background:var(--blue);color:#fff;border-radius:var(--r);padding:16px;margin-top:6px}
 .total b{display:block;font-size:12.5px;letter-spacing:.1em;opacity:.85}
 .total output{font-size:clamp(1.5rem,7vw,2.2rem);font-weight:900;color:var(--yellow);display:block;line-height:1.2}
+.estimate-note{background:var(--yellow-s);color:var(--ink);border-radius:10px;padding:9px 11px;margin:8px 0 0;font-weight:900;font-size:14.5px}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px}
 .brk{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:13.5px}
 .brk td{padding:9px 4px;border-bottom:1px dashed rgba(12,23,48,.16);vertical-align:top}
@@ -187,9 +188,14 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <div class="fld"><label for="p1">رقم التليفون</label><input id="p1" type="tel" required inputmode="tel" dir="ltr"></div>
     <div class="fld"><label for="l1">مكان الموقع</label><input id="l1" required></div>
     <div class="fld"><label for="w1">اللي بترغب فيه</label><textarea id="w1" rows="4" required></textarea></div>
-    <p class="err" id="e1">راجع الحقول المطلوبة.</p>
-    <button class="btn btn-b" type="submit">إرسال</button>
-    <p class="ok" id="o1">تم استلام طلبك.</p>
+    
+    <p class="err" id="e1" role="alert">راجع الحقول المطلوبة والقيم المدخلة.</p>
+    <button class="btn btn-b" type="submit" disabled>افتح الطلب في واتساب</button>
+    <div id="o1" class="ok" hidden style="margin-top:12px" role="status">
+      بيتبعت على واتساب الشركة — كمّل الإرسال هناك
+      <br><a data-wa-reopen target="_blank" rel="noopener noreferrer" style="text-decoration:underline">افتح الرسالة في واتساب مرة تانية</a>
+    </div>
+    <p class="note">لو واتساب ما فتح، اتصل على <a href="tel:+249912789131"><span class="num" dir="ltr">0912 789 131</span></a> أو <a href="tel:+249922390460"><span class="num" dir="ltr">0922 390 460</span></a>.</p>
   </form>
 </div></section>
 <section class="cstrip">
@@ -232,6 +238,6 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <a class="c1" href="tel:+249912789131">☎ اتصل الآن</a>
   <a class="c2" href="https://wa.me/249912789131">واتساب</a>
 </div>
-<script src="app.js"></script>
+<script src="app.js?v=wa1"></script>
 </body>
 </html>
