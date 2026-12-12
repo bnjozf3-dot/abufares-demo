@@ -1,3 +1,4 @@
+(function(){var els=document.querySelectorAll('img[data-b64]');for(var i=0;i<els.length;i++){(function(el){var f=el.getAttribute('data-b64');fetch(f).then(function(r){return r.text()}).then(function(t){el.src='data:image/jpeg;base64,'+t.replace(/\s/g,'')}).catch(function(){})})(els[i])}})();
 /* Abu Fares demo site — interactions */
 (function () {
   "use strict";
