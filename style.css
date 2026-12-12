@@ -531,3 +531,17 @@ p{margin:0}
 .addr{margin-top:18px;padding:16px 18px;border:1px solid rgba(255,255,255,.16);border-radius:var(--r)}
 .addr b{display:block;color:var(--yellow);font-size:12px;letter-spacing:.12em;margin-bottom:6px}
 .addr p{color:rgba(255,255,255,.9);font-size:15px;line-height:1.7}
+
+/* projects tabs */
+.proj-tabbar{display:flex;gap:8px;margin:18px 0 16px;overflow-x:auto;padding-bottom:2px}
+.proj-tab{flex:0 0 auto;padding:11px 18px;border-radius:999px;border:1px solid rgba(10,28,51,.16);background:#fff;font-weight:800;font-size:.92rem;color:var(--ink);cursor:pointer}
+.proj-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.proj-card{display:none;margin:0 0 18px;background:#fff;border:1px solid rgba(10,28,51,.12);border-radius:var(--r);overflow:hidden}
+.proj-card.is-on{display:block}
+.proj-card img{display:block;width:100%;height:auto}
+.proj-card figcaption{padding:16px 18px 18px}
+.proj-card figcaption b{display:block;font-size:1.05rem;color:var(--ink)}
+.proj-meta{display:grid;gap:6px;margin:12px 0 10px;font-size:.86rem;color:var(--muted)}
+.proj-meta span{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(10,28,51,.12);padding-bottom:6px}
+.proj-meta i{font-style:normal;color:var(--ink);font-weight:700}
+.proj-card p{margin:0;font-size:.9rem;color:#3a4a5c}
