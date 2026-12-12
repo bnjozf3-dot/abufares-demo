@@ -222,11 +222,11 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <h2 class="t">اعرف نطاق التكلفة قبل ما تبدأ</h2>
     <p class="lead">أدخل المساحة وعدد الطوابق وعدد الأعمدة، وشوف تقديراً فورياً. الأرقام تقديرية وتُثبَّت بعد المعاينة.</p>
     <div class="calc" style="color:var(--ink)">
-      <div class="fld"><label for="h-area">المساحة (م²)</label><input id="h-area" type="number" min="0" step="10" placeholder="200" inputmode="numeric"></div>
+      <div class="fld"><label for="h-area">المساحة (م²)</label><input id="h-area" type="number" min="0" step="10" placeholder="مثال 200" autocomplete="off" inputmode="numeric"></div>
       <div class="fld"><label for="h-floors">عدد الطوابق</label>
-        <select id="h-floors"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
-      <div class="fld"><label for="h-cols">عدد الأعمدة</label><input id="h-cols" type="number" min="0" step="1" placeholder="12" inputmode="numeric"></div>
-      <p class="note" id="h-prompt" role="status">أدخل المساحة لعرض التفصيل</p>
+        <select id="h-floors" autocomplete="off" required><option value="" selected disabled>اختر الطابق</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+      <div class="fld"><label for="h-cols">عدد الأعمدة</label><input id="h-cols" type="number" min="0" step="1" placeholder="مثال 12" autocomplete="off" inputmode="numeric"></div>
+      <p class="note" id="h-prompt" role="status">أدخل المساحة واختر عدد الطوابق لعرض التفصيل</p>
       <div class="total" id="h-breakdown" hidden><b>تقدير أولي</b><output id="h-out" aria-live="polite"></output></div>
       <p class="estimate-note">تقديري: الأسعار التجريبية، والسعر النهائي بعد المعاينة.</p>
       <a class="btn btn-b" href="calculator.html" style="margin-top:10px">افتح الحاسبة الكاملة</a>
