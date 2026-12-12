@@ -98,6 +98,9 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 .prof-2 .kick{background:var(--blue);color:#fff}
 .prof-2 .lead{color:#3c4a70}
 /* contact strip */
+.secondary-contact{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-size:13px;white-space:nowrap}
+.hcall:has(.num){padding-inline:8px;font-size:11px}
+@media(max-width:375px){.brand b{font-size:12px} .brand small{font-size:7px}}
 .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .soon{opacity:.72;font-weight:700}
 .cstrip .soon{grid-column:1/-1;text-align:center;padding:6px 0 0}
@@ -147,7 +150,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <div class="wrap hdr-in">
     <div class="brand"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-14.b64" alt=""><span><b>شركة أبو فارس الهندسية</b><small>ABUFARIS ENGINEERING</small></span></div>
     <div class="hbtn">
-      <a class="hcall" href="tel:+249912789131">اتصل</a>
+      <a class="hcall" href="tel:+249922390460" aria-label="اتصل على 0922 390 460"><span class="num" dir="ltr">0922 390 460</span></a>
       <button class="burger" id="burger" aria-label="القائمة">☰</button>
     </div>
   </div>
@@ -195,16 +198,16 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       بيتبعت على واتساب الشركة — كمّل الإرسال هناك
       <br><a data-wa-reopen target="_blank" rel="noopener noreferrer" style="text-decoration:underline">افتح الرسالة في واتساب مرة تانية</a>
     </div>
-    <p class="note">لو واتساب ما فتح، اتصل على <a href="tel:+249912789131"><span class="num" dir="ltr">0912 789 131</span></a> أو <a href="tel:+249922390460"><span class="num" dir="ltr">0922 390 460</span></a>.</p>
+    <p class="note">لو واتساب ما فتح، اتصل على <a href="tel:+249922390460"><span class="num" dir="ltr">0922 390 460</span></a> ؛ الرقم الاحتياطي: <span class="num" dir="ltr">0912 789 131</span>.</p>
   </form>
 </div></section>
 <section class="cstrip">
   <div class="wrap">
     <div style="font-weight:900;margin-bottom:12px">تواصل مباشر</div>
     <div class="row">
-      <a href="tel:+249912789131">☎ <span class="num" dir="ltr">0912 789 131</span></a>
       <a href="tel:+249922390460">☎ <span class="num" dir="ltr">0922 390 460</span></a>
-      <a class="wa2" href="https://wa.me/249912789131">واتساب</a>
+      <span class="secondary-contact">احتياطي: <span class="num" dir="ltr">0912 789 131</span></span>
+      <a class="wa2" href="https://wa.me/249922390460">واتساب</a>
       <span class="soon">البريد الإلكتروني — قريباً</span>
       <a href="contact.html">أرسل تفاصيل موقعك</a>
     </div>
@@ -225,19 +228,19 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <a href="news.html">مقالات</a>
     </div>
     <p style="margin:0 0 8px"><span class="soon">العنوان — قيد التأكيد</span></p>
-    <p style="margin:0 0 8px">هاتف: <span dir="ltr"><span class="num" dir="ltr">0912 789 131</span> · <span class="num" dir="ltr">0922 390 460</span></span></p>
+    <p style="margin:0 0 8px">اتصال وواتساب: <a href="tel:+249922390460"><span class="num" dir="ltr">0922 390 460</span></a><br>رقم احتياطي: <span class="num" dir="ltr">0912 789 131</span></p>
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
       <a href="#" aria-label="ماسنجر">ماسنجر</a><a href="#" aria-label="فيسبوك">فيسبوك</a>
       <a href="#" aria-label="إنستقرام">إنستقرام</a><a href="#" aria-label="تيك توك">تيك توك</a>
-      <a href="https://wa.me/249912789131">واتساب</a>
+      <a href="https://wa.me/249922390460">واتساب</a>
     </div>
     <p style="opacity:.75;margin:10px 0 0">نسخة تجريبية للعرض — البيانات المعلّمة بخط منقّط تُستبدل ببيانات الشركة الرسمية. الأسعار تقديرية وتُحدَّد بعد المعاينة.</p>
   </div>
 </footer>
 <div class="callbar">
-  <a class="c1" href="tel:+249912789131">☎ اتصل الآن</a>
-  <a class="c2" href="https://wa.me/249912789131">واتساب</a>
+  <a class="c1" href="tel:+249922390460">☎ <span class="num" dir="ltr">0922 390 460</span></a>
+  <a class="c2" href="https://wa.me/249922390460">واتساب</a>
 </div>
-<script src="app.js?v=wa1"></script>
+<script src="app.js?v=primary2"></script>
 </body>
 </html>
