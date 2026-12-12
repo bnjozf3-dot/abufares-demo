@@ -223,3 +223,17 @@
     el.textContent = String(new Date().getFullYear());
   });
 })();
+
+/* projects tabs */
+(function(){
+  document.querySelectorAll('[data-proj-tabs]').forEach(function(root){
+    var tabs = root.querySelectorAll('.proj-tab');
+    var cards = root.querySelectorAll('.proj-card');
+    function show(k){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.pt === k)); });
+      cards.forEach(function(c){ c.classList.toggle('is-on', c.dataset.tab === k); });
+    }
+    tabs.forEach(function(t){ t.addEventListener('click', function(){ show(t.dataset.pt); }); });
+    show('uc');
+  });
+})();
