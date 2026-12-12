@@ -187,7 +187,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <div class="fld"><label for="p3">رقم التليفون</label><input id="p3" type="tel" required inputmode="tel" dir="ltr"></div>
     <div class="fld"><label for="ad3">العنوان</label><input id="ad3" required></div>
     <div class="fld"><label for="l3">مكان الموقع</label><input id="l3" required></div>
-    <div class="fld"><label for="s3">النطاق</label><select id="s3"><option>شقة كاملة</option><option>بيت كامل</option></select></div>
+    <div class="fld"><label for="s3">النطاق</label><select id="s3" required><option value="" selected disabled>اختر نوع العقار</option><option>شقة كاملة</option><option>بيت كامل</option></select></div>
     
     <p class="err" id="e3" role="alert">راجع الحقول المطلوبة والقيم المدخلة.</p>
     <button class="btn btn-b" type="submit" disabled>افتح الطلب في واتساب</button>
@@ -240,4 +240,4 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 </div>
 <script src="app.js?v=wa1"></script>
 </body>
-  </html>
+</html>
