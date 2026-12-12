@@ -14,6 +14,7 @@ body{color:#f5f8ff;background:#091e49}
 .sec--blue,.sec--ink,.sec--paper,.sec--yellow,.prof-2{color:#f5f8ff}
 .sec--blue{background:#102d68}.sec--ink,.office-closing{background:#0a224f}.sec--paper{background:#10275a}.sec--yellow{background:#142f69}.prof-2{background:#183579}
 .phero{background:#1a408a}.phero:after{background:#294f9b}.identity-sign{border:2px solid #91b4ff;box-shadow:0 10px 28px #07163570}.identity-sign{max-width:760px}
+@media(min-width:900px){.hero video,.hero .poster{object-position:50% 20%}.office-closing img{max-width:520px}}
 .kick,.sec--blue .kick,.sec--ink .kick,.prof-2 .kick{background:#294d99;color:#f6f9ff;transform:none}
 .card,.spine a,.calc{background:#204483!important;color:#f7faff!important;border-color:#4b73b3}
 .card:before{background:#689bff}.card p,.spine span,.lead,.prof-2 .lead,.note{color:#dae5ff}
@@ -155,6 +156,7 @@ wireForm(3, "طلب تشطيب", [["p3", "رقم التليفون"], ["ad3", "ا
   const v = document.getElementById("heroVid");
   if (!v) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const begin = () => {
   const parts = Array.from({length:Number(v.dataset.parts || 4)}, (_,i)=>i+1);
   const clip = v.dataset.clip || "hero-vid";
   Promise.all(parts.map(n => fetch(clip + "-" + n + ".b64").then(r => r.text()).catch(() => "")))
@@ -166,9 +168,14 @@ wireForm(3, "طلب تشطيب", [["p3", "رقم التليفون"], ["ad3", "ا
       for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
       const url = URL.createObjectURL(new Blob([buf], { type: "video/mp4" }));
       v.src = url;
-      v.addEventListener("canplay", () => { v.classList.add("ready"); const p = v.play(); if (p) p.catch(() => {}); });
+      v.addEventListener("canplay", () => { const playing=v.play(); if(playing) playing.then(()=>v.classList.add("ready")).catch(()=>{}); }, {once:true});
     })
     .catch(() => {});
+  };
+  if ("IntersectionObserver" in window) {
+    const watcher=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){watcher.disconnect();begin();}}, {threshold:0.12});
+    watcher.observe(v);
+  } else begin();
 })();
 
 /* ====== hydrate base64 images ====== */
