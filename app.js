@@ -69,36 +69,43 @@ wire({ area: "area", floors: "floors", cols: "cols", out: "out", prompt: "calc-p
   if (d) d.addEventListener("click", e => { if (e.target === d) d.classList.remove("open"); });
 })();
 
-/* ====== forms (client-side only, saved locally for the demo) ====== */
-function wireForm(id, errId, okId, fields, kind) {
-  const f = document.getElementById(id);
+/* ====== forms: prepare a WhatsApp draft, never claim it was sent ====== */
+function wireForm(number, title, fields) {
+  const f = document.getElementById("f" + number);
   if (!f) return;
+  const err = document.getElementById("e" + number);
+  const status = document.getElementById("o" + number);
+  const reopen = status.querySelector("[data-wa-reopen]");
+  // Older cached HTML has no WhatsApp confirmation: do not claim success there.
   f.addEventListener("submit", e => {
     e.preventDefault();
-    const data = {};
-    let bad = false;
-    fields.forEach(k => {
-      const el = document.getElementById(k);
-      const v = el ? el.value.trim() : "";
-      data[k] = v;
-      if (!v) { bad = true; el && el.classList.add("bad"); }
-      else el && el.classList.remove("bad");
-    });
-    const err = document.getElementById(errId);
-    const ok = document.getElementById(okId);
-    if (bad) { err.style.display = "block"; ok.style.display = "none"; return; }
-    err.style.display = "none";
-    const all = JSON.parse(localStorage.getItem("abufaris_forms") || "[]");
-    all.push({ kind, at: new Date().toISOString(), data });
-    localStorage.setItem("abufaris_forms", JSON.stringify(all));
-    f.querySelectorAll("input,textarea").forEach(el => { el.value = ""; });
-    ok.style.display = "block";
-    ok.textContent = "تم استلام الطلب — محفوظ في هذه النسخة التجريبية (" + all.length + " طلب).";
+    if (!reopen) return;
+    const lines = [title + " | شركة أبو فارس الهندسية"];
+    let firstInvalid;
+    for (const [id, label] of fields) {
+      const el = document.getElementById(id);
+      const value = el.value.trim();
+      const digits = value.replace(/[^0-9٠-٩۰-۹]/g, "");
+      const valid = value && el.validity.valid && (el.type !== "tel" || (digits.length >= 7 && digits.length <= 15 && /^[+0-9٠-٩۰-۹\s().-]+$/.test(value)));
+      el.classList.toggle("bad", !valid);
+      el.setAttribute("aria-invalid", String(!valid));
+      if (!valid && !firstInvalid) firstInvalid = el;
+      lines.push(label + ": " + value);
+    }
+    err.style.display = firstInvalid ? "block" : "none";
+    status.hidden = Boolean(firstInvalid);
+    status.style.display = firstInvalid ? "none" : "block";
+    if (firstInvalid) { firstInvalid.focus(); return; }
+    const url = "https://wa.me/249912789131?text=" + encodeURIComponent(lines.join("\n"));
+    reopen.href = url;
+    window.open(url, "_blank", "noopener,noreferrer");
+    status.scrollIntoView({block:"center"});
   });
+  if (reopen) f.querySelector('button[type="submit"]').disabled = false;
 }
-wireForm("f1", "e1", "o1", ["n1", "p1", "l1", "w1"], "contact");
-wireForm("f2", "e2", "o2", ["p2", "a2", "c2"], "exec");
-wireForm("f3", "e3", "o3", ["p3", "ad3", "l3"], "finish");
+wireForm(1, "طلب مراسلات", [["n1", "الاسم"], ["p1", "رقم التليفون"], ["l1", "مكان الموقع"], ["w1", "الطلب"]]);
+wireForm(2, "طلب تنفيذ", [["p2", "رقم التليفون / واتساب"], ["a2", "المساحة (م²)"], ["fl2", "عدد الطوابق"], ["c2", "عدد الأعمدة"]]);
+wireForm(3, "طلب تشطيب", [["p3", "رقم التليفون"], ["ad3", "العنوان"], ["l3", "مكان الموقع"], ["s3", "النطاق"]]);
 
 /* ====== hero video from base64 parts ====== */
 (function () {
