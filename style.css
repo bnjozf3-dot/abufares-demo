@@ -4,9 +4,9 @@
   --ink:#0a1c33;
   --ink-2:#0a2745;
   --ink-3:#10365c;
-  --blue:#1f57c9;--hero-tint:28,90,163;
+  --blue:#0e2a5c;--hero-tint:14,42,92;
   --blue-lt:#4a8fd4;
-  --yellow:#f8e6a6;
+  --yellow:#e8b83a;
   --yellow-2:#fdf4d2;
   --paper:#f4f1e7;
   --paper-2:#e9e4d4;
@@ -505,3 +505,29 @@ p{margin:0}
 .hero .hero-video.ready{opacity:1}
 .hero.playing .slides{display:none}
 @media (prefers-reduced-motion: reduce){.hero .hero-video{display:none!important}.hero.playing .slides{display:block}}
+
+/* real logo from the company board */
+.brand .logo{width:44px;height:44px;border-radius:50%;object-fit:cover;display:block;flex:0 0 auto;background:#0a1c33;box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.hdr:not(.solid) .brand .logo{box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+.brand b{font-size:15px}
+.brand small{font-size:8.5px;letter-spacing:.1em}
+
+/* company board photo */
+.board-sec{padding:56px 0;background:var(--ink)}
+.board-sec h2{color:#fff;font-size:clamp(1.3rem,5vw,1.9rem);font-weight:900}
+.board-sec .sub{color:rgba(255,255,255,.7);margin-top:8px;font-size:.95rem}
+.board-fig{margin:22px 0 0;border-radius:var(--r);overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+.board-fig img{display:block;width:100%;height:auto}
+
+/* services list from the board */
+.svc-list{display:grid;gap:10px;margin-top:22px;list-style:none;padding:0}
+.svc-list li{display:flex;align-items:center;gap:14px;padding:15px 18px;background:#fff;border:1px solid rgba(10,28,51,.1);border-radius:var(--r);font-weight:700;font-size:1rem;color:var(--ink)}
+.svc-list li span{font-size:.78rem;font-weight:900;color:var(--blue);letter-spacing:.08em;flex:0 0 auto}
+
+/* office + address */
+.office-sec{background:var(--ink-2)}
+.office-sec h2{color:#fff}
+.office-sec .sub{color:rgba(255,255,255,.72)}
+.addr{margin-top:18px;padding:16px 18px;border:1px solid rgba(255,255,255,.16);border-radius:var(--r)}
+.addr b{display:block;color:var(--yellow);font-size:12px;letter-spacing:.12em;margin-bottom:6px}
+.addr p{color:rgba(255,255,255,.9);font-size:15px;line-height:1.7}
