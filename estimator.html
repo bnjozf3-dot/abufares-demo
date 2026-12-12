@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة التقدير — أبو فارس</title>
+<meta name="description" content="حاسبة تفاعلية لحجم العمل حسب عدد الأدوار وعدد الأعمدة. تقدير نطاق، لا قائمة أسعار.">
+<meta name="theme-color" content="#05182b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hdr">
+  <a class="brand" href="index.html">
+    <span class="mark"><span>أ.ف</span></span>
+    <span><b>أبو فارس</b><small>للمقاولات والهندسة</small></span>
+  </a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="index.html">الرئيسية</a>
+    <a href="design.html">التصميم والحصر</a>
+    <a href="structure.html">الأعمال الإنشائية</a>
+    <a href="management.html">إدارة التنفيذ</a>
+    <a href="finishing.html">التشطيب</a>
+    <a href="works.html">أعمالنا</a>
+    <a href="estimator.html" aria-current="page">حاسبة التقدير</a>
+    <a href="about.html">عن الشركة</a>
+    <a class="ncta" href="contact.html">اطلب عرض سعر</a>
+  </nav>
+  <button class="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="drawer"><i></i></button>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="dh">
+    <span class="brand"><span class="mark"><span>أ.ف</span></span><span><b>أبو فارس</b><small>للمقاولات والهندسة</small></span></span>
+    <button class="x" aria-label="إغلاق القائمة">&times;</button>
+  </div>
+  <a class="dl" href="index.html"><span>00</span>الرئيسية</a>
+  <a class="dl" href="design.html"><span>01</span>التصميم المعماري وحصر الكميات</a>
+  <a class="dl" href="structure.html"><span>02</span>الأعمال الخرسانية والإنشائية</a>
+  <a class="dl" href="management.html"><span>03</span>إدارة المشروع والتنفيذ</a>
+  <a class="dl" href="finishing.html"><span>04</span>التصميم الداخلي والتشطيب</a>
+  <a class="dl" href="works.html"><span>05</span>أعمالنا السابقة</a>
+  <a class="dl" href="estimator.html" aria-current="page"><span>06</span>حاسبة التقدير</a>
+  <a class="dl" href="about.html"><span>07</span>عن الشركة</a>
+  <div class="dcta">
+    <a href="contact.html">اطلب عرض سعر</a>
+    <a class="ghost" href="https://wa.me/249912789131">واتساب مباشر</a>
+  </div>
+</div>
+
+<section class="phero" style="background:linear-gradient(rgba(5,24,43,.62),rgba(5,24,43,.84)),url(https://github.com/user-attachments/assets/e4db36e1-2dba-4088-8a5d-caecf05fac29) center/cover" >
+  <div class="wrap">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span>/</span><span>حاسبة التقدير</span></nav>
+    <div class="kicker" style="margin-top:16px">تقدير مبدئي</div>
+    <h1>حاسبة حجم العمل بالأدوار والأعمدة</h1>
+    <p class="lead">اختر عدد الأدوار وعدد الأعمدة في الدور، والحاسبة تعطيك حجم العمل التقديري. هذه حاسبة نطاق، وليست قائمة أسعار: السعر يُحدَّد بعد المعاينة وحصر الكميات.</p>
+  </div>
+</section>
+<div class="ticks" aria-hidden="true"></div>
+
+<section class="sec sec--white">
+  <div class="wrap">
+    <div class="est" data-est>
+      <div>
+        <div class="est-lbl">عدد الأدوار (بحد أقصى 7)</div>
+        <div class="chips" data-floors>
+          <button class="chip" data-f="1" aria-pressed="false">1</button>
+          <button class="chip" data-f="2" aria-pressed="true">2</button>
+          <button class="chip" data-f="3" aria-pressed="false">3</button>
+          <button class="chip" data-f="4" aria-pressed="false">4</button>
+          <button class="chip" data-f="5" aria-pressed="false">5</button>
+          <button class="chip" data-f="6" aria-pressed="false">6</button>
+          <button class="chip" data-f="7" aria-pressed="false">7</button>
+        </div>
+        <p class="est-note" style="margin-top:10px">الأرضي يُحسب دوراً واحداً. أعلى تنفيذ لدينا 7 أدوار.</p>
+      </div>
+      <div>
+        <div class="est-lbl">عدد الأعمدة في الدور الواحد</div>
+        <div class="stepper">
+          <button data-step="-2" aria-label="تقليل عدد الأعمدة">&minus;</button>
+          <output data-col-out>12</output>
+          <button data-step="2" aria-label="زيادة عدد الأعمدة">+</button>
+        </div>
+        <p class="est-note" style="margin-top:10px">من 6 إلى 40 عموداً في الدور.</p>
+      </div>
+      <div class="est-out">
+        <div style="display:grid;gap:14px">
+          <div class="est-tier">حجم العمل: <b data-tier>نطاق محدود — مبنى سكني بسيط</b></div>
+          <div class="meter" aria-hidden="true"><i data-bar></i></div>
+          <div class="est-nums">
+            <div><b data-total>24</b><span>إجمالي الأعمدة في المبنى</span></div>
+            <div><b data-score>9%</b><span>مؤشر حجم العمل</span></div>
+          </div>
+        </div>
+        <div style="display:grid;gap:12px;align-content:start">
+          <p class="est-note">المؤشر = (عدد الأدوار × عدد الأعمدة) مقسوماً على أعلى حالة (7 أدوار × 40 عموداً).</p>
+          <p class="est-note"><span class="ph">النطاق السعري</span>: يُرسل بعد المعاينة وحصر الكميات.</p>
+          <a class="btn btn-y" data-est-cta href="contact.html">أرسل الاختيار في طلب عرض سعر</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">كيف تُقرأ النتيجة</div>
+      <h2>مؤشر حجم العمل</h2>
+      <p class="sub">المؤشر يقيس عدد نقاط الأعمدة في المبنى كاملاً (الأدوار × الأعمدة)، ويُستخدم لتقدير حجم العدد والمواد والوقت — لا لتحديد سعر.</p>
+    </div>
+    <div class="qa">
+      <details open><summary>نطاق محدود (أقل من 22%)</summary><p>مبنى سكني بسيط بعدد أدوار وأعمدة قليل. عادةً يُنفَّذ بفريق واحد متتابع.</p></details>
+      <details><summary>نطاق متوسط (22% – 45%)</summary><p>مبنى سكني متعدد الأدوار. يحتاج جدولاً زمنياً أوضح وتوريداً منتظماً للخرسانة.</p></details>
+      <details><summary>نطاق كثيف (45% – 72%)</summary><p>هيكل متعدد الأدوار بعدد أعمدة كبير. يحتاج تنظيم صبّات متتالية ومتابعة كميات دقيقة.</p></details>
+      <details><summary>نطاق مكثّف (أعلى من 72%)</summary><p>يحتاج تقسيم المشروع إلى مراحل تنفيذ واضحة، وبرنامج توريد مكتوب قبل البدء.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--white">
+  <div class="wrap">
+    <div class="two-col">
+      <div>
+        <div class="kicker">لماذا لا نعرض سعراً هنا</div>
+        <h2 style="margin-bottom:14px">السعر يتبع الموقع والبنود</h2>
+        <p style="font-size:14.5px;line-height:2;color:#33465a">سعر المتر في كافوري ليس سعر المتر في أم درمان، ونوع الأساسات يختلف بحسب التربة، والبنود المطلوبة تختلف من عميل لآخر (هيكل فقط، أم هيكل مع تشطيب). لذلك نُخرج مؤشراً للحجم، ثم نُسعّر بعد المعاينة وحصر الكميات.</p>
+        <p style="font-size:14.5px;line-height:2;color:#33465a;margin-top:12px">أرسل لنا: عدد الأدوار، عدد الأعمدة، والحي — ونرتب معاينة.</p>
+      </div>
+      <div class="card">
+        <h3>أرسل تفاصيل مشروعك</h3>
+        <p>سنتواصل معك لتحديد موعد المعاينة، ثم نرسل عرضاً مبنياً على حصر كميات مكتوب.</p>
+        <div class="hero-cta" style="margin-top:14px">
+          <a class="btn btn-b" href="contact.html">نموذج الطلب</a>
+          <a class="btn btn-o" style="border-color:rgba(5,24,43,.3);color:var(--ink)" href="tel:+249912789131" dir="ltr">0912 789 131</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--ink" style="padding-block:26px">
+  <div class="wrap" style="display:grid;gap:14px">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div>
+        <div class="kicker" style="margin-bottom:6px">تواصل مباشر</div>
+        <p style="font-size:15px;color:rgba(255,255,255,.8)">للاستفسار عن التقدير أو لطلب معاينة.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <a class="btn btn-y" href="tel:+249912789131" dir="ltr">0912 789 131</a>
+        <a class="btn btn-o" href="https://wa.me/249912789131">واتساب</a>
+        <a class="btn btn-o" href="contact.html">نموذج الطلب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--paper" style="padding-block:30px">
+  <div class="wrap">
+    <div class="next-prev">
+      <a href="works.html"><span><small>السابق</small>أعمالنا السابقة</span><span aria-hidden="true">→</span></a>
+      <a href="about.html"><span><small>التالي</small>عن الشركة</span><span aria-hidden="true">←</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <span>© <span data-year>2026</span> أبو فارس للمقاولات والهندسة — الخرطوم، السودان</span>
+      <span><a href="contact.html">تواصل</a> · <a href="works.html">أعمالنا</a> · <a href="estimator.html">حاسبة التقدير</a></span>
+    </div>
+    <p class="fnote">نسخة تجريبية للعرض. البيانات المعلّمة بخط منقّط (البريد الإلكتروني وروابط التواصل) بيانات مؤقتة تُستبدل ببيانات الشركة الرسمية. الأسعار تُحدَّد بعد المعاينة وحصر الكميات.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
