@@ -1,10 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
 :root{
-  --ink:#05182b;
+  --ink:#0a1c33;
   --ink-2:#0a2745;
   --ink-3:#10365c;
-  --blue:#1c5aa3;
+  --blue:#1f57c9;--hero-tint:28,90,163;
   --blue-lt:#4a8fd4;
   --yellow:#f8e6a6;
   --yellow-2:#fdf4d2;
@@ -96,7 +96,7 @@ p{margin:0}
   content:"";position:absolute;inset:0;
   background:
     linear-gradient(180deg,rgba(5,24,43,.78) 0%,rgba(5,24,43,.22) 26%,rgba(5,24,43,.34) 52%,rgba(5,24,43,.94) 100%),
-    radial-gradient(120% 70% at 85% 100%,rgba(28,90,163,.32),transparent 62%);
+    radial-gradient(120% 70% at 85% 100%,rgba(var(--hero-tint),.32),transparent 62%);
 }
 .hero .grid-lines{
   position:absolute;inset:0;z-index:1;opacity:.5;pointer-events:none;
@@ -437,3 +437,71 @@ p{margin:0}
   body{padding-bottom:72px}
 }
 @media (min-width:761px){ .quote-card{grid-template-columns:1fr 1fr;gap:32px;padding:30px} }
+
+/* ================= DESIGN PASS: header wordmark ================= */
+.brand{gap:10px}
+.brand .mark{width:26px;height:26px;border:0;background:none;display:flex;align-items:flex-end;gap:3px;border-radius:0}
+.brand .mark i{display:block;width:5px;border-radius:1px;background:var(--blue)}
+.brand .mark i:nth-child(1){height:9px;opacity:.45}
+.brand .mark i:nth-child(2){height:16px;opacity:.72}
+.brand .mark i:nth-child(3){height:24px}
+.brand .wm{display:flex;flex-direction:column;line-height:1.1}
+.brand .wm b{font-size:17px;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.brand .wm small{font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-top:3px}
+.hdr.solid .brand .wm b{color:var(--ink)}
+
+/* ================= DESIGN PASS: hero ================= */
+.hero{min-height:min(86svh,720px);display:flex;align-items:flex-end;padding-block:0}
+.hero .slides img{transform:scale(1.04)}
+.hero .slides img.on{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.15)}}
+.hero::after{
+  background:linear-gradient(180deg,rgba(5,24,43,.52) 0%,rgba(5,24,43,.12) 26%,rgba(5,24,43,.55) 62%,rgba(5,24,43,.95) 100%);
+}
+.hero .grid-lines{display:none}
+.hero-in{padding-block:0 52px;max-width:560px}
+.hero h1{font-size:clamp(1.85rem,7.6vw,3.5rem);line-height:1.18;max-width:17ch;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 em{display:inline;color:var(--yellow)}
+.hero .lead{margin-top:14px;font-size:clamp(.95rem,3.7vw,1.06rem);line-height:1.8;color:rgba(255,255,255,.82);max-width:34ch}
+.hero-btn{margin-top:26px;min-width:190px;padding:16px 26px;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.hero .dots{inset-block-end:18px;inset-inline-start:auto;inset-inline-end:20px}
+.hero .eyebrow{margin-bottom:14px;font-size:11px}
+
+/* ================= DESIGN PASS: stats band ================= */
+.band-stats{background:var(--paper);border-bottom:1px solid rgba(5,24,43,.09)}
+.band-stats .wrap{display:grid;grid-template-columns:1fr 1fr;padding-block:6px}
+.band-stats .stat{padding:18px 0 18px 14px;border-inline-start:1px solid rgba(5,24,43,.1)}
+.band-stats .stat:nth-child(odd){border-inline-start:0;padding-inline-start:0}
+.band-stats .stat b{display:block;font-size:23px;font-weight:900;color:var(--blue);letter-spacing:-.01em;line-height:1.15}
+.band-stats .stat span{display:block;margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--muted);max-width:16ch}
+@media (min-width:760px){
+  .band-stats .wrap{grid-template-columns:repeat(4,1fr)}
+  .band-stats .stat{padding:24px 0 24px 20px}
+  .band-stats .stat:nth-child(odd){border-inline-start:1px solid rgba(5,24,43,.1);padding-inline-start:20px}
+  .band-stats .stat:first-child{border-inline-start:0;padding-inline-start:0}
+  .band-stats .stat b{font-size:28px}
+}
+
+/* ================= DESIGN PASS: rhythm ================= */
+.sec{padding-block:58px}
+@media (min-width:760px){.sec{padding-block:84px}}
+.sec h2{letter-spacing:-.01em}
+.sec p, .sec li{font-size:15.5px;line-height:1.9}
+.kicker{margin-bottom:10px}
+.quote-card{margin-top:4px}
+@media (max-width:760px){
+  .hero{min-height:min(84svh,660px)}
+}
+
+/* header over hero: light wordmark */
+.hdr:not(.solid) .brand .wm b{color:#fff}
+.hdr:not(.solid) .brand .wm small{color:rgba(255,255,255,.62)}
+.hdr:not(.solid) .brand .mark i{background:var(--yellow)}
+/* headline: single colour, yellow only on the button */
+.hero h1 em{color:inherit}
+
+/* hero video layer */
+.hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity .9s ease}
+.hero .hero-video.ready{opacity:1}
+.hero.playing .slides{display:none}
+@media (prefers-reduced-motion: reduce){.hero .hero-video{display:none!important}.hero.playing .slides{display:block}}
