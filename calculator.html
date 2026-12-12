@@ -186,12 +186,13 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <div class="fld"><label for="area">المساحة (م² للدور)</label><input id="area" type="number" min="0" step="10" inputmode="numeric" placeholder="200"></div>
     <div class="fld"><label for="floors">عدد الطوابق</label><select id="floors"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
     <div class="fld"><label for="cols">عدد الأعمدة في الدور</label><input id="cols" type="number" min="0" step="1" inputmode="numeric" placeholder="12"></div>
-    <table class="brk">
+    <p class="note" id="calc-prompt" role="status">أدخل المساحة لعرض التفصيل</p>
+    <table class="brk" id="calc-breakdown" hidden>
       <tr><td>المساحة الكلية</td><td id="b-area">—</td></tr>
       <tr><td>تكلفة البناء (مساحة × سعر المتر)</td><td id="b-build">—</td></tr>
       <tr><td>الأعمدة</td><td id="b-cols">—</td></tr>
       <tr><td>عدد الطوابق</td><td id="b-floors">—</td></tr>
-      <tr class="sum"><td>الإجمالي التقديري</td><td><output id="out">—</output></td></tr>
+      <tr class="sum"><td>الإجمالي التقديري</td><td><output id="out" aria-live="polite"></output></td></tr>
     </table>
     <p class="note"><b>تقديري</b> — يُثبَّت بعد المعاينة وحصر الكميات. الأسعار الحالية أسعار تجريبية للعرض.</p>
     <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;font-size:13.5px">أسعار المتر المستخدمة</summary>
