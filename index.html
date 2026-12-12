@@ -12,9 +12,9 @@
 <body>
 
 <header class="hdr">
-  <a class="brand" href="index.html">
-    <span class="mark"><span>أ.ف</span></span>
-    <span><b>أبو فارس</b><small>للمقاولات والهندسة</small></span>
+  <a class="brand" href="index.html" aria-label="أبو فارس للمقاولات والهندسة">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="wm"><b>أبو فارس</b><small>للمقاولات والهندسة</small></span>
   </a>
   <nav class="nav" aria-label="التنقل الرئيسي">
     <a href="index.html" aria-current="page">الرئيسية</a>
@@ -52,37 +52,35 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="slides" aria-hidden="true">
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-02.b64" alt="" class="on" fetchpriority="high">
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-06.b64" alt="" loading="lazy">
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-03.b64" alt="" loading="lazy">
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-04.b64" alt="" loading="lazy">
-    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-05.b64" alt="" loading="lazy">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-07.b64" alt="" class="on" fetchpriority="high">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-09.b64" alt="" loading="lazy">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-08.b64" alt="" loading="lazy">
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-10.b64" alt="" loading="lazy">
   </div>
-  <div class="grid-lines" aria-hidden="true"></div>
+  <video class="hero-video" autoplay muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
   <div class="wrap hero-in">
     <span class="eyebrow">مقاولات وهندسة — الخرطوم</span>
-    <h1>نبني مشروعك من أول مخطط<em>حتى تسليم المفتاح</em></h1>
-    <p class="lead">أربع مراحل واضحة: تصميم معماري وحصر كميات، أعمال خرسانية وإنشائية، إدارة تنفيذ، ثم تشطيب وتسليم. كل مرحلة بتفاصيلها وتوثيقها.</p>
-    <div class="hero-cta">
-      <a class="btn btn-y" href="structure.html">شاهد نموذج المرحلة الإنشائية</a>
-      <a class="btn btn-o" href="estimator.html">احسب نطاق مشروعك</a>
-    </div>
-    <p class="hero-call">اتصال مباشر <a href="tel:+249912789131">0912 789 131</a> <span>·</span> <a href="https://wa.me/249912789131">واتساب</a></p>
-    <div class="hero-facts">
-      <div><b>4 مراحل</b><span>من التصميم للتسليم</span></div>
-      <div><b>حتى 7 أدوار</b><span>أعلى ما نفّذناه</span></div>
-      <div><b>6 مناطق</b><span>أعمال منفذة بالخرطوم</span></div>
-      <div><b>كل السودان</b><span>نعمل في جميع الولايات</span></div>
-    </div>
+    <h1>نبني مشروعك من أول مخطط <em>حتى تسليم المفتاح</em></h1>
+    <p class="lead">تصميم معماري وحصر كميات، تنفيذ إنشائي بإشراف هندسي، ثم تشطيب وتسليم.</p>
+    <a class="btn btn-y hero-btn" href="#quote">اطلب عرض سعر</a>
   </div>
   <div class="dots" role="tablist" aria-label="صور المشاريع">
     <button class="on" aria-label="الصورة 1" aria-current="true"></button>
     <button aria-label="الصورة 2"></button>
     <button aria-label="الصورة 3"></button>
     <button aria-label="الصورة 4"></button>
-    <button aria-label="الصورة 5"></button>
   </div>
 </section>
+
+<section class="band-stats">
+  <div class="wrap">
+    <div class="stat"><b>4</b><span>مراحل من التصميم حتى التسليم</span></div>
+    <div class="stat"><b>7</b><span>أدوار — أعلى ما نفّذناه</span></div>
+    <div class="stat"><b>6</b><span>مناطق أعمال منفّذة بالخرطوم</span></div>
+    <div class="stat"><b>كل السودان</b><span>نعمل في جميع الولايات</span></div>
+  </div>
+</section>
+
 <div class="ticks" aria-hidden="true"></div>
 
 <!-- ============ QUICK QUOTE ============ -->
