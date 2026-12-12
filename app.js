@@ -1,6 +1,30 @@
 /* Shared layout rules for all pages, including existing static pages. */
 const layoutRules = document.createElement("style");
 layoutRules.textContent = "section, section :is(h1,h2,h3,[id]){scroll-margin-top:76px} #h-breakdown[hidden], #calc-breakdown[hidden]{display:none}";
+layoutRules.textContent += `
+.num{font-weight:900;font-size:15px;color:#153cbb;background:#fff7d7;border-radius:7px;padding:1px 4px;white-space:nowrap;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.hcall .num{font-size:12px;padding:0;background:transparent}.callbar a{padding-inline:6px;gap:4px}.callbar .num,.wa2 .num{font-size:13px}.callbar .c1 .num{background:transparent}
+.cstrip .secondary-contact{gap:4px}.cstrip .secondary-contact .num{font-size:13px}
+.office-closing{margin:0;background:#0c1730;padding:18px 18px 0}.office-closing img{max-width:680px;width:100%;height:auto;display:block;border-radius:18px;margin:auto}
+body:has(.office-closing) .ftr{padding-bottom:30px}
+@media(max-width:380px){.hcall .num{font-size:11px}.callbar .c2{font-size:12px}.cstrip .wa2{padding-inline:4px;gap:4px}.brand{gap:5px}}
+
+:root{color-scheme:dark;--paper:#10275a;--muted:#d0ddf9}
+body{color:#f5f8ff;background:#091e49}
+.sec--blue,.sec--ink,.sec--paper,.sec--yellow,.prof-2{color:#f5f8ff}
+.sec--blue{background:#102d68}.sec--ink,.office-closing{background:#0a224f}.sec--paper{background:#10275a}.sec--yellow{background:#142f69}.prof-2{background:#183579}
+.phero{background:#1a408a}.phero:after{background:#294f9b}.identity-sign{border:2px solid #91b4ff;box-shadow:0 10px 28px #07163570}.identity-sign{max-width:760px}
+.kick,.sec--blue .kick,.sec--ink .kick,.prof-2 .kick{background:#294d99;color:#f6f9ff;transform:none}
+.card,.spine a,.calc{background:#204483!important;color:#f7faff!important;border-color:#4b73b3}
+.card:before{background:#689bff}.card p,.spine span,.lead,.prof-2 .lead,.note{color:#dae5ff}
+.card .n,.spine .no{color:#aacaff;opacity:1;-webkit-text-stroke:0}.chips a,.rail a{background:#21478b!important;border-color:#658ed0!important;color:#f7faff!important}.rail a b{color:#c3d8ff!important}
+.fld input,.fld select,.fld textarea{background:#112e64;color:#fff;border-color:#678acf}.fld input::placeholder,.fld textarea::placeholder{color:#c9daf7}.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:#a5c6ff;box-shadow:0 0 0 2px #a5c6ff55}.fld input.bad{border-color:#ffacac}
+.brk td{border-color:#567db6}.brk tr.sum td,.brk tr.sum output{color:#fcfdff}.note a{text-decoration:underline}.err{color:#ffd0d0}.ok{background:#d9f1ee;color:#104d54}.total{background:#133068}.total output{color:#fff}.estimate-note{background:#cbdfff;color:#102b5b}
+.ph{color:#d3e2ff;border-color:#91b4ff}.soon{opacity:1;color:#d4e0fb}.ftr{background:#102c65}.cstrip,.callbar{background:#0b2354}.callbar .c2,.cstrip .wa2{background:#2253ad;border-color:#648ddd}
+#design-offer .wrap>div{background:#17376f!important;border:1px solid #ecd676}.hero .kicker{color:#fff;background:#153565dd;border-color:#8eafef}
+.ftr a:has(.num),.chips a:has(.num){opacity:1}.callbar a:focus-visible,.chips a:focus-visible,.cstrip a:focus-visible{outline:2px solid #b7d3ff}
+body:has(#identity){padding-bottom:86px}
+`;
 document.head.appendChild(layoutRules);
 
 /* ====== price table (demo values — replace with the company's real rates) ====== */
@@ -59,6 +83,25 @@ function wire(ids) {
 wire({ area: "h-area", floors: "h-floors", cols: "h-cols", out: "h-out", prompt: "h-prompt", breakdown: "h-breakdown" });
 wire({ area: "area", floors: "floors", cols: "cols", out: "out", prompt: "calc-prompt", breakdown: "calc-breakdown" });
 
+/* Keep department navigation current on older copies of the shared shell. */
+const serviceNav = [['dept-struct.html', 'أعمال البناء والتنفيذ'], ['dept-arch.html', 'التصميم المعماري والانشائي'], ['dept-renovation.html', 'ترميم وصيانة المنازل'], ['dept-interior.html', 'أعمال الديكور والواجهات'], ['dept-facilities.html', 'صيانة المباني والمرافق']];
+function departmentLinks(root){
+  for(const [href,label] of serviceNav){const a=document.createElement('a'); a.href=href; a.textContent=label; root.append(a);}
+}
+const drawerSection = [...document.querySelectorAll('.dpanel h4')].find(n=>n.textContent.trim()==='الأقسام');
+if(drawerSection&&!drawerSection.hasAttribute('data-dept-nav')){
+  const next = drawerSection.nextElementSibling;
+  let node=next; while(node&&node.tagName==='A'){const after=node.nextElementSibling;node.remove();node=after;}
+  const links=document.createDocumentFragment(); departmentLinks(links); drawerSection.after(links);
+}
+const footerNav=document.querySelector('.ftr .fnav');
+if(footerNav&&!document.querySelector('[data-dept-footer]')){
+  const nav=document.createElement('nav');nav.className='fnav';nav.setAttribute('aria-label','أقسام الشركة');departmentLinks(nav);footerNav.after(nav);
+}
+
+for(const a of document.querySelectorAll('.callbar .c2,.cstrip .wa2')){
+  if(!a.querySelector('.num')){const n=document.createElement('span');n.className='num';n.dir='ltr';n.textContent='0922 390 460';a.append(n);}
+}
 /* ====== drawer ====== */
 (function () {
   const b = document.getElementById("burger");
@@ -112,8 +155,9 @@ wireForm(3, "طلب تشطيب", [["p3", "رقم التليفون"], ["ad3", "ا
   const v = document.getElementById("heroVid");
   if (!v) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const parts = [1, 2, 3, 4];
-  Promise.all(parts.map(n => fetch("hero-vid-" + n + ".b64").then(r => r.text()).catch(() => "")))
+  const parts = Array.from({length:Number(v.dataset.parts || 4)}, (_,i)=>i+1);
+  const clip = v.dataset.clip || "hero-vid";
+  Promise.all(parts.map(n => fetch(clip + "-" + n + ".b64").then(r => r.text()).catch(() => "")))
     .then(txts => {
       const s = txts.join("");
       if (!s) return;
