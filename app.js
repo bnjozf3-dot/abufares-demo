@@ -1,3 +1,8 @@
+/* Shared layout rules for all pages, including existing static pages. */
+const layoutRules = document.createElement("style");
+layoutRules.textContent = "section, section :is(h1,h2,h3,[id]){scroll-margin-top:76px} #h-breakdown[hidden], #calc-breakdown[hidden]{display:none}";
+document.head.appendChild(layoutRules);
+
 /* ====== price table (demo values — replace with the company's real rates) ====== */
 const PRICE = {
   currency: "ج.س",
@@ -24,13 +29,19 @@ function wire(ids) {
   const out = document.getElementById(ids.out);
   if (!a || !f || !out) return;
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const prompt = document.getElementById(ids.prompt);
+  const breakdown = document.getElementById(ids.breakdown);
   const run = () => {
-    const r = calc(parseFloat(a.value), parseInt(f.value, 10), parseInt(c && c.value, 10) || 0);
-    if (!r) { out.textContent = "—"; ["b-area", "b-build", "b-cols", "b-floors"].forEach(i => set(i, "—")); return; }
+    const area = a.valueAsNumber, floors = Number(f.value), cols = c && c.value ? c.valueAsNumber : 0;
+    const r = Number.isFinite(area) && Number.isInteger(floors) && floors >= 1 && floors <= 7 && Number.isInteger(cols) && cols >= 0 ? calc(area, floors, cols) : null;
+    const ready = r && Number.isFinite(r.total);
+    if (breakdown) breakdown.hidden = !ready;
+    if (prompt) prompt.hidden = !!ready;
+    if (!ready) { out.textContent = breakdown ? "" : "—"; return; }
     out.textContent = CUR(r.total);
     set("b-area", fmt(r.areaTotal) + " م²");
     set("b-build", CUR(r.build));
-    set("b-cols", c && c.value ? CUR(r.columns) : "—");
+    set("b-cols", CUR(r.columns));
     set("b-floors", r.floors + (r.floors === 1 ? " دور" : " أدوار"));
   };
   [a, f, c].forEach(el => el && el.addEventListener("input", run));
@@ -45,8 +56,8 @@ function wire(ids) {
       .join("") + '<tr><td>العمود (لكل دور)</td><td>' + CUR(PRICE.perColumn) + "</td></tr>";
   }
 }
-wire({ area: "h-area", floors: "h-floors", cols: "h-cols", out: "h-out" });
-wire({ area: "area", floors: "floors", cols: "cols", out: "out" });
+wire({ area: "h-area", floors: "h-floors", cols: "h-cols", out: "h-out", prompt: "h-prompt", breakdown: "h-breakdown" });
+wire({ area: "area", floors: "floors", cols: "cols", out: "out", prompt: "calc-prompt", breakdown: "calc-breakdown" });
 
 /* ====== drawer ====== */
 (function () {
