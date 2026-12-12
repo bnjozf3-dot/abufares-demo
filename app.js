@@ -25,6 +25,7 @@ body{color:#f5f8ff;background:#091e49}
 #design-offer .wrap>div{background:#17376f!important;border:1px solid #ecd676}.hero .kicker{color:#fff;background:#153565dd;border-color:#8eafef}
 .ftr a:has(.num),.chips a:has(.num){opacity:1}.callbar a:focus-visible,.chips a:focus-visible,.cstrip a:focus-visible{outline:2px solid #b7d3ff}
 body:has(#identity){padding-bottom:86px}
+@media(max-width:640px){.hero{min-height:430px}.hero video,.hero .poster{object-position:50% 32%}}
 `;
 document.head.appendChild(layoutRules);
 
