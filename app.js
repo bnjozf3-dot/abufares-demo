@@ -13,24 +13,9 @@ const BRAND_MARK = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAA
   // social links become named buttons, in the footer only
   const social = '.ftr a[href*="facebook.com"],.ftr a[href*="instagram.com"],.ftr a[href="https://wa.me/249922390460"]';
   const css = document.createElement("style");
-  css.textContent = social + '{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:12px;font-weight:800;font-size:13.5px;line-height:1;color:#fff;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.38)}'
+  css.textContent = social + '{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;min-height:48px;padding:0;border-radius:12px;font-weight:800;font-size:13.5px;line-height:1;color:#fff;background:rgba(255,255,255,.10);border:1.5px solid rgba(255,255,255,.38)}'
     + social.replace(/,/g, ':hover,') + ':hover{background:rgba(255,255,255,.2)}';
   document.head.appendChild(css);
-  // social links show the network logo inside a square button, with an accessible name
-  const ICONS = {
-    facebook: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V14h2.7v8h3.2z"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg>',
-    whatsapp: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1.1-1.2-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.3-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg>'
-  };
-  const SOCIAL_MAP = [[/facebook/i, 'facebook', 'فيسبوك'], [/instagram/i, 'instagram', 'إنستقرام'], [/wa\.me/i, 'whatsapp', 'واتساب']];
-  document.querySelectorAll(social).forEach(a => {
-    const hit = SOCIAL_MAP.find(m => m[0].test(a.getAttribute('href') || ''));
-    if (!hit) return;
-    a.innerHTML = ICONS[hit[1]];
-    a.setAttribute('aria-label', hit[2]);
-    a.setAttribute('title', hit[2]);
-    a.style.width = '48px'; a.style.height = '48px'; a.style.padding = '0'; a.style.minHeight = '48px';
-  });
 
   // the office section still holds a 1px placeholder image: hide the empty block until a real photo exists
   const hideEmptyOffice = () => {
