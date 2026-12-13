@@ -226,6 +226,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <h2 class="t">اطلب تصميم خرطتك</h2>
   <p>الطلب بيشمل المخططات المعمارية والإنشائية والميكانيكية والصرف الصحي والكهرباء. كمّل بيانات الأرض ورقم التلفون، والطلب بيوصلنا على واتساب بالسعر والتفاصيل.</p>
   <form id="dpf" novalidate>
+    <div class="fld"><label for="dp-name">اسم المالك</label><input id="dp-name" type="text" autocomplete="name"></div>
     <div class="fld"><label for="dp-area2">مساحة الأرض (م²)</label><input id="dp-area2" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
     <div class="fld"><label for="dp-floors2">عدد الطوابق</label><select id="dp-floors2"><option value="" selected disabled>اختر عدد الطوابق</option>
       <option value="0">أرضي فقط</option><option value="1">أرضي + 1</option><option value="2">أرضي + 2</option>
@@ -305,6 +306,7 @@ const DESIGN_PRICES = {
   const $ = id => document.getElementById(id);
   const sel = $("dp-floors"), area = $("dp-area");
   const sel2 = $("dp-floors2"), area2 = $("dp-area2");
+  const nameEl = $("dp-name");
   const phone = $("dp-phone"), place = $("dp-place");
   const out = $("dp-out"), exact = $("dp-exact"), total = $("dp-total");
   const ctx = $("dp-ctx"), prompt = $("dp-prompt"), summary = $("dp-summary");
@@ -354,23 +356,30 @@ const DESIGN_PRICES = {
   if (form) form.addEventListener("submit", e => {
     e.preventDefault();
     const r = rowOf(sel.value);
+    const nm = (nameEl && nameEl.value || "").trim();
     const tel = clean(phone && phone.value);
     const where = (place && place.value || "").trim();
     const a = area && area.value ? Math.round(area.valueAsNumber) : null;
+    const badName = !nm;
     const badPhone = !tel || tel.replace(/\D/g,"").length < 7;
     const badPlace = !where;
+    if (nameEl) { nameEl.classList.toggle("bad", badName); nameEl.setAttribute("aria-invalid", String(badName)); }
     if (phone) { phone.classList.toggle("bad", badPhone); phone.setAttribute("aria-invalid", String(badPhone)); }
     if (place) { place.classList.toggle("bad", badPlace); place.setAttribute("aria-invalid", String(badPlace)); }
     if (!r) { err.hidden = false; err.textContent = "اختار عدد الطوابق الأول."; sel.focus(); return; }
-    if (badPhone || badPlace) {
+    if (badName || badPhone || badPlace) {
+      const miss = [];
+      if (badName) miss.push("اسم المالك");
+      if (badPhone) miss.push("رقم التلفون");
+      if (badPlace) miss.push("مكان الأرض");
       err.hidden = false;
-      err.textContent = badPhone && badPlace ? "اكتب رقم التلفون ومكان الأرض قبل الإرسال."
-        : badPhone ? "اكتب رقم التلفون قبل الإرسال." : "اكتب مكان الأرض قبل الإرسال.";
-      (badPhone ? phone : place).focus();
+      err.textContent = "اكتب " + miss.join(" و") + " قبل الإرسال.";
+      (badName ? nameEl : badPhone ? phone : place).focus();
       return;
     }
     err.hidden = true;
     const lines = ["طلب تصميم خرط | شركة أبو فارس الهندسية",
+      "الاسم: " + nm,
       "عدد الطوابق: " + r.label,
       a && a > 0 ? "مساحة الأرض: " + a + " م²" : null,
       "مكان الأرض: " + where,
@@ -387,6 +396,6 @@ const DESIGN_PRICES = {
   run();
 })();
 </script>
-<script src="app.js?v=theme1"></script>
+<script src="app.js?v=owner1"></script>
 </body>
 </html>

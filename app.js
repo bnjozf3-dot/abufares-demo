@@ -1,3 +1,14 @@
+/* ====== map target: the only place the Google Maps search is set ====== */
+/* When the engineer sends the exact pin, change MAP_QUERY here and nowhere else. */
+const MAP_QUERY = "مربع 8 كافوري الخرطوم بحري";
+(function () {
+  const applyMap = () => {
+    const href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(MAP_QUERY);
+    document.querySelectorAll("a[data-map]").forEach(a => { a.href = href; });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", applyMap); else applyMap();
+})();
+
 /* Shared layout rules for all pages, including existing static pages. */
 const layoutRules = document.createElement("style");
 layoutRules.textContent = "section, section :is(h1,h2,h3,[id]){scroll-margin-top:76px} #h-breakdown[hidden], #calc-breakdown[hidden]{display:none}";
@@ -369,8 +380,8 @@ function wireForm(number, title, fields) {
   if (reopen) f.querySelector('button[type="submit"]').disabled = false;
 }
 wireForm(1, "طلب مراسلات", [["n1", "الاسم"], ["p1", "رقم التليفون"], ["l1", "مكان الموقع"], ["w1", "الطلب"]]);
-wireForm(2, "طلب تنفيذ", [["p2", "رقم التليفون / واتساب"], ["a2", "المساحة (م²)"], ["fl2", "عدد الطوابق"], ["c2", "عدد الأعمدة"]]);
-wireForm(3, "طلب تشطيب", [["p3", "رقم التليفون"], ["ad3", "العنوان"], ["l3", "مكان الموقع"], ["s3", "النطاق"]]);
+wireForm(2, "طلب تنفيذ", [["nm2", "الاسم"], ["p2", "رقم التليفون / واتساب"], ["md2", "مكان المشروع"], ["a2", "المساحة (م²)"], ["fl2", "عدد الطوابق"], ["c2", "عدد الأعمدة"]]);
+wireForm(3, "طلب تشطيب", [["nm3", "الاسم"], ["p3", "رقم التليفون"], ["ad3", "العنوان"], ["l3", "مكان الموقع"], ["s3", "النطاق"]]);
 
 /* ====== hero video from base64 parts ====== */
 (function () {
