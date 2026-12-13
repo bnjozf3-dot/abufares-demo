@@ -320,7 +320,7 @@ if(footerNav&&!document.querySelector('[data-dept-footer]')){
   const nav=document.createElement('nav');nav.className='fnav';nav.setAttribute('aria-label','أقسام الشركة');departmentLinks(nav);footerNav.after(nav);
 }
 
-for(const a of document.querySelectorAll('.callbar .c2,.cstrip .wa2')){
+for(const a of document.querySelectorAll('.cstrip .wa2')){
   if(!a.querySelector('.num')){const n=document.createElement('span');n.className='num';n.dir='ltr';n.textContent='0922 390 460';a.append(n);}
 }
 /* ====== drawer ====== */
