@@ -190,15 +190,9 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 <section class="sec sec--paper"><div class="wrap">
   <div class="calc" id="dp">
     <div class="fld"><label for="dp-area">مساحة الأرض (م²)</label><input id="dp-area" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
-    <div class="fld"><label for="dp-floors">عدد الطوابق</label><select id="dp-floors" autocomplete="off">
-      <option value="" selected disabled>اختر عدد الطوابق</option>
-      <option value="0">أرضي فقط</option>
-      <option value="1">أرضي + 1</option>
-      <option value="2">أرضي + 2</option>
-      <option value="3">أرضي + 3</option>
-      <option value="4">أرضي + 4</option>
-      <option value="5">أرضي + 5</option>
-    </select></div>
+    <div class="fld"><label for="dp-floors">عدد الطوابق</label><select id="dp-floors" autocomplete="off"><option value="" selected disabled>اختر عدد الطوابق</option>
+      <option value="0">أرضي فقط</option><option value="1">أرضي + 1</option><option value="2">أرضي + 2</option>
+      <option value="3">أرضي + 3</option><option value="4">أرضي + 4</option><option value="5">أرضي + 5</option></select></div>
     <p class="note" id="dp-prompt" role="status">اختار عدد الطوابق لعرض سعر التصميم.</p>
     <div class="total" id="dp-total" hidden>
       <span style="font-size:12.5px;font-weight:800;opacity:.9">سعر تصميم الخرط</span>
@@ -217,11 +211,24 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 <section class="sec sec--ink" id="dp-contact"><div class="wrap">
   <span class="kick">تصميم الخرط</span>
   <h2 class="t">اطلب تصميم خرطتك</h2>
-  <p>اختار عدد الطوابق واكتب مساحة الأرض، وبعدها ابعتلنا الطلب على واتساب — نرجع ليك بالسعر والتفاصيل.</p>
-  <p class="lead" id="dp-summary">لسه ما اخترت عدد الطوابق.</p>
+  <p>كمّل بيانات الأرض ورقم التلفون، والطلب بيوصلنا على واتساب بالسعر والتفاصيل.</p>
+  <form id="dpf" novalidate>
+    <div class="fld"><label for="dp-area2">مساحة الأرض (م²)</label><input id="dp-area2" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
+    <div class="fld"><label for="dp-floors2">عدد الطوابق</label><select id="dp-floors2"><option value="" selected disabled>اختر عدد الطوابق</option>
+      <option value="0">أرضي فقط</option><option value="1">أرضي + 1</option><option value="2">أرضي + 2</option>
+      <option value="3">أرضي + 3</option><option value="4">أرضي + 4</option><option value="5">أرضي + 5</option></select></div>
+    <div class="fld"><label for="dp-phone">رقم التلفون</label><input id="dp-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثال 0912345678"></div>
+    <div class="fld"><label for="dp-place">مكان الأرض</label><input id="dp-place" type="text" placeholder="مثال: كافوري، قريب من مسجد النور" autocomplete="off"></div>
+    <p class="err" id="dp-err" role="alert" hidden></p>
+    <button class="btn btn-y" type="submit">أرسل الطلب على واتساب</button>
+    <div id="dp-ok" class="ok" hidden role="status">بيتبعت على واتساب الشركة — كمّل الإرسال هناك
+      <br><a data-wa-reopen target="_blank" rel="noopener noreferrer" style="text-decoration:underline">افتح الرسالة في واتساب مرة تانية</a>
+    </div>
+  </form>
+  <p class="lead" id="dp-summary" style="margin-top:14px">لسه ما اخترت عدد الطوابق.</p>
   <div class="chips">
-    <a id="dp-wa" href="https://wa.me/249922390460" target="_blank" rel="noopener noreferrer">واتساب — أرسل الطلب</a>
     <a href="tel:+249922390460">☎ <span class="num" dir="ltr">0922 390 460</span></a>
+    <a href="https://wa.me/249922390460" target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
   </div>
 </div></section>
 <section class="cstrip">
@@ -282,51 +289,87 @@ const DESIGN_PRICES = {
   ]
 };
 (function () {
-  const sel = document.getElementById("dp-floors");
-  const area = document.getElementById("dp-area");
-  const out = document.getElementById("dp-out");
-  const exact = document.getElementById("dp-exact");
-  const total = document.getElementById("dp-total");
-  const ctx = document.getElementById("dp-ctx");
-  const prompt = document.getElementById("dp-prompt");
-  const summary = document.getElementById("dp-summary");
-  const wa = document.getElementById("dp-wa");
-  const offer = document.getElementById("dp-offer");
-  const rates = document.getElementById("dp-rates");
+  const $ = id => document.getElementById(id);
+  const sel = $("dp-floors"), area = $("dp-area");
+  const sel2 = $("dp-floors2"), area2 = $("dp-area2");
+  const phone = $("dp-phone"), place = $("dp-place");
+  const out = $("dp-out"), exact = $("dp-exact"), total = $("dp-total");
+  const ctx = $("dp-ctx"), prompt = $("dp-prompt"), summary = $("dp-summary");
+  const form = $("dpf"), err = $("dp-err"), ok = $("dp-ok");
+  const reopen = ok ? ok.querySelector("[data-wa-reopen]") : null;
+  const offer = $("dp-offer"), rates = $("dp-rates");
   if (!sel || !out) return;
 
-  // شريط الخصم: يظهر فقط إذا كان مفعّلاً وقبل تاريخ الانتهاء
   const today = new Date(); today.setHours(0,0,0,0);
   const until = new Date(DESIGN_PRICES.validUntil + "T00:00:00");
   if (offer && (!DESIGN_PRICES.showDiscount || today > until)) offer.hidden = true;
 
   const money = m => m + " مليون ج.س";
   const digits = m => String(Math.round(parseFloat(m) * 1000000)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " ج.س";
+  const rowOf = v => DESIGN_PRICES.rows.find(x => String(x.floors) === v);
 
-  if (rates) {
-    rates.innerHTML = DESIGN_PRICES.rows.map(r => '<tr><td>' + r.label + "</td><td>" + money(r.million) + "</td></tr>").join("");
-  }
+  if (rates) rates.innerHTML = DESIGN_PRICES.rows.map(r => "<tr><td>" + r.label + "</td><td>" + money(r.million) + "</td></tr>").join("");
 
   function run() {
-    const r = DESIGN_PRICES.rows.find(x => String(x.floors) === sel.value);
+    const r = rowOf(sel.value);
     const a = area && area.value ? Math.round(area.valueAsNumber) : null;
     if (!r) {
       total.hidden = true; ctx.hidden = true; prompt.hidden = false;
       summary.textContent = "لسه ما اخترت عدد الطوابق.";
-      wa.href = "https://wa.me/249922390460";
       return;
     }
-    prompt.hidden = true;
-    total.hidden = false;
+    prompt.hidden = true; total.hidden = false;
     out.textContent = money(r.million);
     exact.textContent = digits(r.million);
     ctx.hidden = false;
     ctx.textContent = a && a > 0 ? "مساحة الأرض: " + a + " م² — سعر التصميم حسب عدد الطوابق " + r.label + "." : "اكتب مساحة الأرض عشان تظهر مع الطلب.";
-    summary.textContent = "الطلب: تصميم خرط — " + r.label + (a && a > 0 ? " — مساحة الأرض " + a + " م²" : "") + " — السعر المعروض " + money(r.million) + ".";
-    wa.href = "https://wa.me/249922390460?text=" + encodeURIComponent("طلب تصميم خرط | شركة أبو فارس الهندسية\nعدد الطوابق: " + r.label + (a && a > 0 ? "\nمساحة الأرض: " + a + " م²" : "") + "\nالسعر المعروض: " + money(r.million));
+    summary.textContent = "السعر المعروض: " + money(r.million) + (a && a > 0 ? " — مساحة الأرض " + a + " م²" : "");
   }
-  sel.addEventListener("change", run);
-  if (area) area.addEventListener("input", run);
+
+  // مزامنة الحاسبة مع نموذج الطلب (بدون حلقات)
+  function syncFromCalc() { if (sel2) sel2.value = sel.value; if (area2) area2.value = area.value; }
+  function syncFromForm() { sel.value = sel2.value; area.value = area2.value; run(); }
+
+  sel.addEventListener("change", () => { syncFromCalc(); run(); });
+  if (area) area.addEventListener("input", () => { syncFromCalc(); run(); });
+  if (sel2) sel2.addEventListener("change", syncFromForm);
+  if (area2) area2.addEventListener("input", syncFromForm);
+
+  const clean = v => (v || "").replace(/[^0-9٠-٩۰-۹+]/g, "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+
+  if (form) form.addEventListener("submit", e => {
+    e.preventDefault();
+    const r = rowOf(sel.value);
+    const tel = clean(phone && phone.value);
+    const where = (place && place.value || "").trim();
+    const a = area && area.value ? Math.round(area.valueAsNumber) : null;
+    const badPhone = !tel || tel.replace(/\D/g,"").length < 7;
+    const badPlace = !where;
+    if (phone) { phone.classList.toggle("bad", badPhone); phone.setAttribute("aria-invalid", String(badPhone)); }
+    if (place) { place.classList.toggle("bad", badPlace); place.setAttribute("aria-invalid", String(badPlace)); }
+    if (!r) { err.hidden = false; err.textContent = "اختار عدد الطوابق الأول."; sel.focus(); return; }
+    if (badPhone || badPlace) {
+      err.hidden = false;
+      err.textContent = badPhone && badPlace ? "اكتب رقم التلفون ومكان الأرض قبل الإرسال."
+        : badPhone ? "اكتب رقم التلفون قبل الإرسال." : "اكتب مكان الأرض قبل الإرسال.";
+      (badPhone ? phone : place).focus();
+      return;
+    }
+    err.hidden = true;
+    const lines = ["طلب تصميم خرط | شركة أبو فارس الهندسية",
+      "عدد الطوابق: " + r.label,
+      a && a > 0 ? "مساحة الأرض: " + a + " م²" : null,
+      "مكان الأرض: " + where,
+      "رقم التلفون: " + tel,
+      "السعر المعروض: " + money(r.million)].filter(Boolean);
+    const url = "https://wa.me/249922390460?text=" + encodeURIComponent(lines.join("\n"));
+    if (reopen) reopen.href = url;
+    ok.hidden = false;
+    window.open(url, "_blank", "noopener,noreferrer");
+    ok.scrollIntoView({ block: "center" });
+  });
+
+  if (sel2 && !sel2.value) sel2.value = "";
   run();
 })();
 </script>
