@@ -175,7 +175,6 @@ body:has(#identity){padding-bottom:86px}
 }
 
 @media(max-width:640px){
-  .cstrip{display:none}
   body{padding-bottom:132px}
   .ftr{padding-bottom:24px}
 }
