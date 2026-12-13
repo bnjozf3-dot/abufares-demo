@@ -414,3 +414,16 @@ if (window.AF_EN) {
     }).catch(function () {});
   });
 })();
+
+/* ====== عدّاد الزوار (طرف أول، بلا كوكيز) ====== */
+(function () {
+  try {
+    if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
+    var url = 'https://abufares-panel.pages.dev/api/hit';
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(url, new Blob(['1'], { type: 'text/plain' }));
+    } else {
+      fetch(url, { method: 'POST', body: '1', keepalive: true, mode: 'no-cors' });
+    }
+  } catch (e) {}
+})();
