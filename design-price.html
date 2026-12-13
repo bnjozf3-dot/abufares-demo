@@ -227,7 +227,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <p>الطلب بيشمل المخططات المعمارية والإنشائية والميكانيكية والصرف الصحي والكهرباء. كمّل بيانات الأرض ورقم التلفون، والطلب بيوصلنا على واتساب بالسعر والتفاصيل.</p>
   <form id="dpf" novalidate>
     <div class="fld"><label for="dp-name">اسم المالك</label><input id="dp-name" type="text" autocomplete="name"></div>
-    <div class="fld"><label for="dp-area2">مساحة الأرض (م²)</label><input id="dp-area2" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
+    <div class="fld"><label for="dp-area2">مساحة الأرض (م²)</label><input id="dp-area2" type="number" required min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
     <div class="fld"><label for="dp-floors2">عدد الطوابق</label><select id="dp-floors2"><option value="" selected disabled>اختر عدد الطوابق</option>
       <option value="0">أرضي فقط</option><option value="1">أرضي + 1</option><option value="2">أرضي + 2</option>
       <option value="3">أرضي + 3</option><option value="4">أرضي + 4</option><option value="5">أرضي + 5</option></select></div>
@@ -333,6 +333,12 @@ const DESIGN_PRICES = {
       summary.style.display = "none"; summary.textContent = "";
       return;
     }
+    if (!(a > 0)) {
+      total.hidden = true; ctx.hidden = false; prompt.hidden = true;
+      ctx.textContent = "اكتب مساحة الأرض الأول عشان يظهر السعر.";
+      summary.style.display = "none"; summary.textContent = "";
+      return;
+    }
     prompt.hidden = true; total.hidden = false;
     out.textContent = money(r.million);
     exact.textContent = digits(r.million);
@@ -361,27 +367,30 @@ const DESIGN_PRICES = {
     const where = (place && place.value || "").trim();
     const a = area && area.value ? Math.round(area.valueAsNumber) : null;
     const badName = !nm;
+    const badArea = !(a > 0);
     const badPhone = !tel || tel.replace(/\D/g,"").length < 7;
     const badPlace = !where;
     if (nameEl) { nameEl.classList.toggle("bad", badName); nameEl.setAttribute("aria-invalid", String(badName)); }
+    if (area2) { area2.classList.toggle("bad", badArea); area2.setAttribute("aria-invalid", String(badArea)); }
     if (phone) { phone.classList.toggle("bad", badPhone); phone.setAttribute("aria-invalid", String(badPhone)); }
     if (place) { place.classList.toggle("bad", badPlace); place.setAttribute("aria-invalid", String(badPlace)); }
-    if (!r) { err.hidden = false; err.textContent = "اختار عدد الطوابق الأول."; sel.focus(); return; }
-    if (badName || badPhone || badPlace) {
+    if (!r) { err.hidden = false; err.style.display = "block"; err.textContent = "اختار عدد الطوابق الأول."; sel.focus(); return; }
+    if (badName || badArea || badPhone || badPlace) {
       const miss = [];
       if (badName) miss.push("اسم المالك");
+      if (badArea) miss.push("مساحة الأرض");
       if (badPhone) miss.push("رقم التلفون");
       if (badPlace) miss.push("مكان الأرض");
-      err.hidden = false;
+      err.hidden = false; err.style.display = "block";
       err.textContent = "اكتب " + miss.join(" و") + " قبل الإرسال.";
-      (badName ? nameEl : badPhone ? phone : place).focus();
+      (badName ? nameEl : badArea ? area2 : badPhone ? phone : place).focus();
       return;
     }
-    err.hidden = true;
+    err.hidden = true; err.style.display = "none";
     const lines = ["طلب تصميم خرط | شركة أبو فارس الهندسية",
       "الاسم: " + nm,
+      "مساحة الأرض: " + a + " م²",
       "عدد الطوابق: " + r.label,
-      a && a > 0 ? "مساحة الأرض: " + a + " م²" : null,
       "مكان الأرض: " + where,
       "رقم التلفون: " + tel,
       "السعر المعروض: " + money(r.million)].filter(Boolean);
