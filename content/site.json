@@ -1,0 +1,468 @@
+{
+  "repo": "bnjozf3-dot/abufares-demo",
+  "pages": {
+    "projects": "projects.html",
+    "projectsEn": "projects-en.html",
+    "price": "design-price.html"
+  },
+  "galleries": {
+    "executed": [
+      {
+        "src": "proj-23.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-41.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-26.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-24.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-14.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-35.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-03.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-36.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-19.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-01.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-02.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-04.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-05.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-06.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-08.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-09.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-10.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-11.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-15.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-16.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-17.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-22.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-25.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-31.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-32.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-33.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-37.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-38.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-39.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-40.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-28.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-29.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-34.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-12.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-18.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-20.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-21.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-27.jpg",
+        "alt": "مشروع منفذ"
+      },
+      {
+        "src": "proj-30.jpg",
+        "alt": "مشروع منفذ"
+      }
+    ],
+    "designs": [
+      {
+        "src": "proj-07.jpg",
+        "alt": "تصميم مقترح"
+      },
+      {
+        "src": "design-03.jpg",
+        "alt": "تصميم داخلي"
+      },
+      {
+        "src": "design-02.jpg",
+        "alt": "تصميم داخلي"
+      },
+      {
+        "src": "design-05.jpg",
+        "alt": "تصميم داخلي"
+      },
+      {
+        "src": "design-04.jpg",
+        "alt": "تصميم داخلي"
+      },
+      {
+        "src": "proj-13.jpg",
+        "alt": "تصميم مقترح"
+      },
+      {
+        "src": "design-01.jpg",
+        "alt": "تصميم داخلي"
+      }
+    ]
+  },
+  "texts": {
+    "hero.kicker": {
+      "label": "السطر الصغير فوق عنوان الرئيسية",
+      "value": "الخرطوم · جميع ولايات السودان",
+      "type": "text",
+      "files": [
+        "index.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    },
+    "hero.paragraph": {
+      "label": "فقرة الرئيسية تحت العنوان",
+      "value": "تصميم وحساب كميات، هيكل خرساني، تشطيبات وتسليم مفتاح — بمسؤولية واحدة من أول مخطط لآخر مفتاح.",
+      "type": "text",
+      "files": [
+        "index.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    },
+    "tagline": {
+      "label": "شعار الشركة",
+      "value": "الدقة في التصميم، والإتقان في التنفيذ.",
+      "type": "text",
+      "files": [
+        "index.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    },
+    "address": {
+      "label": "العنوان",
+      "value": "العنوان: كافوري مربع 8 مقابل كلية الجزيرة، الخرطوم بحري",
+      "type": "text",
+      "files": [
+        "about.html",
+        "area-abusad.html",
+        "area-azhari.html",
+        "area-kafouri.html",
+        "area-omdurman.html",
+        "area-sharq.html",
+        "area-thawrat.html",
+        "calculator.html",
+        "careers.html",
+        "contact.html",
+        "dept-arch.html",
+        "dept-facilities.html",
+        "dept-interior.html",
+        "dept-renovation.html",
+        "dept-struct.html",
+        "design-price.html",
+        "faq.html",
+        "gallery-facades.html",
+        "gallery-finishes.html",
+        "gallery-gypsum.html",
+        "gallery-structural.html",
+        "index.html",
+        "news-1.html",
+        "news-2.html",
+        "news-3.html",
+        "news.html",
+        "projects.html",
+        "register-exec.html",
+        "register-finish.html",
+        "stage-1.html",
+        "stage-2.html",
+        "stage-3.html",
+        "stage-4.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    },
+    "phone.primary": {
+      "label": "رقم الاتصال والواتساب",
+      "value": "0922 390 460",
+      "type": "phone",
+      "tel": "+249922390460",
+      "wa": "249922390460",
+      "files": [
+        "about.html",
+        "area-abusad.html",
+        "area-azhari.html",
+        "area-kafouri.html",
+        "area-omdurman.html",
+        "area-sharq.html",
+        "area-thawrat.html",
+        "calculator.html",
+        "careers.html",
+        "contact-en.html",
+        "contact.html",
+        "dept-arch-en.html",
+        "dept-arch.html",
+        "dept-facilities-en.html",
+        "dept-facilities.html",
+        "dept-interior-en.html",
+        "dept-interior.html",
+        "dept-renovation-en.html",
+        "dept-renovation.html",
+        "dept-struct-en.html",
+        "dept-struct.html",
+        "design-price.html",
+        "faq.html",
+        "gallery-facades.html",
+        "gallery-finishes.html",
+        "gallery-gypsum.html",
+        "gallery-structural.html",
+        "index-en.html",
+        "index.html",
+        "news-1.html",
+        "news-2.html",
+        "news-3.html",
+        "news.html",
+        "projects-en.html",
+        "projects.html",
+        "register-exec.html",
+        "register-finish.html",
+        "stage-1.html",
+        "stage-2.html",
+        "stage-3.html",
+        "stage-4.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    },
+    "phone.backup": {
+      "label": "الرقم الاحتياطي",
+      "value": "0912 789 131",
+      "type": "text",
+      "files": [
+        "about.html",
+        "area-abusad.html",
+        "area-azhari.html",
+        "area-kafouri.html",
+        "area-omdurman.html",
+        "area-sharq.html",
+        "area-thawrat.html",
+        "calculator.html",
+        "careers.html",
+        "contact-en.html",
+        "contact.html",
+        "dept-arch-en.html",
+        "dept-arch.html",
+        "dept-facilities-en.html",
+        "dept-facilities.html",
+        "dept-interior-en.html",
+        "dept-interior.html",
+        "dept-renovation-en.html",
+        "dept-renovation.html",
+        "dept-struct-en.html",
+        "dept-struct.html",
+        "design-price.html",
+        "faq.html",
+        "gallery-facades.html",
+        "gallery-finishes.html",
+        "gallery-gypsum.html",
+        "gallery-structural.html",
+        "index-en.html",
+        "index.html",
+        "news-1.html",
+        "news-2.html",
+        "news-3.html",
+        "news.html",
+        "projects-en.html",
+        "projects.html",
+        "register-exec.html",
+        "register-finish.html",
+        "stage-1.html",
+        "stage-2.html",
+        "stage-3.html",
+        "stage-4.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    },
+    "email": {
+      "label": "البريد الإلكتروني",
+      "value": "abofarisengineering131@gmail.com",
+      "type": "email",
+      "files": [
+        "about.html",
+        "area-abusad.html",
+        "area-azhari.html",
+        "area-kafouri.html",
+        "area-omdurman.html",
+        "area-sharq.html",
+        "area-thawrat.html",
+        "calculator.html",
+        "careers.html",
+        "contact-en.html",
+        "contact.html",
+        "dept-arch-en.html",
+        "dept-arch.html",
+        "dept-facilities-en.html",
+        "dept-facilities.html",
+        "dept-interior-en.html",
+        "dept-interior.html",
+        "dept-renovation-en.html",
+        "dept-renovation.html",
+        "dept-struct-en.html",
+        "dept-struct.html",
+        "design-price.html",
+        "faq.html",
+        "gallery-facades.html",
+        "gallery-finishes.html",
+        "gallery-gypsum.html",
+        "gallery-structural.html",
+        "index-en.html",
+        "index.html",
+        "news-1.html",
+        "news-2.html",
+        "news-3.html",
+        "news.html",
+        "projects-en.html",
+        "projects.html",
+        "register-exec.html",
+        "register-finish.html",
+        "stage-1.html",
+        "stage-2.html",
+        "stage-3.html",
+        "stage-4.html",
+        "theme-dark.html",
+        "theme-gold.html",
+        "theme-light.html"
+      ]
+    }
+  },
+  "prices": {
+    "showDiscount": true,
+    "discountPct": 10,
+    "validUntil": "2026-12-17",
+    "rows": [
+      {
+        "floors": 0,
+        "label": "أرضي فقط",
+        "million": "2.5"
+      },
+      {
+        "floors": 1,
+        "label": "أرضي + 1",
+        "million": "3.5"
+      },
+      {
+        "floors": 2,
+        "label": "أرضي + 2",
+        "million": "4.5"
+      },
+      {
+        "floors": 3,
+        "label": "أرضي + 3",
+        "million": "5.5"
+      },
+      {
+        "floors": 4,
+        "label": "أرضي + 4",
+        "million": "6.8"
+      },
+      {
+        "floors": 5,
+        "label": "أرضي + 5",
+        "million": "7.9"
+      }
+    ]
+  }
+}
