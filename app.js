@@ -282,7 +282,27 @@ const PRICE = {
 };
 
 const fmt = n => new Intl.NumberFormat("en-US").format(Math.round(n));
-const CUR = n => fmt(n) + " " + PRICE.currency;
+// سعر الدولار: بيتقرأ من content/site.json. لو مش متسجّل، الأسعار تظهر بالجنيه بس.
+let USD_RATE = null;
+const CUR = n => fmt(n) + " " + PRICE.currency + (USD_RATE ? " ≈ $" + fmt(n / USD_RATE) : "");
+
+// إعدادات الأسعار من اللوحة: سعر المتر للأرضي + زيادة كل دور + سعر الدولار
+function applyPriceConfig(d) {
+  if (!d) return;
+  const m = d.money && Number(d.money.usdRate);
+  USD_RATE = m > 0 ? m : null;
+  const c = d.calculator || {};
+  const base = Number(c.perM2Base), step = Number(c.perFloorStep);
+  if (base > 0) {
+    const perM2 = {};
+    for (let f = 1; f <= 7; f++) perM2[f] = Math.round(base + (f - 1) * (Number.isFinite(step) ? step : 0));
+    PRICE.perM2 = perM2;
+  }
+  if (Number(c.perColumn) > 0) PRICE.perColumn = Number(c.perColumn);
+  document.querySelectorAll("#rates").forEach(el => { delete el.dataset.done; });
+  document.querySelectorAll("[id$='-area'], #area").forEach(el => el.dispatchEvent(new Event("input", { bubbles: true })));
+}
+fetch("content/site.json", { cache: "no-store" }).then(r => r.json()).then(applyPriceConfig).catch(() => {});
 
 function calc(area, floors, cols) {
   if (!(area > 0) || !(floors >= 1)) return null;

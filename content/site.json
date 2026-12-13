@@ -436,33 +436,51 @@
       {
         "floors": 0,
         "label": "أرضي فقط",
-        "million": "2.5"
+        "million": "3.2"
       },
       {
         "floors": 1,
         "label": "أرضي + 1",
-        "million": "3.5"
+        "million": "3.8"
       },
       {
         "floors": 2,
         "label": "أرضي + 2",
-        "million": "4.5"
+        "million": "5.4"
       },
       {
         "floors": 3,
         "label": "أرضي + 3",
-        "million": "5.5"
+        "million": "6.7"
       },
       {
         "floors": 4,
         "label": "أرضي + 4",
-        "million": "6.8"
+        "million": "7.8"
       },
       {
         "floors": 5,
         "label": "أرضي + 5",
-        "million": "7.9"
+        "million": "8.9"
+      },
+      {
+        "floors": 6,
+        "label": "أرضي + 6",
+        "million": "10.9"
+      },
+      {
+        "floors": 7,
+        "label": "أرضي + 7",
+        "million": "11.7"
       }
     ]
+  },
+  "money": {
+    "usdRate": null
+  },
+  "calculator": {
+    "perM2Base": 95000,
+    "perFloorStep": 10000,
+    "perColumn": 180000
   }
 }
