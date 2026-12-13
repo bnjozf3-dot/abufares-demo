@@ -163,6 +163,8 @@ body:has(#identity){padding-bottom:86px}
   body{padding-bottom:132px}
   .ftr{padding-bottom:24px}
 }
+#location{padding-top:72px;scroll-margin-top:96px}
+@media(min-width:641px){#location{padding-top:88px;scroll-margin-top:104px}}
 
 `;
 document.head.appendChild(layoutRules);
