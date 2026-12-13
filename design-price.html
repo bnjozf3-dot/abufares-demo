@@ -190,7 +190,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 <section class="sec sec--paper"><div class="wrap">
   <span class="kick">خدمات التصميم</span>
   <h2 class="t">تصميم كافة المخططات الهندسية</h2>
-  <p class="lead">نقدم لكم من شركة أبوفارس الهندسية خدماتنا في مجال البناء والمقاولات الحديث: تصميم كافة المخططات الهندسية الخرائطة المعمارية والمخططات الانشائية والميكانيكية ومخططات للصرف الصحي ومخططات الكهرباء.</p>
+  <p class="lead">نقدم لكم من شركة أبوفارس الهندسية خدماتنا في مجال البناء والمقاولات الحديث: تصميم كافة المخططات الهندسية الخرائط المعمارية والمخططات الانشائية والميكانيكية ومخططات للصرف الصحي ومخططات الكهرباء.</p>
   <div class="grid g2">
     <div class="card"><h3>المخططات المعمارية</h3></div>
     <div class="card"><h3>المخططات الإنشائية</h3></div>
@@ -238,7 +238,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <br><a data-wa-reopen target="_blank" rel="noopener noreferrer" style="text-decoration:underline">افتح الرسالة في واتساب مرة تانية</a>
     </div>
   </form>
-  <p class="lead" id="dp-summary" style="margin-top:14px">لسه ما اخترت عدد الطوابق.</p>
+  <p class="lead" id="dp-summary" style="margin-top:14px;display:none"></p>
   <div class="chips">
     <a href="tel:+249922390460">☎ <span class="num" dir="ltr">0922 390 460</span></a>
     <a href="https://wa.me/249922390460" target="_blank" rel="noopener noreferrer">واتساب مباشر</a>
@@ -328,7 +328,7 @@ const DESIGN_PRICES = {
     const a = area && area.value ? Math.round(area.valueAsNumber) : null;
     if (!r) {
       total.hidden = true; ctx.hidden = true; prompt.hidden = false;
-      summary.textContent = "لسه ما اخترت عدد الطوابق.";
+      summary.style.display = "none"; summary.textContent = "";
       return;
     }
     prompt.hidden = true; total.hidden = false;
@@ -336,6 +336,7 @@ const DESIGN_PRICES = {
     exact.textContent = digits(r.million);
     ctx.hidden = false;
     ctx.textContent = a && a > 0 ? "مساحة الأرض: " + a + " م² — سعر التصميم حسب عدد الطوابق " + r.label + "." : "اكتب مساحة الأرض عشان تظهر مع الطلب.";
+    summary.style.display = "block";
     summary.textContent = "السعر المعروض: " + money(r.million) + (a && a > 0 ? " — مساحة الأرض " + a + " م²" : "");
   }
 
