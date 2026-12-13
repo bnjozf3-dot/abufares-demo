@@ -107,8 +107,8 @@ themeStyle.textContent = `
 :root[data-theme="light"] .card .n,:root[data-theme="light"] .spine .no{color:#a2761f;-webkit-text-stroke:1.5px #b8892b}
 :root[data-theme="light"] .chips a,:root[data-theme="light"] .rail a{background:#ffffff!important;border-color:#d9c9a2!important;color:#14224a!important}
 :root[data-theme="light"] .rail a b{color:#6b5a2f!important}
-:root[data-theme="light"] .fld input,:root[data-theme="light"] .fld select,:root[data-theme="light"] .fld textarea{background:#ffffff;color:#14224a;border-color:#cfc3a8}
-:root[data-theme="light"] .fld input::placeholder,:root[data-theme="light"] .fld textarea::placeholder{color:#6f7b8f}
+:root[data-theme="light"] .fld input,:root[data-theme="light"] .fld select,:root[data-theme="light"] .fld textarea{background:#f8f2e6;color:#14224a;border-color:#b9a883}
+:root[data-theme="light"] .fld input::placeholder,:root[data-theme="light"] .fld textarea::placeholder{color:#6a6456}
 :root[data-theme="light"] .fld input:focus,:root[data-theme="light"] .fld select:focus,:root[data-theme="light"] .fld textarea:focus{border-color:#a97d20;box-shadow:0 0 0 2px #a97d2055}
 :root[data-theme="light"] .brk td{border-color:#e4dbc6}
 :root[data-theme="light"] .brk tr.sum td,:root[data-theme="light"] .brk tr.sum output{color:#f6f3ea}
@@ -197,8 +197,8 @@ themeStyle.textContent = `
 :root[data-theme="gold"] .card .n,:root[data-theme="gold"] .spine .no{color:#a2761f;-webkit-text-stroke:1.5px #b8892b}
 :root[data-theme="gold"] .chips a,:root[data-theme="gold"] .rail a{background:#fffaf0!important;border-color:#d8c194!important;color:#1a2340!important}
 :root[data-theme="gold"] .rail a b{color:#6b5a2f!important}
-:root[data-theme="gold"] .fld input,:root[data-theme="gold"] .fld select,:root[data-theme="gold"] .fld textarea{background:#fffdf7;color:#1a2340;border-color:#d3c09a}
-:root[data-theme="gold"] .fld input::placeholder,:root[data-theme="gold"] .fld textarea::placeholder{color:#6f7b8f}
+:root[data-theme="gold"] .fld input,:root[data-theme="gold"] .fld select,:root[data-theme="gold"] .fld textarea{background:#f7eed8;color:#1a2340;border-color:#b99f6c}
+:root[data-theme="gold"] .fld input::placeholder,:root[data-theme="gold"] .fld textarea::placeholder{color:#6a5f4a}
 :root[data-theme="gold"] .fld input:focus,:root[data-theme="gold"] .fld select:focus,:root[data-theme="gold"] .fld textarea:focus{border-color:#a97d20;box-shadow:0 0 0 2px #a97d2055}
 :root[data-theme="gold"] .brk td{border-color:#e0cda3}
 :root[data-theme="gold"] .brk tr.sum td,:root[data-theme="gold"] .brk tr.sum output{color:#f8f2e4}
@@ -245,7 +245,7 @@ document.head.appendChild(themeStyle);
       mark(t); b.blur();
     });
   }
-  mark(document.documentElement.getAttribute("data-theme") || "blue");
+  mark(document.documentElement.getAttribute("data-theme") || "light");
   if (!THEME_SWITCHER) for (const s of document.querySelectorAll(".tsw")) s.remove();
 })();
 

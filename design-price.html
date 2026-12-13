@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><script>try{var t=localStorage.getItem("af-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><script>try{var t=localStorage.getItem("af-theme")||"light";document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <title>حاسبة تصميم الخرط — شركة أبو فارس الهندسية</title>
 <meta name="theme-color" content="#1e4fd8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -188,6 +188,19 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   </div>
 </section>
 <section class="sec sec--paper"><div class="wrap">
+  <span class="kick">خدمات التصميم</span>
+  <h2 class="t">تصميم كافة المخططات الهندسية</h2>
+  <p class="lead">نقدم لكم من شركة أبوفارس الهندسية خدماتنا في مجال البناء والمقاولات الحديث: تصميم كافة المخططات الهندسية الخرائطة المعمارية والمخططات الانشائية والميكانيكية ومخططات للصرف الصحي ومخططات الكهرباء.</p>
+  <div class="grid g2">
+    <div class="card"><h3>المخططات المعمارية</h3></div>
+    <div class="card"><h3>المخططات الإنشائية</h3></div>
+    <div class="card"><h3>المخططات الميكانيكية</h3></div>
+    <div class="card"><h3>مخططات الصرف الصحي</h3></div>
+    <div class="card"><h3>مخططات الكهرباء</h3></div>
+  </div>
+</div></section>
+
+<section class="sec sec--paper"><div class="wrap">
   <div class="calc" id="dp">
     <div class="fld"><label for="dp-area">مساحة الأرض (م²)</label><input id="dp-area" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
     <div class="fld"><label for="dp-floors">عدد الطوابق</label><select id="dp-floors" autocomplete="off"><option value="" selected disabled>اختر عدد الطوابق</option>
@@ -211,7 +224,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 <section class="sec sec--ink" id="dp-contact"><div class="wrap">
   <span class="kick">تصميم الخرط</span>
   <h2 class="t">اطلب تصميم خرطتك</h2>
-  <p>كمّل بيانات الأرض ورقم التلفون، والطلب بيوصلنا على واتساب بالسعر والتفاصيل.</p>
+  <p>الطلب بيشمل المخططات المعمارية والإنشائية والميكانيكية والصرف الصحي والكهرباء. كمّل بيانات الأرض ورقم التلفون، والطلب بيوصلنا على واتساب بالسعر والتفاصيل.</p>
   <form id="dpf" novalidate>
     <div class="fld"><label for="dp-area2">مساحة الأرض (م²)</label><input id="dp-area2" type="number" min="0" step="10" inputmode="numeric" placeholder="مثال 300" autocomplete="off"></div>
     <div class="fld"><label for="dp-floors2">عدد الطوابق</label><select id="dp-floors2"><option value="" selected disabled>اختر عدد الطوابق</option>
