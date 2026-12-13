@@ -31,10 +31,11 @@ a{color:inherit;text-decoration:none}
 /* drawer */
 .drawer{position:fixed;inset:0;z-index:60;background:rgba(6,16,40,.55);display:none}
 .drawer.open{display:block}
-.dpanel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:min(86vw,340px);background:var(--blue-d);color:#fff;padding:18px;overflow:auto}
+.dpanel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:100%;max-width:100%;background:var(--blue-d);color:#fff;padding:18px;overflow:auto}
 .dpanel h4{margin:18px 0 8px;font-size:12px;letter-spacing:.14em;opacity:.7;font-weight:800}
 .dpanel a{display:block;padding:11px 12px;border-radius:12px;font-weight:700;font-size:14.5px}
-.dpanel a:active,.dpanel a:hover{background:rgba(255,255,255,.1)}
+@media(hover:hover){.dpanel a:hover{background:rgba(255,255,255,.1)}}
+@media(min-width:641px){.dpanel{width:min(86vw,340px);max-width:none}}
 .dclose{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;float:left}
 /* hero */
 .hero{position:relative;background:var(--blue-d);color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
@@ -167,6 +168,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <h4>المعرض</h4><a href="gallery-facades.html">الواجهات</a><a href="gallery-gypsum.html">أعمال الجبس</a><a href="gallery-structural.html">الأعمال الإنشائية</a><a href="gallery-finishes.html">التشطيبات</a>
     <h4>أدوات</h4>
     <a href="calculator.html">حاسبة السعر التقديري</a>
+    <a href="design-price.html">حاسبة تصميم الخرط</a>
     <a href="contact.html">مراسلات</a>
     <a href="register-exec.html">تسجيل تنفيذ مشروع</a>
     <a href="register-finish.html">تسجيل تشطيب</a>

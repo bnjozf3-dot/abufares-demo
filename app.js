@@ -41,6 +41,7 @@ body:has(#identity){padding-bottom:86px}
 `;
 document.head.appendChild(layoutRules);
 /* ====== colour themes (blue = current site, plus three reference palettes) ====== */
+const THEME_SWITCHER = true; /* false = remove the colour review strip from every page */
 const themeStyle = document.createElement("style");
 themeStyle.id = "theme-rules";
 themeStyle.textContent = `
@@ -224,11 +225,12 @@ themeStyle.textContent = `
 :root[data-theme="gold"] #design-offer :is(h1,h2,h3,.t,p,.lead,li,b,strong){color:#1a2340!important}
 :root[data-theme="gold"] .ftr :is(.soon,.ph,.lead,.note){color:#f4efe2}
 
-.tsw{display:flex;align-items:center;gap:6px;justify-content:center;padding:6px 10px;background:#0b1220;color:#dfe7f2;font-size:11.5px;font-weight:800;flex-wrap:wrap}
+.tsw{display:flex;align-items:center;gap:6px;justify-content:center;padding:6px 10px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;flex-wrap:wrap}
 .tsw-l{opacity:.7}
 .tsw button{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;font:inherit;padding:4px 9px;border-radius:999px;cursor:pointer}
 .tsw button i{width:11px;height:11px;border-radius:50%;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.45)}
 .tsw button.on{background:#fff;color:#0b1220;border-color:#fff}
+body.drawer-open .tsw{display:none}
 @media(max-width:520px){.tsw{gap:5px;font-size:10.5px;padding:5px 8px}.tsw button{padding:3px 7px}.tsw button i{width:10px;height:10px}}
 `;
 document.head.appendChild(themeStyle);
@@ -244,6 +246,7 @@ document.head.appendChild(themeStyle);
     });
   }
   mark(document.documentElement.getAttribute("data-theme") || "blue");
+  if (!THEME_SWITCHER) for (const s of document.querySelectorAll(".tsw")) s.remove();
 })();
 
 /* ====== price table (demo values — replace with the company's real rates) ====== */
@@ -326,9 +329,9 @@ for(const a of document.querySelectorAll('.callbar .c2,.cstrip .wa2')){
   const b = document.getElementById("burger");
   const d = document.getElementById("drawer");
   const x = document.getElementById("dclose");
-  if (b && d) b.addEventListener("click", () => d.classList.add("open"));
-  if (x && d) x.addEventListener("click", () => d.classList.remove("open"));
-  if (d) d.addEventListener("click", e => { if (e.target === d) d.classList.remove("open"); });
+  if (b && d) b.addEventListener("click", () => { d.classList.add("open"); document.body.classList.add("drawer-open"); });
+  if (x && d) x.addEventListener("click", () => { d.classList.remove("open"); document.body.classList.remove("drawer-open"); });
+  if (d) d.addEventListener("click", e => { if (e.target === d) { d.classList.remove("open"); document.body.classList.remove("drawer-open"); } });
 })();
 
 /* ====== forms: prepare a WhatsApp draft, never claim it was sent ====== */
