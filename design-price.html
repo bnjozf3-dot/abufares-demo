@@ -221,6 +221,16 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   </div>
 </div></section>
 
+<section class="sec sec--paper" id="sp"><div class="wrap">
+  <span class="kick">خدمات وأسعار</span>
+  <h2 class="t">خدماتنا وأسعارها</h2>
+  <table class="brk" id="sp-rates">
+    <tr><td>زيارة ميدانية داخل الخرطوم</td><td data-sdg="350000">350,000 ج.س</td></tr>
+    <tr><td>حساب الكميات للدور الأرضي</td><td data-sdg="250000">250,000 ج.س</td></tr>
+  </table>
+  <p class="estimate-note">تقديري: الأسعار تقديرية، والسعر النهائي يُثبَّت بعد زيارة الموقع.</p>
+</div></section>
+
 <section class="sec sec--ink" id="dp-contact"><div class="wrap">
   <span class="kick">تصميم الخرط</span>
   <h2 class="t">اطلب تصميم خرطتك</h2>
@@ -335,10 +345,18 @@ const DESIGN_PRICES = {
     if (!rates) return;
     rates.innerHTML = DESIGN_PRICES.rows.map(r => "<tr><td>" + r.label + "</td><td>" + pair(r.million) + "</td></tr>").join("");
   }
+  function renderServices() {
+    document.querySelectorAll("#sp-rates [data-sdg]").forEach(el => {
+      const v = Number(el.getAttribute("data-sdg"));
+      if (!(v > 0)) return;
+      el.textContent = fmtNum(v) + " ج.س" + (USD_RATE ? " ≈ $" + fmtNum(v / USD_RATE) : "");
+    });
+  }
   renderRates();
+  renderServices();
   fetch("content/site.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const v = d && d.money && Number(d.money.usdRate);
-    if (v > 0) { USD_RATE = v; renderRates(); run(); }
+    if (v > 0) { USD_RATE = v; renderRates(); renderServices(); run(); }
   }).catch(() => {});
 
   function run() {
