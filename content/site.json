@@ -476,7 +476,7 @@
     ]
   },
   "money": {
-    "usdRate": null
+    "usdRate": 12500
   },
   "calculator": {
     "perM2Base": 95000,
