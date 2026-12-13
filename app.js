@@ -317,7 +317,9 @@ wire({ area: "h-area", floors: "h-floors", cols: "h-cols", out: "h-out", prompt:
 wire({ area: "area", floors: "floors", cols: "cols", out: "out", prompt: "calc-prompt", breakdown: "calc-breakdown" });
 
 /* Keep department navigation current on older copies of the shared shell. */
-const serviceNav = [['dept-struct.html', 'أعمال البناء والتنفيذ'], ['dept-arch.html', 'التصميم المعماري والانشائي'], ['dept-renovation.html', 'ترميم وصيانة المنازل'], ['dept-interior.html', 'أعمال الديكور والواجهات'], ['dept-facilities.html', 'صيانة المباني والمرافق']];
+const serviceNavAr = [['dept-struct.html', 'أعمال البناء والتنفيذ'], ['dept-arch.html', 'التصميم المعماري والانشائي'], ['dept-renovation.html', 'ترميم وصيانة المنازل'], ['dept-interior.html', 'أعمال الديكور والواجهات'], ['dept-facilities.html', 'صيانة المباني والمرافق']];
+const serviceNavEn = [['dept-struct-en.html', 'Construction & Execution'], ['dept-arch-en.html', 'Architectural & Structural Design'], ['dept-renovation-en.html', 'Home Renovation & Maintenance'], ['dept-interior-en.html', 'Decoration & Facades'], ['dept-facilities-en.html', 'Building & Facility Maintenance']];
+const serviceNav = window.AF_EN ? serviceNavEn : serviceNavAr;
 function departmentLinks(root){
   for(const [href,label] of serviceNav){const a=document.createElement('a'); a.href=href; a.textContent=label; root.append(a);}
 }
@@ -356,7 +358,7 @@ function wireForm(number, title, fields) {
   f.addEventListener("submit", e => {
     e.preventDefault();
     if (!reopen) return;
-    const lines = [title + " | شركة أبو فارس الهندسية"];
+    const lines = [title + " | " + (window.AF_EN ? "Abu Faris Engineering Co." : "شركة أبو فارس الهندسية")];
     let firstInvalid;
     for (const [id, label] of fields) {
       const el = document.getElementById(id);
@@ -379,9 +381,15 @@ function wireForm(number, title, fields) {
   });
   if (reopen) f.querySelector('button[type="submit"]').disabled = false;
 }
-wireForm(1, "طلب مراسلات", [["n1", "الاسم"], ["p1", "رقم التليفون"], ["l1", "مكان الموقع"], ["w1", "الطلب"]]);
-wireForm(2, "طلب تنفيذ", [["nm2", "الاسم"], ["p2", "رقم التليفون / واتساب"], ["md2", "مكان المشروع"], ["a2", "المساحة (م²)"], ["fl2", "عدد الطوابق"], ["c2", "عدد الأعمدة"]]);
-wireForm(3, "طلب تشطيب", [["nm3", "الاسم"], ["p3", "رقم التليفون"], ["ad3", "العنوان"], ["l3", "مكان الموقع"], ["s3", "النطاق"]]);
+if (window.AF_EN) {
+  wireForm(1, "Contact request", [["n1", "Name"], ["p1", "Phone number"], ["l1", "Project location"], ["w1", "What you need"]]);
+  wireForm(2, "Construction project request", [["nm2", "Name"], ["p2", "Phone / WhatsApp"], ["md2", "Project location"], ["a2", "Area (m²)"], ["fl2", "Floors"], ["c2", "Columns"]]);
+  wireForm(3, "Finishing project request", [["nm3", "Name"], ["p3", "Phone number"], ["ad3", "Address"], ["l3", "Project location"], ["s3", "Scope"]]);
+} else {
+  wireForm(1, "طلب مراسلات", [["n1", "الاسم"], ["p1", "رقم التليفون"], ["l1", "مكان الموقع"], ["w1", "الطلب"]]);
+  wireForm(2, "طلب تنفيذ", [["nm2", "الاسم"], ["p2", "رقم التليفون / واتساب"], ["md2", "مكان المشروع"], ["a2", "المساحة (م²)"], ["fl2", "عدد الطوابق"], ["c2", "عدد الأعمدة"]]);
+  wireForm(3, "طلب تشطيب", [["nm3", "الاسم"], ["p3", "رقم التليفون"], ["ad3", "العنوان"], ["l3", "مكان الموقع"], ["s3", "النطاق"]]);
+}
 
 /* ====== hero video from base64 parts ====== */
 (function () {
