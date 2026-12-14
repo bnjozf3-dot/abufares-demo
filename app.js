@@ -303,7 +303,7 @@ wire({ area: "h-area", floors: "h-floors", cols: "h-cols", out: "h-out", prompt:
 wire({ area: "area", floors: "floors", cols: "cols", out: "out", prompt: "calc-prompt", breakdown: "calc-breakdown" });
 
 /* Keep department navigation current on older copies of the shared shell. */
-const serviceNavAr = [['dept-struct.html', 'أعمال البناء والتنفيذ'], ['dept-arch.html', 'التصميم المعماري والانشائي'], ['dept-renovation.html', 'ترميم وصيانة المنازل'], ['dept-interior.html', 'أعمال الديكور والواجهات'], ['dept-facilities.html', 'صيانة المباني والمرافق']];
+const serviceNavAr = [['dept-struct.html', 'أعمال البناء والتنفيذ'], ['foundations.html', 'القواعد والأعمدة'], ['roofs.html', 'الأسقف'], ['dept-arch.html', 'التصميم المعماري والانشائي'], ['dept-renovation.html', 'ترميم وصيانة المنازل'], ['dept-interior.html', 'أعمال الديكور والواجهات'], ['dept-facilities.html', 'صيانة المباني والمرافق']];
 const serviceNavEn = [['dept-struct-en.html', 'Construction & Execution'], ['dept-arch-en.html', 'Architectural & Structural Design'], ['dept-renovation-en.html', 'Home Renovation & Maintenance'], ['dept-interior-en.html', 'Decoration & Facades'], ['dept-facilities-en.html', 'Building & Facility Maintenance']];
 const serviceNav = window.AF_EN ? serviceNavEn : serviceNavAr;
 function departmentLinks(root){
