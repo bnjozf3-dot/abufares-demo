@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القواعد والأعمدة القصيرة — شركة أبو فارس الهندسية</title>
+<meta name="theme-color" content="#1e4fd8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e4fd8;--blue-d:#0e2f8f;--ink:#0c1730;--yellow:#ffe27a;--yellow-s:#fff4c9;--paper:#fffdf6;--muted:#5a6782;
+--r:16px;--r2:26px;--max:1120px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;padding-bottom:94px;font-family:"Cairo","Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 18px}
+.ph{border-bottom:2px dotted var(--blue);color:var(--blue-d);font-weight:700}
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.hdr-in{display:flex;align-items:center;gap:10px;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover;flex:0 0 auto}
+.brand b{font-size:14.5px;display:block;line-height:1.2;white-space:nowrap}
+.brand small{font-size:8.5px;letter-spacing:.14em;opacity:.85;display:block}
+.hbtn{display:flex;align-items:center;gap:8px}
+.burger{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);border:0;color:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer}
+.hcall{background:var(--yellow);color:var(--ink);font-weight:800;font-size:13px;padding:10px 14px;border-radius:12px;white-space:nowrap}
+/* drawer */
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(6,16,40,.55);display:none}
+.drawer.open{display:block}
+.dpanel{position:absolute;inset-inline-start:0;top:0;bottom:0;width:100%;max-width:100%;background:var(--blue-d);color:#fff;padding:18px;overflow:auto}
+.dpanel h4{margin:18px 0 8px;font-size:12px;letter-spacing:.14em;opacity:.7;font-weight:800}
+.dpanel a{display:block;padding:11px 12px;border-radius:12px;font-weight:700;font-size:14.5px}
+@media(hover:hover){.dpanel a:hover{background:rgba(255,255,255,.1)}}
+@media(min-width:641px){.dpanel{width:min(86vw,340px);max-width:none}}
+.dclose{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:20px;float:left}
+/* hero */
+.identity-sign{width:100%;height:auto;display:block;border-radius:16px}
+.identity-date{color:var(--yellow);font-weight:900;margin:10px 0 2px}
+.hero{isolation:isolate;position:relative;background:var(--blue-d);color:#fff;overflow:hidden;min-height:560px;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero video{z-index:1;opacity:0}
+.hero video.ready{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,20,52,.03) 0%,rgba(8,20,52,.08) 22%,rgba(8,20,52,.63) 46%,rgba(8,20,52,.92) 100%)}
+.hero-in{position:relative;z-index:3;padding:26px 0 22px;width:100%}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;background:rgba(255,226,122,.18);border:1px solid rgba(255,226,122,.5);color:var(--yellow);padding:6px 12px;border-radius:999px}
+.hero .hero-headline{font-size:clamp(1.9rem,8.4vw,3.6rem);line-height:1.14;margin:14px 0 10px;font-weight:900;letter-spacing:-.01em}
+.hero .hero-headline .swipe{background:var(--yellow);color:var(--ink);border-radius:5px;padding:0 6px}
+.hero p{margin:0 0 18px;font-size:15.5px;max-width:34ch;color:#e8eeff}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:900;font-size:15px;border:0;cursor:pointer}
+.btn-y{background:var(--yellow);color:var(--ink)}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-b{background:var(--blue);color:#fff}
+/* stage rail */
+.rail{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible}
+.rail-grid a{justify-content:center}
+.rail a{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);color:#fff;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:800}
+.rail a b{color:var(--yellow);font-size:11px}
+/* sections */
+.sec{padding:44px 0}
+.sec--paper{background:var(--paper)}
+.sec--blue{background:var(--blue);color:#fff}
+.sec--yellow{background:var(--yellow-s)}
+.sec--ink{background:var(--ink);color:#fff}
+.kick{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--blue);background:var(--yellow);padding:5px 11px;border-radius:8px;transform:rotate(-1.2deg)}
+.sec--blue .kick,.sec--ink .kick{background:var(--yellow);color:var(--ink)}
+h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-weight:900}
+.lead{color:var(--muted);margin:0 0 22px;font-size:15px;max-width:52ch}
+.sec--blue .lead,.sec--ink .lead{color:#dbe4ff}
+/* cards */
+.grid{display:grid;gap:14px}
+@media(min-width:720px){.grid.g2{grid-template-columns:1fr 1fr}.grid.g3{grid-template-columns:repeat(3,1fr)}.grid.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border-radius:var(--r2);padding:20px;border:1px solid rgba(12,23,48,.1);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:var(--blue)}
+.card h3{margin:0 0 6px;font-size:1.05rem;font-weight:900}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .n{font-size:34px;font-weight:900;color:var(--yellow);-webkit-text-stroke:1.5px var(--blue);line-height:1}
+/* stage spine */
+.spine{display:grid;gap:12px}
+.spine a{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:var(--r);padding:16px;border:1px solid rgba(12,23,48,.1)}
+.spine .no{font-size:30px;font-weight:900;color:var(--blue);opacity:.22;line-height:1;min-width:46px}
+.spine b{display:block;font-size:15.5px}
+.spine span{font-size:13px;color:var(--muted)}
+/* areas */
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips a{background:#fff;border:1.5px solid var(--blue);color:var(--blue-d);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px}
+/* gallery tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile b{position:absolute;inset-inline:0;bottom:0;background:linear-gradient(transparent,rgba(8,20,52,.85));color:#fff;padding:22px 12px 10px;font-size:13.5px}
+/* profile */
+.prof{display:grid;gap:18px}
+@media(min-width:760px){.prof{grid-template-columns:1.05fr .95fr;align-items:center}}
+.prof figure{margin:0;border-radius:var(--r2);overflow:hidden}
+.prof-2{background:var(--yellow);color:var(--blue-d)}
+.prof-2 .kick{background:var(--blue);color:#fff}
+.prof-2 .lead{color:#3c4a70}
+/* contact strip */
+.secondary-contact{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 6px;font-size:13px;white-space:nowrap}
+.hcall:has(.num){padding-inline:8px;font-size:11px}
+@media(max-width:375px){.brand b{font-size:12px} .brand small{font-size:7px}}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.soon{opacity:.72;font-weight:700}
+.cstrip .soon{grid-column:1/-1;text-align:center;padding:6px 0 0}
+.cstrip{background:var(--ink);color:#fff;padding:26px 0}
+.cstrip .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cstrip a{justify-content:center;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:11px 14px;border-radius:12px;font-weight:800;font-size:13.5px}
+.cstrip .wa2{background:#2f8f6f;border-color:#2f8f6f}
+/* footer */
+.ftr{background:var(--blue-d);color:#dbe4ff;padding:30px 0 96px;font-size:13px}
+.ftr b{color:#fff}
+.fnav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}
+.fnav a{opacity:.9}
+/* callbar */
+.callbar{position:fixed;inset-inline:0;bottom:0;z-index:50;display:flex;gap:10px;padding:10px 14px 12px;background:#0c1730}
+.callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:14px;font-weight:900;font-size:14.5px}
+.callbar .c1{background:var(--yellow);color:var(--ink)}
+.callbar .c2{background:#2f8f6f;color:#fff}
+/* page hero (inner) */
+.phero{background:var(--blue);color:#fff;padding:34px 0 30px;position:relative;overflow:hidden}
+.phero:after{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,226,122,.18)}
+.phero h1{font-size:clamp(1.5rem,6.6vw,2.6rem);margin:12px 0 8px;font-weight:900;line-height:1.2;position:relative;z-index:1}
+.phero p{margin:0;color:#dbe4ff;font-size:14.5px;max-width:46ch;position:relative;z-index:1}
+/* calculator */
+.calc{background:#fff;border-radius:var(--r2);padding:18px;border:1px solid rgba(12,23,48,.1)}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-weight:800;font-size:13.5px;margin-bottom:6px}
+.fld input,.fld select,.fld textarea{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(12,23,48,.18);font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--blue)}
+.total{background:var(--blue);color:#fff;border-radius:var(--r);padding:16px;margin-top:6px}
+.total b{display:block;font-size:12.5px;letter-spacing:.1em;opacity:.85}
+.total output{font-size:clamp(1.5rem,7vw,2.2rem);font-weight:900;color:var(--yellow);display:block;line-height:1.2}
+.estimate-note{background:var(--yellow-s);color:var(--ink);border-radius:10px;padding:9px 11px;margin:8px 0 0;font-weight:900;font-size:14.5px}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.brk{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:13.5px}
+.brk td{padding:9px 4px;border-bottom:1px dashed rgba(12,23,48,.16);vertical-align:top}
+.brk td:first-child{color:var(--muted);font-weight:700;line-height:1.35}
+.brk td:last-child{text-align:left;font-weight:900;white-space:nowrap;font-size:14px}
+.brk tr.sum td{border-bottom:0;padding-top:14px;font-size:14.5px;color:var(--ink)}
+.brk tr.sum output{color:var(--blue);font-size:19px;font-weight:900;white-space:nowrap}
+.err{color:#b42318;font-size:12.5px;margin-top:6px;display:none}
+.ok{display:none;background:#e7f6ec;border:1.5px solid #2f8f6f;color:#14532d;padding:14px;border-radius:12px;font-weight:800}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <div class="brand"><img src="logo.jpg" alt="شعار شركة أبو فارس الهندسية" style="width:46px;height:auto;border-radius:8px;display:block"><span><b>شركة أبو فارس الهندسية</b><small>ABUFARIS ENGINEERING</small></span></div>
+    <div class="hbtn">
+      <a class="lang" href="index-en.html" hreflang="en" aria-label="English" style="display:inline-grid;place-items:center;height:38px;padding:0 12px;border-radius:10px;background:#ebaa2b;color:#031348;font-weight:900;font-size:13px;letter-spacing:.5px;text-decoration:none;border:1px solid #c8971f">EN</a>
+      <a class="hcall" href="tel:+249922390460" aria-label="اتصل على 0922 390 460"><span class="num" dir="ltr">0922 390 460</span></a>
+      <button class="burger" id="burger" aria-label="القائمة">☰</button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <div class="dpanel">
+    <button class="dclose" id="dclose" aria-label="إغلاق">✕</button>
+    <div style="clear:both"></div>
+    <a href="index.html" style="font-weight:900">الرئيسية</a>
+    <h4 data-dept-nav>الأقسام</h4><a href="dept-struct.html">أعمال البناء والتنفيذ</a><a href="foundations.html">القواعد والأعمدة</a><a href="roofs.html">الأسقف</a><a href="dept-arch.html">التصميم المعماري والانشائي</a><a href="dept-renovation.html">ترميم وصيانة المنازل</a><a href="dept-interior.html">أعمال الديكور والواجهات</a><a href="dept-facilities.html">صيانة المباني والمرافق</a>
+    <h4>المراحل</h4><a href="stage-1.html">1. التصميم وحساب الكميات</a><a href="stage-2.html">2. الهيكل الخرساني</a><a href="stage-3.html">3. التشطيبات</a><a href="stage-4.html">4. التسليم المفتاح</a>
+    <h4>المشاريع والمناطق</h4><a href="projects.html">كل المشاريع</a><a href="area-kafouri.html">كافوري</a><a href="area-sharq.html">شرق النيل</a><a href="area-azhari.html">الأزهري</a><a href="area-omdurman.html">أم درمان</a><a href="area-thawrat.html">الثورات</a><a href="area-abusad.html">أبو سعد</a>
+    <h4>المعرض</h4><a href="gallery-facades.html">الواجهات</a><a href="gallery-gypsum.html">أعمال الجبس</a><a href="gallery-structural.html">الأعمال الإنشائية</a><a href="gallery-finishes.html">التشطيبات</a>
+    <h4>أدوات</h4>
+    <a href="calculator.html">حاسبة السعر التقديري</a>
+    <a href="design-price.html">حاسبة تصميم الخرط</a>
+    <a href="contact.html">مراسلات</a>
+    <a href="register-exec.html">تسجيل تنفيذ مشروع</a>
+    <a href="register-finish.html">تسجيل تشطيب</a>
+    <h4>الشركة</h4>
+    <a href="about.html">من نحن</a>
+    <a href="news.html">مقالات</a>
+    <a href="faq.html">الأسئلة الشائعة</a>
+    <a href="careers.html">الوظائف</a>
+  </div>
+</div>
+
+
+<section class="phero">
+  <div class="wrap">
+    <span class="kick">الهيكل الخرساني</span>
+    <h1>القواعد والأعمدة القصيرة</h1>
+    <p>بنود القواعد والأعمدة القصيرة بأسعارها. كل الأسعار هنا للمواد فقط.</p>
+  </div>
+</section>
+
+<section class="sec sec--paper">
+  <div class="wrap">
+    <span class="kick">الأسعار</span>
+    <h2 class="t">المواد فقط</h2>
+<style>
+.welcome{margin:26px 0 0;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid rgba(12,23,48,.10);border-inline-start:4px solid var(--blue);color:var(--ink);font-size:15px;line-height:1.9}
+.welcome p{margin:0}
+.welcome p + p{margin-top:10px}
+.welcome p:first-child{font-weight:900;color:var(--blue-d)}
+@media (max-width:600px){.welcome{padding:14px 15px;font-size:14.5px;line-height:1.95}}
+</style>
+<div class="welcome">
+  <p>عمنا العزيز، مرحباً بك في شركة أبو فارس الهندسية.</p>
+  <p>أنت الآن في صفحة الحسابات التلقائية. اكتب عدد القواعد، ويظهر لك سعر المواد بالجنيه السوداني والدولار.</p>
+  <p>بعدها تُراجع النتيجة من المهندس المختص وتُرسل إليك في ملف PDF.</p>
+</div>
+    <h2 class="t" style="margin-top:26px">حاسبة القواعد والأعمدة القصيرة — المواد فقط</h2>
+<style>
+#fnd-calc .fl-p{margin:14px 0 0;font-size:14px;font-weight:900;color:var(--blue);background:var(--yellow-s);border-radius:9px;padding:9px 12px;line-height:1.6}
+#fnd-calc .ct{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--blue);display:grid;gap:6px}
+#fnd-calc .ct span{font-size:12.5px;font-weight:800;color:#dbe4ff}
+#fnd-calc .ct strong{font-size:20px;font-weight:900;color:var(--yellow);line-height:1.45;word-break:break-word}
+#fnd-calc .ct[hidden],#fnd-calc .fl-p[hidden]{display:none}
+#fnd-calc .hint{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+</style>
+<div class="calc" id="fnd-calc">
+  <div class="fld"><label for="fnd-count">عدد القواعد</label>
+    <input id="fnd-count" type="number" min="1" max="999" step="1" inputmode="numeric" dir="ltr" placeholder="مثال 25" autocomplete="off">
+  </div>
+  <p class="note" id="fnd-prompt" role="status">اكتب عدد القواعد ويظهر سعر المواد فوراً.</p>
+  <div id="fnd-rows" hidden></div>
+  <div class="ct" id="fnd-total" hidden><span>إجمالي المواد</span><strong id="fnd-total-v" aria-live="polite">—</strong></div>
+  <p class="hint">الأعداد المعتادة: 18 · 20 · 23 · 25 · 28 · 30 · 32، وأي عدد آخر يُحسب بنفس سعر القاعدة.</p>
+  <p class="estimate-note">المواد فقط — خرسانة جاهزة</p>
+</div>
+<script>
+  (function(){
+    var API = "https://abufares-panel.pages.dev/api/price";
+    var f = new Intl.NumberFormat("en-US");
+    var el = document.getElementById("fnd-count"),
+        rows = document.getElementById("fnd-rows"),
+        prompt = document.getElementById("fnd-prompt"),
+        total = document.getElementById("fnd-total"),
+        totalV = document.getElementById("fnd-total-v");
+    var cache = {}, t = null;
+    function price(v){
+      if (!cache[v]) {
+        cache[v] = fetch(API + "?kind=foundations&v=" + encodeURIComponent(v), { cache: "no-store" })
+          .then(function(r){ return r.json(); });
+      }
+      return cache[v];
+    }
+    function show(v){
+      v = String(v || "").trim();
+      if (!/^\d{1,3}$/.test(v) || Number(v) < 1) {
+        rows.hidden = true; rows.innerHTML = ""; total.hidden = true; prompt.hidden = false; return;
+      }
+      prompt.hidden = true; rows.hidden = false;
+      var out = rows.querySelector(".fl-p");
+      if (!out) { out = document.createElement("b"); out.className = "fl-p"; rows.appendChild(out); }
+      out.hidden = false; out.textContent = "…";
+      price(v).then(function(d){
+        if (!d || !d.ok) { out.textContent = "تعذّر حساب السعر لهذا العدد"; total.hidden = true; return; }
+        out.textContent = f.format(Number(v)) + " قاعدة — " + f.format(d.sdg) + " ج.س ≈ $" + f.format(d.usd);
+        total.hidden = false;
+        totalV.textContent = f.format(d.sdg) + " ج.س ≈ $" + f.format(d.usd);
+      }).catch(function(){
+        out.textContent = "تعذّر حساب السعر، تحقّق من الاتصال"; total.hidden = true;
+      });
+    }
+    el.addEventListener("input", function(){
+      clearTimeout(t);
+      var v = el.value;
+      t = setTimeout(function(){ show(v); }, 350);
+    });
+  })();
+</script>
+
+  </div>
+</section>
+
+<section class="sec sec--yellow" data-photo-row><div class="wrap"><span class="kick">صور</span><h2 class="t">من أعمال القواعد والأعمدة</h2><div class="tiles">
+  <a class="tile" href="gallery-structural.html"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-20.b64" alt="حفريات الأساسات" loading="lazy"><b aria-hidden="true">حفريات الأساسات</b></a>
+  <a class="tile" href="gallery-structural.html"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-b64="img-24.b64" alt="بلاطة خرسانية وحديد الأعمدة" loading="lazy"><b aria-hidden="true">حديد الأعمدة والبلاطة</b></a>
+</div></div></section>
+
+<section class="sec sec--paper"><div class="wrap"><div class="chips">
+  <a href="contact.html">أرسل تفاصيل موقعك</a><a href="calculator.html">حاسبة السعر التقديري</a><a href="foundations.html">القواعد والأعمدة</a><a href="roofs.html">الأسقف</a>
+</div></div></section>
+<footer class="ftr">
+  <div class="wrap">
+    <img src="logo.jpg" alt="شعار شركة أبو فارس الهندسية" style="width:46px;height:auto;border-radius:8px;display:block">
+    <b>شركة أبو فارس الهندسية</b>
+    <div class="fnav">
+      <a href="index.html">الرئيسية</a>
+      <a href="projects.html">المشاريع</a>
+      <a href="calculator.html">الحاسبة</a>
+      <a href="about.html">من نحن</a>
+      <a href="contact.html">التواصل</a>
+      <a href="faq.html">الأسئلة الشائعة</a>
+      <a href="careers.html">الوظائف</a>
+      <a href="news.html">مقالات</a>
+    </div>
+    <nav class="fnav" data-dept-footer aria-label="أقسام الشركة"><a href="dept-struct.html">أعمال البناء والتنفيذ</a><a href="dept-arch.html">التصميم المعماري والانشائي</a><a href="dept-renovation.html">ترميم وصيانة المنازل</a><a href="dept-interior.html">أعمال الديكور والواجهات</a><a href="dept-facilities.html">صيانة المباني والمرافق</a></nav>
+    <p style="margin:0 0 8px">العنوان: كافوري مربع 8 مقابل كلية الجزيرة، الخرطوم بحري</p>
+    <p style="margin:0 0 8px">اتصال: <a href="tel:+249922390460" aria-label="اتصل على 0922 390 460" title="اتصل على 0922 390 460"><span class="num" dir="ltr">0922 390 460</span></a><br>البريد: <a class="eml" href="mailto:abofarisengineering131@gmail.com"><span class="num" dir="ltr">abofarisengineering131@gmail.com</span></a></p>
+    <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+      <a href="https://www.facebook.com/profile.php?id=100064251543880" target="_blank" rel="noopener noreferrer" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.3-1.5 1.6-1.5h1.6V4.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.3H7.6V14h2.7v8h3.2z"/></svg></a> <a href="https://www.instagram.com/bwfrsllhnds" target="_blank" rel="noopener noreferrer" aria-label="إنستقرام" title="إنستقرام"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      
+      <a href="https://wa.me/249922390460" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1.1-1.2-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.3-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a>
+    </div>
+  </div>
+</footer>
+<div class="callbar">
+  <a class="c1" href="tel:+249922390460" aria-label="اتصل على 0922 390 460" title="اتصال"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+  <a class="c2" href="https://wa.me/249922390460" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1.1-1.2-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.3-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a>
+</div>
+
+<script src="app.js?v=065f0e7"></script>
+</body>
+</html>
