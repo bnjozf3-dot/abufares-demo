@@ -313,6 +313,16 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       recalc();
     }
 
+    // مساحات الأسقف بتتقرأ من السيرفر، فأي مساحة تضيفها الشركة من اللوحة تظهر في القائمة
+    fetch(API + "?kind=roofs", { cache: "no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (!d || !d.ok || !d.areas || !d.areas.length) return;
+        AREAS = d.areas.map(String);
+        if (rows.children.length) build(rows.children.length);
+      })
+      .catch(function(){});
+
     nSel.addEventListener("change", function(){ build(Number(nSel.value) || 0); });
   })();
   </script>
