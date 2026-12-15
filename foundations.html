@@ -196,16 +196,131 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <div class="wrap">
     <span class="kick">الأسعار</span>
     <h2 class="t">المواد فقط</h2>
-    <p class="lead">الأرقام التالية كما وردت من الشركة، للمواد فقط.</p>
-    <table class="brk">
-      <tr><td>القاعدة والعمود القصير</td><td>12.4 مليون ج.س</td></tr>
-      <tr><td>صب الطابق الأرضي — مساحة 200 م²</td><td>137.7 مليون ج.س</td></tr>
-      <tr><td>أعمدة الطابق الأرضي — 18 عمود</td><td>32.3 مليون ج.س</td></tr>
-      <tr><td>أعمدة الطابق الأول — 20 عمود</td><td>37.6 مليون ج.س</td></tr>
-      <tr><td>أعمدة الطابق الثاني — 23 عمود</td><td>40.4 مليون ج.س</td></tr>
-      <tr><td>أعمدة الطابق الثالث — 25 عمود</td><td>44.7 مليون ج.س</td></tr>
-    </table>
-    <p class="estimate-note">كل الأرقام أعلاه للمواد فقط. أي بند غير مذكور هنا لم يُسعَّر بعد، وسنضيفه عند وصول رقمه.</p>
+<style>
+.welcome{margin:26px 0 0;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid rgba(12,23,48,.10);border-inline-start:4px solid var(--blue);color:var(--ink);font-size:15px;line-height:1.9}
+.welcome p{margin:0}
+.welcome p + p{margin-top:10px}
+.welcome p:first-child{font-weight:900;color:var(--blue-d)}
+@media (max-width:600px){.welcome{padding:14px 15px;font-size:14.5px;line-height:1.95}}
+</style>
+<div class="welcome">
+  <p>عمنا العزيز، مرحباً بك في شركة أبو فارس الهندسية.</p>
+  <p>أنت الآن في صفحة الحسابات التلقائية. اختر مساحة السقف أو عدد الأعمدة، ويظهر لك سعر المواد بالجنيه السوداني والدولار.</p>
+  <p>بعدها تُراجع النتيجة من المهندس المختص وتُرسل إليك في ملف PDF.</p>
+</div>
+    <h2 class="t" style="margin-top:26px">حاسبة أعمدة المواد فقط</h2>
+<style>
+#cols-calc .fl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:7px 10px;align-items:center;padding:9px 0;border-bottom:1px dashed rgba(12,23,48,.14)}
+#cols-calc .fl-n{font-weight:900;font-size:14px;color:var(--ink)}
+#cols-calc .fl select,#cols-calc .fl input{width:100%;padding:11px 12px;border-radius:11px;border:1.5px solid rgba(12,23,48,.18);font-family:inherit;font-size:14.5px;background:#fff;color:var(--ink);box-sizing:border-box}
+#cols-calc .fl select:focus,#cols-calc .fl input:focus{outline:none;border-color:var(--blue)}
+#cols-calc .fl-p{grid-column:1/-1;margin:0;font-size:13.5px;font-weight:900;color:var(--blue);background:var(--yellow-s);border-radius:9px;padding:7px 10px;line-height:1.55}
+#cols-calc .ct{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--blue);display:grid;gap:6px}
+#cols-calc .ct span{font-size:12.5px;font-weight:800;color:#dbe4ff}
+#cols-calc .ct strong{font-size:20px;font-weight:900;color:var(--yellow);line-height:1.45;word-break:break-word}
+#cols-calc .ct[hidden],#cols-calc .fl-p[hidden]{display:none}
+</style>
+<div class="calc" id="cols-calc">
+  <div class="fld"><label for="cols-floors">عدد الطوابق في المبنى</label>
+    <select id="cols-floors" autocomplete="off">
+      <option value="" selected disabled>اختر من القائمة</option>
+    </select>
+  </div>
+  <p class="note" id="cols-prompt" role="status">اختر عدد الطوابق، ثم عدد الأعمدة في كل طابق، ويظهر سعر الطابق ثم إجمالي المبنى.</p>
+  <div id="cols-rows" hidden></div>
+  <div class="ct" id="cols-total" hidden><span>إجمالي المواد للمبنى</span><strong id="cols-total-v" aria-live="polite">—</strong></div>
+  <p class="estimate-note">المواد فقط — خرسانة جاهزة</p>
+</div>
+<script>
+  (function(){
+    // قائمة الطوابق — التعديل هنا فقط: أضف أو احذف طابقاً في هذا السطر.
+    var FLOORS = ["الأرضي","الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع"];
+    var WORD = {1:"طابق واحد",2:"طابقان",3:"ثلاثة طوابق",4:"أربعة طوابق",5:"خمسة طوابق",6:"ستة طوابق",7:"سبعة طوابق",8:"ثمانية طوابق",9:"تسعة طوابق",10:"عشرة طوابق"};
+    var API = "https://abufares-panel.pages.dev/api/price";
+    var f = new Intl.NumberFormat("en-US");
+    var UNIT = "عمود";
+    var nSel = document.getElementById("cols-floors"),
+        rows = document.getElementById("cols-rows"),
+        prompt = document.getElementById("cols-prompt"),
+        total = document.getElementById("cols-total"),
+        totalV = document.getElementById("cols-total-v");
+    var cache = {}, keep = {}, rate = 0;
+
+    (function(){
+      var html = '<option value="" selected disabled>اختر من القائمة</option>';
+      for (var k = 1; k <= FLOORS.length; k++) {
+        var lab = k === 1 ? "الأرضي" : "الأرضي حتى " + FLOORS[k-1];
+        html += '<option value="' + k + '">' + lab + '</option>';
+      }
+      nSel.innerHTML = html;
+      nSel.value = "";
+    })();
+
+    function getPrice(v){
+      if (!cache[v]) {
+        cache[v] = fetch(API + "?kind=cols&v=" + encodeURIComponent(v), { cache: "no-store" })
+          .then(function(r){ return r.json(); });
+      }
+      return cache[v];
+    }
+    function recalc(){
+      var sum = 0, any = false;
+      for (var i = 0; i < rows.children.length; i++) {
+        var p = rows.children[i].querySelector(".fl-p");
+        if (p && p.dataset.sdg) { sum += Number(p.dataset.sdg); any = true; }
+      }
+      if (!any) { total.hidden = true; totalV.textContent = "—"; return; }
+      total.hidden = false;
+      totalV.textContent = f.format(sum) + " ج.س ≈ $" + f.format(rate ? Math.round(sum / rate) : 0);
+    }
+    function fill(i){
+      var r = rows.children[i]; if (!r) return;
+      var el = r.querySelector("input"), p = r.querySelector(".fl-p"), v = (el.value || "").trim();
+      delete p.dataset.sdg;
+      if (!(v && isFinite(Number(v)) && Number(v) >= 1 && Math.floor(Number(v)) === Number(v) && Number(v) <= 999)) { p.hidden = true; p.textContent = ""; recalc(); return; }
+      p.hidden = false; p.textContent = "…";
+      getPrice(v).then(function(d){
+        if (!d || !d.ok) { p.textContent = "تعذّر حساب السعر لهذا الطابق"; return; }
+        rate = d.rate || rate;
+        p.dataset.sdg = d.sdg;
+        p.textContent = (UNIT ? v + " " + UNIT + " — " : "") + f.format(d.sdg) + " ج.س ≈ $" + f.format(d.usd);
+        recalc();
+      }).catch(function(){
+        p.textContent = "تعذّر حساب السعر، تحقّق من الاتصال";
+      });
+    }
+    function build(n){
+      rows.innerHTML = "";
+      for (var i = 0; i < n; i++) {
+        var d = document.createElement("div"); d.className = "fl";
+        var nm = document.createElement("span"); nm.className = "fl-n"; nm.textContent = FLOORS[i];
+        var el = document.createElement("input");
+        el.type = "number"; el.min = "1"; el.max = "999"; el.step = "1";
+        el.setAttribute("inputmode", "numeric");
+        el.setAttribute("placeholder", "عدد الأعمدة");
+        el.setAttribute("aria-label", "عدد الأعمدة في الطابق " + FLOORS[i]);
+        (function(idx, node){
+          var t = null;
+          node.addEventListener("input", function(){
+            keep[idx] = node.value;
+            clearTimeout(t);
+            t = setTimeout(function(){ fill(idx); }, 400);
+          });
+        })(i, el);
+        var p = document.createElement("b"); p.className = "fl-p"; p.hidden = true;
+        d.appendChild(nm); d.appendChild(el); d.appendChild(p);
+        rows.appendChild(d);
+        if (keep[i]) { el.value = keep[i]; fill(i); }
+      }
+      rows.hidden = !n;
+      prompt.hidden = !!n;
+      recalc();
+    }
+
+    nSel.addEventListener("change", function(){ build(Number(nSel.value) || 0); });
+  })();
+  </script>
+
   </div>
 </section>
 
