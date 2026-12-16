@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abufarisengineering.com/sitemap.xml
