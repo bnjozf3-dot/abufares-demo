@@ -323,6 +323,25 @@ if(footerNav&&!document.querySelector('[data-dept-footer]')){
 for(const a of document.querySelectorAll('.cstrip .wa2')){
   if(!a.querySelector('.num')){const n=document.createElement('span');n.className='num';n.dir='ltr';n.textContent='0922 390 460';a.append(n);}
 }
+/* ====== عدد فريق العمل — القيمة الوحيدة ====== */
+/* اكتب الرقم هنا فقط، واتركه فارغاً حتى يُتأكد من العدد. لا يوجد رقم مكتوب في أي نص آخر. */
+const TEAM_COUNT = '';
+(function () {
+  const boxes = document.querySelectorAll('[data-team-count]');
+  if (!boxes.length) return;
+  const n = String(TEAM_COUNT).trim();
+  boxes.forEach(function (box) {
+    const line = box.querySelector('.ts-line');
+    if (!line || !n) return;
+    const num = document.createElement('span');
+    num.className = 'ts-num';
+    num.textContent = n;
+    box.insertBefore(num, line);
+    line.textContent = 'مهندساً وفنياً في التصميم والتنفيذ والإشراف، من أول خارطة حتى التسليم.';
+    box.classList.add('has-n');
+  });
+})();
+
 /* ====== drawer ====== */
 (function () {
   const b = document.getElementById("burger");
