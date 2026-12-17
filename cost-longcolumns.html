@@ -201,6 +201,13 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 </div>
 
 
+<div class="printonly phead" aria-hidden="true">
+  <img src="logo.jpg" alt="">
+  <div class="phead-txt">
+    <strong>شركة أبو فارس الهندسية</strong>
+    <small>ABUFARIS ENGINEERING · الدقة في التصميم، والإتقان في التنفيذ.</small>
+  </div>
+</div>
 <section class="phero">
   <div class="wrap">
     <span class="kick">الخدمات والتكاليف</span>
@@ -229,6 +236,16 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <p class="costline">يرجى التواصل مع المهندس المختص لمراجعة تفاصيل التكاليف، ويمكنك حفظ النتيجة كملف PDF وإرسالها له.</p>
   </div>
 </div></section>
+<div class="printonly pfoot" aria-hidden="true">
+  <div class="pfoot-grid">
+    <span><b>هاتف:</b> <span class="num" dir="ltr">0922 390 460</span> · <span class="num" dir="ltr">0912 789 131</span></span>
+    <span><b>واتساب:</b> <span class="num" dir="ltr">0922 390 460</span></span>
+    <span><b>البريد:</b> <span class="num" dir="ltr">abofarisengineering131@gmail.com</span></span>
+    <span><b>الموقع:</b> <span class="num" dir="ltr">abufarisengineering.com</span></span>
+  </div>
+  <div class="pfoot-addr"><b>العنوان:</b> كافوري مربع 8 مقابل كلية الجزيرة، الخرطوم بحري</div>
+  <div class="pfoot-line">للمراجعة وتفاصيل البند: تواصل مع المهندس المختص في شركة أبو فارس الهندسية.</div>
+</div>
 <style>
 #cost .costcard{background:#fff;border:1px solid rgba(12,23,48,.1);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(12,23,48,.05)}
 #cost .costcard h2{margin:0 0 4px}
@@ -255,11 +272,43 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 #cost .costactions .wa{background:#1f9d55}
 #cost .costactions .pdf{background:var(--yellow);color:var(--ink)}
 #cost .costline{margin:10px 0 0;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.7}
+@page{size:A4;margin:14mm 12mm 16mm}
+.printonly{display:none}
 @media print{
-  header,.drawer,.callbar,.ftr,#cost .costactions,#cost .costhint,.phero .kick{display:none !important}
-  body{background:#fff}
+  html,body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.drawer,.callbar,.ftr,#cost .costactions,#cost .costhint{display:none !important}
+  /* العنوان والسطر تحته: أسود على أبيض بدل الأبيض الباهت على خلفية لا تُطبع */
+  .phero{background:#fff !important;color:#0c1730 !important;padding:0 0 10px !important;border-bottom:2px solid #0c1730;margin-bottom:14px}
+  .phero:after{display:none !important}
+  .phero h1{color:#0c1730 !important;font-size:21pt;line-height:1.25;margin:0 0 6px}
+  .phero p{color:#2b2b2b !important;font-size:11pt;line-height:1.6;max-width:none}
   #cost .costcard{border:0;box-shadow:none;padding:0}
-  #cost .costpending{border:1px solid #999}
+  #cost .costcard h2{color:#0c1730;font-size:15pt}
+  #cost .costsub{color:#3a3a3a;font-size:10.5pt}
+  #cost label{color:#0c1730;font-size:10.5pt}
+  #cost input[type=number],#cost select{border:1px solid #6b6b6b !important;background:#fff !important;color:#0c1730 !important;font-size:11pt}
+  #cost .radios label{border:1px solid #6b6b6b !important;background:#fff !important;color:#0c1730 !important}
+  #cost .costout{background:#f7f3e8 !important;border:1px solid #b9b09a !important;border-inline-start:4px solid #c8971f !important}
+  #cost .costnum{color:#0c1730 !important;font-size:20pt}
+  #cost .costnum .usd{color:#3a3a3a !important;font-size:10pt}
+  #cost .costnote{color:#3a3a3a !important;font-size:9.5pt}
+  #cost .costpending{border:1.5px solid #b07c00 !important;background:#fff6e0 !important;color:#5a3d00 !important;font-size:10.5pt}
+  #cost .costline{color:#2b2b2b !important;font-size:10pt}
+  /* ترويسة الهوية والتذييل */
+  .printonly{display:block !important}
+  .phead{display:flex !important;align-items:center;gap:12px;border-bottom:3px solid #c8971f;padding-bottom:10px;margin-bottom:14px}
+  .phead img{width:52px;height:auto;border-radius:8px;display:block}
+  .phead-txt strong{display:block;font-size:15pt;font-weight:900;color:#0c1730;line-height:1.3}
+  .phead-txt small{display:block;font-size:8.5pt;color:#4a4a4a;font-weight:700;letter-spacing:.02em}
+  .pfoot{position:fixed;bottom:0;inset-inline:0;margin:0;border-top:2px solid #0c1730;padding-top:8px;font-size:9.5pt;color:#0c1730;background:#fff}
+  #cost .costcard{page-break-inside:avoid}
+  #cost{padding-bottom:34mm}
+  .pfoot .num{background:none !important;color:#0c1730 !important;padding:0 !important;font-size:inherit !important;font-weight:900 !important}
+  .pfoot-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+  .pfoot-grid span{white-space:nowrap}
+  .pfoot b{font-weight:900}
+  .pfoot-addr{margin-top:4px;color:#2b2b2b}
+  .pfoot-line{margin-top:6px;font-weight:900;color:#0c1730}
 }
 </style>
 <footer class="ftr">
