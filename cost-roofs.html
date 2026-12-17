@@ -235,6 +235,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <label for="c-area">مساحة السقف (م²)</label>
     <input type="number" id="c-area" min="1" step="1" inputmode="numeric" placeholder="مثال: 120">
     <div class="costout" id="cost-out" hidden><span class="costnum" id="cost-num"></span><span class="costnote" id="cost-note"></span></div>
+    <div class="costbreak" id="cost-break" hidden></div>
     <p class="costpending" id="cost-pending" hidden>السعر قيد التأكيد. الإدارة الهندسية لم تثبّت سعر هذا البند بعد، فلا نعرض رقماً غير مؤكد. سجّل بياناتك وأرسلها، وسيتواصل معك المهندس المختص بالتكلفة النهائية.</p>
     <p class="costhint" id="cost-hint" hidden></p>
     <div class="costactions">
@@ -274,6 +275,11 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 #cost .costnote{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.6}
 #cost .costpending{margin:18px 0 6px;padding:16px;border-radius:14px;background:#fff6e0;
   border:1px dashed rgba(200,151,31,.9);font-weight:800;font-size:14px;line-height:1.7;color:#6b4d06}
+#cost .costbreak{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbfaf7;border:1px solid rgba(12,23,48,.12)}
+#cost .costbreak .brow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:800;color:var(--ink);padding:4px 0}
+#cost .costbreak .bl{color:var(--muted)}
+#cost .costbreak .bv{white-space:nowrap}
+#cost .costbreak .bl em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
 #cost .costhint{margin:14px 0 0;font-weight:700;font-size:14px;color:var(--muted)}
 #cost .costactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
 #cost .costactions a,#cost .costactions button{flex:1 1 160px;text-align:center;padding:13px 16px;border-radius:12px;
@@ -303,6 +309,10 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   #cost .costnote{color:#3a3a3a !important;font-size:9.5pt}
   #cost .costpending{border:1.5px solid #b07c00 !important;background:#fff6e0 !important;color:#5a3d00 !important;font-size:10.5pt}
   #cost .costline{color:#2b2b2b !important;font-size:10pt}
+  #cost .costbreak{background:#fff !important;border:1px solid #b9b09a !important}
+  #cost .costbreak .brow{color:#0c1720 !important;font-size:10pt}
+  #cost .costbreak .bl{color:#3a3a3a !important}
+
   /* ترويسة الهوية والتذييل */
   .printonly{display:block !important}
   .phead{display:flex !important;align-items:center;gap:12px;border-bottom:3px solid #c8971f;padding-bottom:10px;margin-bottom:14px}
