@@ -441,7 +441,16 @@ if (window.AF_EN) {
     var url = 'https://abufares-panel.pages.dev/api/hit';
     var body = '1';
     try {
-      body = JSON.stringify({ r: document.referrer || '' });
+      // علامة الزيارات اللي من عندنا: تتثبت مرة واحدة بزيارة ?af_agent=1، وبعدها كل
+      // زيارة من نفس المتصفح تبعتها للوحة فما تتحسب. زائر عادي ما عنده العلامة دي.
+      var mark = '';
+      try {
+        if (location.search.indexOf('af_agent=1') !== -1) {
+          try { localStorage.setItem('af_agent', '1'); } catch (e) {}
+        }
+        mark = localStorage.getItem('af_agent') || '';
+      } catch (e) {}
+      body = JSON.stringify({ r: document.referrer || '', a: mark === '1' ? '1' : '' });
     } catch (e) {}
     if (navigator.sendBeacon) {
       navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }));
