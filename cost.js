@@ -15,11 +15,20 @@ const COST_RATES = {
       { floors: '7', label: 'أرضي + 7', million: '11.7' }
     ]
   },
-  /* دراسة الجدوى وحساب الكميات: ضع الرقم المناسب. لو السعر لكل مشروع اكتب
-     perProject، ولو لكل متر مسطح اكتب perM2. لا تكتب الاثنين معاً. */
-  feasibility: { perProject: '', perM2: '' },
-  /* القواعد والأعمدة القصيرة: سعر القاعدة الواحدة، أو سعر المتر المسطح. */
-  foundations: { perFoundation: '', perM2: '' },
+  /* دراسة الجدوى وحساب الكميات — بالطابق، كما حدّده العميل (17/12/2026):
+     الطابق الأرضي 350,000، وكل طابق إضافي +10% من قيمة الأرضي (35,000)، بحد أقصى 7 طوابق.
+     الحساب جمعي لا تراكمي: 350,000 + (عدد الطوابق الإضافية × 35,000).
+     والزيارة الميدانية داخل ولاية الخرطوم 350,000 منفصلة وغير مشمولة في سعر الدراسة. */
+  feasibility: {
+    ground: 350000,
+    perExtraFloorPct: 10,
+    maxFloors: 7,
+    siteVisit: 350000,
+    siteVisitArea: 'داخل ولاية الخرطوم'
+  },
+  /* القواعد والأعمدة القصيرة: السعر يُقرأ من لوحة الإدارة (/api/price) وهو المرجع.
+     الأرقام هنا احتياطية فقط لو تعذّر الاتصال باللوحة، وهي نفس المعتمد فيها. */
+  foundations: { perFoundation: 11000000, perColumn: 1800000, api: 'https://abufares-panel.pages.dev/api/price' },
   /* السقف: سعر متر السقف المعلق وسعر متر السقف العادي، كل واحد على حدة. */
   roofs: { suspendedPerM2: '', ordinaryPerM2: '' },
   /* الأعمدة الطويلة: سعر العمود لكل دور، أو سعر العمود لكل متر ارتفاع. */
@@ -33,6 +42,26 @@ const COST_RATES = {
   const $ = id => document.getElementById(id);
   const num = el => (el && el.value !== '' && Number.isFinite(el.valueAsNumber) ? el.valueAsNumber : null);
   const fmt = n => new Intl.NumberFormat('en-US').format(Math.round(n));
+
+  const API = COST_RATES.foundations.api;
+  const apiCache = new Map();
+  function apiPrice(kind, v) {
+    const key = kind + ':' + v;
+    if (apiCache.has(key)) return apiCache.get(key);
+    const pr = fetch(API + '?kind=' + encodeURIComponent(kind) + '&v=' + encodeURIComponent(v), { cache: 'no-store' })
+      .then(r => r.json())
+      .then(d => (d && d.ok && Number.isFinite(d.sdg)) ? d.sdg : null)
+      .catch(() => null);
+    apiCache.set(key, pr);
+    return pr;
+  }
+  function breakLines(lines) {
+    const box = $('cost-break');
+    if (!box) return;
+    box.innerHTML = lines.map(l => '<span class="brow"><span class="bl">' + l[0]
+      + (l[2] ? '<em>' + l[2] + '</em>' : '') + '</span><span class="bv">' + l[1] + '</span></span>').join('');
+    box.hidden = lines.length === 0;
+  }
 
   let USD_RATE = null;
   const money = n => '<span class="sdg">' + fmt(n) + ' ج.س</span>'
@@ -69,20 +98,44 @@ const COST_RATES = {
       return show('total', total, (area > 0 ? 'مساحة الأرض: ' + fmt(area) + ' م² — ' : '') + 'سعر التصميم حسب عدد الطوابق: ' + row.label + '.');
     }
     if (item === 'feasibility') {
-      const area = num($('c-area'));
       const r = COST_RATES.feasibility;
-      if (r.perM2 !== '' && area > 0) return show('total', area * Number(r.perM2), 'حساب الجدوى والكميات لمساحة ' + fmt(area) + ' م².');
-      if (r.perProject !== '') return show('total', Number(r.perProject), area > 0 ? 'مساحة البناء: ' + fmt(area) + ' م².' : '');
-      if (r.perM2 !== '' && !(area > 0)) return show('need', null, 'اكتب مساحة البناء بالمتر المسطح.');
-      return show('pending');
+      const sel = $('c-floors');
+      const floors = sel && sel.value !== '' ? Number(sel.value) : null;
+      const extra = floors ? floors - 1 : 0;
+      const step = Math.round(r.ground * r.perExtraFloorPct / 100);
+      if (!(floors >= 1)) return show('need', null, 'اختر عدد الطوابق (من 1 إلى ' + r.maxFloors + ').');
+      if (floors > r.maxFloors) return show('need', null, 'أقصى عدد طوابق للدراسة ' + r.maxFloors + '.');
+      const total = r.ground + extra * step;
+      const extraWord = extra === 0 ? 'لا طوابق إضافية'
+        : extra === 1 ? 'طابق إضافي واحد'
+        : extra === 2 ? 'طابقان إضافيان'
+        : extra + ' طوابق إضافية';
+      const floorsWord = floors === 1 ? 'طابق أرضي فقط' : floors === 2 ? 'طابقان' : floors + ' طوابق';
+      breakLines([
+        ['الطابق الأرضي', fmt(r.ground) + ' ج.س'],
+        [extraWord + (extra > 0 ? ' ×\u00a0' + fmt(step) : ''), extra > 0 ? fmt(extra * step) + ' ج.س' : '—'],
+        ['زيارة ميدانية ' + r.siteVisitArea + ' (منفصلة، غير مشمولة)', fmt(r.siteVisit) + ' ج.س']
+      ]);
+      return show('total', total, 'دراسة الجدوى وحساب الكميات — ' + floorsWord + ': الأرضي ' + fmt(r.ground) + (extra > 0 ? ' + ' + extra + ' ×\u00a0' + fmt(step) + ' (10% لكل طابق إضافي)' : '') + '.');
     }
     if (item === 'foundations') {
-      const count = num($('c-count')), area = num($('c-area'));
+      const q = num($('c-count')), cols = num($('c-cols'));
       const r = COST_RATES.foundations;
-      if (r.perFoundation !== '' && count > 0) return show('total', count * Number(r.perFoundation), 'عدد القواعد: ' + fmt(count) + ' قاعدة.');
-      if (r.perM2 !== '' && area > 0) return show('total', area * Number(r.perM2), 'مساحة البناء: ' + fmt(area) + ' م².');
-      if ((r.perFoundation !== '' || r.perM2 !== '') && !(count > 0) && !(area > 0)) return show('need', null, 'سجّل عدد القواعد أو مساحة البناء.');
-      return show('pending');
+      if (!(q > 0) && !(cols > 0)) { breakLines([]); return show('need', null, 'سجّل عدد القواعد أو عدد الأعمدة القصيرة.'); }
+      Promise.all([
+        q > 0 ? apiPrice('foundations', q) : Promise.resolve(0),
+        cols > 0 ? apiPrice('cols', cols) : Promise.resolve(0)
+      ]).then(([fs, cs]) => {
+        const fUnit = COST_RATES.foundations.perFoundation, cUnit = COST_RATES.foundations.perColumn;
+        const fTotal = fs !== null ? fs : (q > 0 ? q * fUnit : 0);
+        const cTotal = cs !== null ? cs : (cols > 0 ? cols * cUnit : 0);
+        const lines = [];
+        if (q > 0) lines.push(['القواعد (' + fmt(q) + ')', fmt(fTotal) + ' ج.س', fmt(fUnit) + ' ج.س للقاعدة']);
+        if (cols > 0) lines.push(['الأعمدة القصيرة (' + fmt(cols) + ')', fmt(cTotal) + ' ج.س', fmt(cUnit) + ' ج.س للعمود']);
+        breakLines(lines);
+        show('total', fTotal + cTotal, 'الأسعار معتمدة من الإدارة الهندسية، وتشمل المواد فقط.');
+      });
+      return;
     }
     if (item === 'roofs') {
       const area = num($('c-area'));

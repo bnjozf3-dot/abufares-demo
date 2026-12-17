@@ -212,18 +212,19 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <div class="wrap">
     <span class="kick">الخدمات والتكاليف</span>
     <h1>تكلفة القواعد والأعمدة القصيرة</h1>
-    <p>عميلنا العزيز، أنت الآن في الصفحة المتخصصة بتكلفة القواعد والأعمدة القصيرة. سجّل عدد القواعد، وتظهر لك التكلفة تلقائياً.</p>
+    <p>عميلنا العزيز، أنت الآن في الصفحة المتخصصة بتكلفة القواعد والأعمدة القصيرة. سجّل عدد القواعد وعدد الأعمدة القصيرة، وتظهر لك التكلفة تلقائياً.</p>
   </div>
 </section>
 <section class="sec sec--paper" id="cost"><div class="wrap">
   <div class="costcard" data-cost="foundations">
     <h2 class="t">احسب التكلفة</h2>
-    <p class="costsub">سجّل عدد القواعد في المبنى، أو مساحة البناء إن كان العرض على المتر المسطح.</p>
+    <p class="costsub">سعر القاعدة 11,000,000 ج.س، وسعر العمود القصير 1,800,000 ج.س، معتمدة من الإدارة الهندسية وتشمل المواد فقط.</p>
     <label for="c-count">عدد القواعد</label>
     <input type="number" id="c-count" min="1" step="1" inputmode="numeric" placeholder="مثال: 12">
-    <label for="c-area">مساحة البناء (م²) — اختياري</label>
-    <input type="number" id="c-area" min="1" step="1" inputmode="numeric" placeholder="مثال: 300">
+    <label for="c-cols">عدد الأعمدة القصيرة</label>
+    <input type="number" id="c-cols" min="1" step="1" inputmode="numeric" placeholder="مثال: 8">
     <div class="costout" id="cost-out" hidden><span class="costnum" id="cost-num"></span><span class="costnote" id="cost-note"></span></div>
+    <div class="costbreak" id="cost-break" hidden></div>
     <p class="costpending" id="cost-pending" hidden>السعر قيد التأكيد. الإدارة الهندسية لم تثبّت سعر هذا البند بعد، فلا نعرض رقماً غير مؤكد. سجّل بياناتك وأرسلها، وسيتواصل معك المهندس المختص بالتكلفة النهائية.</p>
     <p class="costhint" id="cost-hint" hidden></p>
     <div class="costactions">
@@ -263,6 +264,11 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 #cost .costnote{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.6}
 #cost .costpending{margin:18px 0 6px;padding:16px;border-radius:14px;background:#fff6e0;
   border:1px dashed rgba(200,151,31,.9);font-weight:800;font-size:14px;line-height:1.7;color:#6b4d06}
+#cost .costbreak{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbfaf7;border:1px solid rgba(12,23,48,.12)}
+#cost .costbreak .brow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:800;color:var(--ink);padding:4px 0}
+#cost .costbreak .bl{color:var(--muted)}
+#cost .costbreak .bv{white-space:nowrap}
+#cost .costbreak .bl em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
 #cost .costhint{margin:14px 0 0;font-weight:700;font-size:14px;color:var(--muted)}
 #cost .costactions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
 #cost .costactions a,#cost .costactions button{flex:1 1 160px;text-align:center;padding:13px 16px;border-radius:12px;
@@ -292,6 +298,10 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   #cost .costnote{color:#3a3a3a !important;font-size:9.5pt}
   #cost .costpending{border:1.5px solid #b07c00 !important;background:#fff6e0 !important;color:#5a3d00 !important;font-size:10.5pt}
   #cost .costline{color:#2b2b2b !important;font-size:10pt}
+  #cost .costbreak{background:#fff !important;border:1px solid #b9b09a !important}
+  #cost .costbreak .brow{color:#0c1720 !important;font-size:10pt}
+  #cost .costbreak .bl{color:#3a3a3a !important}
+
   /* ترويسة الهوية والتذييل */
   .printonly{display:block !important}
   .phead{display:flex !important;align-items:center;gap:12px;border-bottom:3px solid #c8971f;padding-bottom:10px;margin-bottom:14px}
@@ -339,7 +349,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <a class="c2" href="https://wa.me/249922390460" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1.1-1.2-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.3-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a>
 </div>
 
-<script src="cost.js?v=d8197545"></script>
+<script src="cost.js?v=cf828b55"></script>
 <script src="app.js?v=43259cb67119"></script>
 </body>
 </html>
