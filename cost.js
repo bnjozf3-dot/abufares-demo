@@ -29,8 +29,14 @@ const COST_RATES = {
   /* القواعد والأعمدة القصيرة: السعر يُقرأ من لوحة الإدارة (/api/price) وهو المرجع.
      الأرقام هنا احتياطية فقط لو تعذّر الاتصال باللوحة، وهي نفس المعتمد فيها. */
   foundations: { perFoundation: 11000000, perColumn: 1800000, api: 'https://abufares-panel.pages.dev/api/price' },
-  /* السقف: سعر متر السقف المعلق وسعر متر السقف العادي، كل واحد على حدة. */
-  roofs: { suspendedPerM2: '', ordinaryPerM2: '' },
+  /* السقف: تسع قوائم كما حدّدها العميل (المعلق + سقف الأرضي + الطوابق 1..7).
+     سعر المتر لكل نوع يُكتب هنا بمفتاحه. أي نوع ما له سعر يظل «قيد التأكيد».
+     جدول اللوحة الحالي (المساحات 160..400) ليس أسعار أنواع، فلا يُستخدم هنا. */
+  roofs: {
+    byType: {
+      suspended: '', f0: '', f1: '', f2: '', f3: '', f4: '', f5: '', f6: '', f7: ''
+    }
+  },
   /* الأعمدة الطويلة: سعر العمود لكل دور، أو سعر العمود لكل متر ارتفاع. */
   longColumns: { perColumnPerFloor: '', perColumnPerMetre: '' }
 };
@@ -139,14 +145,18 @@ const COST_RATES = {
     }
     if (item === 'roofs') {
       const area = num($('c-area'));
-      const type = document.querySelector('input[name="c-type"]:checked');
-      const r = COST_RATES.roofs;
-      const rate = type ? (type.value === 'suspended' ? r.suspendedPerM2 : r.ordinaryPerM2) : '';
-      const label = type ? (type.value === 'suspended' ? 'السقف المعلق' : 'السقف العادي') : '';
-      if (rate !== '' && area > 0) return show('total', area * Number(rate), label + ' — مساحة السقف: ' + fmt(area) + ' م².');
-      if (rate !== '' && !(area > 0)) return show('need', null, 'سجّل مساحة السقف.');
-      if (area > 0 && type && rate === '') return show('pending');
-      if (area > 0 && !type) return show('need', null, 'اختر نوع السقف: معلق أم عادي.');
+      const sel = $('c-type');
+      const type = sel ? sel.value : '';
+      if (!type) { breakLines([]); return show('need', null, 'اختر نوع السقف من القائمة.'); }
+      if (!(area > 0)) { breakLines([]); return show('need', null, 'سجّل مساحة السقف بالمتر المسطح.'); }
+      const rate = COST_RATES.roofs.byType[type];
+      const label = sel.options[sel.selectedIndex].textContent.trim();
+      if (rate !== '' && rate !== undefined) {
+        const total = area * Number(rate);
+        breakLines([[label, fmt(area) + ' م² × ' + fmt(Number(rate)) + ' ج.س/م²']]);
+        return show('total', total, label + ' — مساحة السقف: ' + fmt(area) + ' م².');
+      }
+      breakLines([]);
       return show('pending');
     }
     if (item === 'longColumns') {
