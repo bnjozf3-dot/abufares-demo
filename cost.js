@@ -42,8 +42,10 @@ const COST_RATES = {
       suspended: '', f0: '', f1: '', f2: '', f3: '', f4: '', f5: '', f6: '', f7: ''
     }
   },
-  /* الأعمدة الطويلة: سعر العمود لكل دور، أو سعر العمود لكل متر ارتفاع. */
-  longColumns: { perColumnPerFloor: '', perColumnPerMetre: '' }
+  /* الأعمدة الطويلة: التكلفة = عدد الأعمدة × عدد الأدوار × سعر العمود.
+     سعر العمود يُقرأ من لوحة الإدارة (kind=cols&v=1) وهو المرجع، والاحتياطي هو نفس السعر المعتمد.
+     مفيش أي سعر مربوط بالمسافة أو بالطول: العميل شاله تماماً (17/12/2026). */
+  longColumns: { maxFloors: 7 }
 };
 
 (function () {
@@ -176,12 +178,23 @@ const COST_RATES = {
       return;
     }
     if (item === 'longColumns') {
-      const count = num($('c-count')), height = num($('c-height')), floors = num($('c-floors'));
       const r = COST_RATES.longColumns;
-      if (r.perColumnPerFloor !== '' && count > 0 && floors > 0) return show('total', count * floors * Number(r.perColumnPerFloor), 'عدد الأعمدة: ' + fmt(count) + ' — عدد الأدوار: ' + fmt(floors) + '.');
-      if (r.perColumnPerMetre !== '' && count > 0 && height > 0) return show('total', count * height * Number(r.perColumnPerMetre), 'عدد الأعمدة: ' + fmt(count) + ' — ارتفاع العمود: ' + fmt(height) + ' م.');
-      if ((r.perColumnPerFloor !== '' || r.perColumnPerMetre !== '') && !(count > 0)) return show('need', null, 'سجّل عدد الأعمدة الطويلة.');
-      return show('pending');
+      const count = Math.round(num($('c-count')) || 0);
+      const floors = Math.round(num($('c-floors')) || 0);
+      if (!(count > 0)) { breakLines([]); return show('need', null, 'سجّل عدد الأعمدة الطويلة.'); }
+      if (!(floors > 0)) { breakLines([]); return show('need', null, 'سجّل عدد الأدوار.'); }
+      if (floors > r.maxFloors) { breakLines([]); return show('need', null, 'أقصى عدد أدوار في الحاسبة ' + r.maxFloors + '.'); }
+      const units = count * floors;
+      // سعر العمود الواحد من اللوحة عند كل حساب؛ لو تعذّر الاتصال يُستخدم نفس السعر المعتمد
+      apiPrice('cols', 1).then(unit => {
+        const rate = Number.isFinite(unit) && unit > 0 ? unit : COST_RATES.foundations.perColumn;
+        breakLines([
+          ['عدد الأعمدة × عدد الأدوار', fmt(units) + ' عمود', fmt(count) + ' × ' + fmt(floors) + ' دور'],
+          ['سعر العمود المعتمد', fmt(rate) + ' ج.س', 'من الإدارة الهندسية']
+        ]);
+        show('total', units * rate, 'التكلفة = ' + fmt(count) + ' عمود × ' + fmt(floors) + ' دور × ' + fmt(rate) + ' ج.س.');
+      });
+      return;
     }
     show('pending');
   }
