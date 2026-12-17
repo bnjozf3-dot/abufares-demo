@@ -420,10 +420,14 @@ if (window.AF_EN) {
   try {
     if (navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
     var url = 'https://abufares-panel.pages.dev/api/hit';
+    var body = '1';
+    try {
+      body = JSON.stringify({ r: document.referrer || '' });
+    } catch (e) {}
     if (navigator.sendBeacon) {
-      navigator.sendBeacon(url, new Blob(['1'], { type: 'text/plain' }));
+      navigator.sendBeacon(url, new Blob([body], { type: 'text/plain' }));
     } else {
-      fetch(url, { method: 'POST', body: '1', keepalive: true, mode: 'no-cors' });
+      fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
     }
   } catch (e) {}
 })();
