@@ -33,6 +33,11 @@ const COST_RATES = {
      سعر المتر لكل نوع يُكتب هنا بمفتاحه. أي نوع ما له سعر يظل «قيد التأكيد».
      جدول اللوحة الحالي (المساحات 160..400) ليس أسعار أنواع، فلا يُستخدم هنا. */
   roofs: {
+    /* اللوحة تعرف المساحة فقط، لا نوع السقف: تسع مساحات معتمدة ولكل واحدة سعرها.
+       فالسعر يُقرأ من اللوحة حسب المساحة، وأي مساحة غير معتمدة تظل «قيد التأكيد».
+       200 م² مستثناة بأمر أحمد حتى يراجعها (سعرها لا يوافق بقية الجدول). */
+    api: 'https://abufares-panel.pages.dev/api/price',
+    approvedAreas: [160, 230, 250, 280, 300, 350, 380, 400],
     byType: {
       suspended: '', f0: '', f1: '', f2: '', f3: '', f4: '', f5: '', f6: '', f7: ''
     }
@@ -51,10 +56,10 @@ const COST_RATES = {
 
   const API = COST_RATES.foundations.api;
   const apiCache = new Map();
-  function apiPrice(kind, v) {
+  function apiPrice(kind, v, base) {
     const key = kind + ':' + v;
     if (apiCache.has(key)) return apiCache.get(key);
-    const pr = fetch(API + '?kind=' + encodeURIComponent(kind) + '&v=' + encodeURIComponent(v), { cache: 'no-store' })
+    const pr = fetch((base || API) + '?kind=' + encodeURIComponent(kind) + '&v=' + encodeURIComponent(v), { cache: 'no-store' })
       .then(r => r.json())
       .then(d => (d && d.ok && Number.isFinite(d.sdg)) ? d.sdg : null)
       .catch(() => null);
@@ -149,15 +154,26 @@ const COST_RATES = {
       const type = sel ? sel.value : '';
       if (!type) { breakLines([]); return show('need', null, 'اختر نوع السقف من القائمة.'); }
       if (!(area > 0)) { breakLines([]); return show('need', null, 'سجّل مساحة السقف بالمتر المسطح.'); }
-      const rate = COST_RATES.roofs.byType[type];
+      const R = COST_RATES.roofs;
       const label = sel.options[sel.selectedIndex].textContent.trim();
+      const rate = R.byType[type];
+      // سعر خاص بالنوع لو أُضيف لاحقاً
       if (rate !== '' && rate !== undefined) {
         const total = area * Number(rate);
         breakLines([[label, fmt(area) + ' م² × ' + fmt(Number(rate)) + ' ج.س/م²']]);
         return show('total', total, label + ' — مساحة السقف: ' + fmt(area) + ' م².');
       }
-      breakLines([]);
-      return show('pending');
+      // وإلا: السعر المعتمد في اللوحة لهذه المساحة، يُقرأ عند كل حساب
+      if (R.approvedAreas.indexOf(Math.round(area)) === -1 || Math.round(area) !== area) {
+        breakLines([]);
+        return show('pending');
+      }
+      apiPrice('roofs', area, COST_RATES.roofs.api).then(sdg => {
+        if (!sdg) { breakLines([]); return show('pending'); }
+        breakLines([[label, fmt(area) + ' م²'], ['السعر المعتمد للمساحة', fmt(sdg) + ' ج.س']]);
+        show('total', sdg, label + ' — مساحة السقف: ' + fmt(area) + ' م². السعر المعتمد للمساحة من الإدارة الهندسية، ويراجع المهندس تفاصيل النوع.');
+      });
+      return;
     }
     if (item === 'longColumns') {
       const count = num($('c-count')), height = num($('c-height')), floors = num($('c-floors'));
