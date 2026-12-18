@@ -338,7 +338,7 @@ const DESIGN_PRICES = {
   const rowOf = v => DESIGN_PRICES.rows.find(x => String(x.floors) === v);
 
   // سعر الدولار: بيتقرأ من content/site.json. لو مش متسجّل، السعر يظهر بالجنيه بس.
-  let USD_RATE = null;
+  let USD_RATE = 12500;   // الافتراضي 12,500 — content/site.json بيحدّثه لو موجود
   const fmtNum = n => new Intl.NumberFormat("en-US").format(Math.round(n));
   const sdgOf = m => Math.round(parseFloat(m) * 1000000);
   const pair = m => fmtNum(sdgOf(m)) + " ج.س" + (USD_RATE ? " ≈ $" + fmtNum(sdgOf(m) / USD_RATE) : "");
@@ -429,7 +429,7 @@ const DESIGN_PRICES = {
       "عدد الطوابق: " + r.label,
       "مكان الأرض: " + where,
       "رقم التلفون: " + tel,
-      "السعر المعروض: " + money(r.million)].filter(Boolean);
+      "السعر المعروض: " + pair(r.million)].filter(Boolean);
     const url = "https://wa.me/249922390460?text=" + encodeURIComponent(lines.join("\n"));
     if (reopen) reopen.href = url;
     ok.hidden = false;
@@ -441,6 +441,6 @@ const DESIGN_PRICES = {
   run();
 })();
 </script>
-<script src="app.js?v=43259cb67119"></script>
+<script src="app.js?v=e7eaad0c30"></script>
 </body>
 </html>

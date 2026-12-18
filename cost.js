@@ -95,7 +95,7 @@ const COST_RATES = {
 
   let USD_RATE = USD_RATE_DEFAULT;
   const money = n => '<span class="sdg">' + fmt(n) + ' ج.س</span>'
-    + (USD_RATE ? '<span class="usd">≈ $' + fmt(n / USD_RATE) + '</span>' : '');
+    + (USD_RATE ? '<span class="usd"> ≈ $' + fmt(n / USD_RATE) + '</span>' : '');
 
   const out = $('cost-out'), outNum = $('cost-num'), outNote = $('cost-note');
   const pending = $('cost-pending'), hint = $('cost-hint');
@@ -125,7 +125,7 @@ const COST_RATES = {
       const row = COST_RATES.design.rows.find(r => r.floors === sel.value);
       if (!row) { breakLines([]); return show('need', null, 'اختر عدد الطوابق.'); }
       const total = Math.round(parseFloat(row.million) * 1000000);
-      breakLines([['عدد الطوابق', row.label], ['التصميم', fmt(total) + ' ج.س']]);
+      breakLines([['عدد الطوابق', row.label], ['التصميم', money(total)]]);
       return show('total', total, (area > 0 ? 'مساحة الأرض: ' + fmt(area) + ' م² — ' : '') + 'سعر التصميم حسب عدد الطوابق: ' + row.label + '.');
     }
     if (item === 'feasibility') {
@@ -142,7 +142,7 @@ const COST_RATES = {
         : extra === 2 ? 'طابقان إضافيان'
         : extra + ' طوابق إضافية';
       const floorsWord = floors === 1 ? 'طابق أرضي فقط' : floors === 2 ? 'طابقان' : floors + ' طوابق';
-      breakLines([['عدد الطوابق', fmt(total) + ' ج.س', floorsWord]]);
+      breakLines([['عدد الطوابق', money(total), floorsWord]]);
       return show('total', total, 'دراسة الجدوى وحساب الكميات — ' + floorsWord + '، بالجنيه السوداني والدولار. الزيارة الميدانية ' + r.siteVisitArea + ' منفصلة وغير مشمولة في سعر الدراسة.');
     }
     if (item === 'foundations') {
@@ -152,7 +152,7 @@ const COST_RATES = {
       // البند واحد: القاعدة وعمودها القصير بسعر واحد للوحدة، مقروء من اللوحة عند كل حساب.
       apiPrice('foundations', q).then(fs => {
         const total = (Number.isFinite(fs) && fs > 0) ? fs : q * r.perUnit;
-        breakLines([['عدد القواعد', fmt(total) + ' ج.س', fmt(q) + ' قاعدة']]);
+        breakLines([['عدد القواعد', money(total), fmt(q) + ' قاعدة']]);
         show('total', total, 'إجمالي ' + fmt(q) + ' قاعدة، بالجنيه السوداني والدولار.');
       });
       return;
@@ -184,7 +184,7 @@ const COST_RATES = {
       const f = Number(floor) || 0;
       apiPrice('roofs', A, R.api, f).then(sdg => {
         const total = (Number.isFinite(sdg) && sdg > 0) ? sdg : Math.round(A * R.perMetre * (1 + R.floorPct * f / 100));
-        breakLines([['الطابق', floorShort], ['مساحة السقف', fmt(A) + ' م²'], [label, fmt(total) + ' ج.س']]);
+        breakLines([['الطابق', floorShort], ['مساحة السقف', fmt(A) + ' م²'], [label, money(total)]]);
         show('total', total, label + ' — ' + floorLabel + ' — مساحة السقف: ' + fmt(A) + ' م². السعر معتمد من الإدارة الهندسية للمتر المسطح، ويراجع المهندس تفاصيل النوع.');
       });
       return;
@@ -205,7 +205,7 @@ const COST_RATES = {
         const total = (Number.isFinite(oneFloorTotal) && oneFloorTotal > 0)
           ? oneFloorTotal
           : Math.round(q * r.perColumn * (1 + r.floorPct * f / 100));
-        breakLines([['الطابق', floorShort], ['عدد الأعمدة الطويلة', fmt(total) + ' ج.س', fmt(q) + ' عمود']]);
+        breakLines([['الطابق', floorShort], ['عدد الأعمدة الطويلة', money(total), fmt(q) + ' عمود']]);
         show('total', total, 'إجمالي ' + fmt(q) + ' عمود طويل — ' + floorLabel + '، بالجنيه السوداني والدولار.');
       });
       return;
@@ -221,7 +221,7 @@ const COST_RATES = {
         breakLines([]);
         return show('need', null, 'الزيارة خارج ولاية الخرطوم تُسعَّر من المهندس المختص حسب الموقع. سجّل بياناتك وتواصل معه قبل الزيارة.');
       }
-      breakLines([['مكان الزيارة', locLabel], ['الزيارة الميدانية', fmt(r.inside) + ' ج.س']]);
+      breakLines([['مكان الزيارة', locLabel], ['الزيارة الميدانية', money(r.inside)]]);
       return show('total', r.inside, 'زيارة ميدانية ' + r.insideLabel + '، بالجنيه السوداني والدولار.');
     }
     if (item === 'stairs') {
@@ -229,7 +229,7 @@ const COST_RATES = {
       const q = Math.round(num($('c-count')) || 0);
       if (!(q > 0)) { breakLines([]); return show('need', null, 'سجّل عدد السلالم.'); }
       const total = q * r.perStair;
-      breakLines([['عدد السلالم (قلبتين)', fmt(total) + ' ج.س', fmt(q) + ' سلم']]);
+      breakLines([['عدد السلالم (قلبتين)', money(total), fmt(q) + ' سلم']]);
       return show('total', total, 'إجمالي ' + fmt(q) + ' سلم قلبتين، بالجنيه السوداني والدولار.');
     }
     show('pending');

@@ -235,15 +235,16 @@ const PRICE = {
 };
 
 const fmt = n => new Intl.NumberFormat("en-US").format(Math.round(n));
-// سعر الدولار: بيتقرأ من content/site.json. لو مش متسجّل، الأسعار تظهر بالجنيه بس.
-let USD_RATE = null;
+// سعر الدولار: 12,500 هو الافتراضي، وcontent/site.json بيحدّثه لو موجود.
+// كده أي سعر بيفضل يظهر بالجنيه والدولار حتى لو الملف ما حمّلش.
+let USD_RATE = 12500;
 const CUR = n => fmt(n) + " " + PRICE.currency + (USD_RATE ? " ≈ $" + fmt(n / USD_RATE) : "");
 
 // إعدادات الأسعار من اللوحة: سعر المتر للأرضي + زيادة كل دور + سعر الدولار
 function applyPriceConfig(d) {
   if (!d) return;
   const m = d.money && Number(d.money.usdRate);
-  USD_RATE = m > 0 ? m : null;
+  USD_RATE = m > 0 ? m : USD_RATE;
   const c = d.calculator || {};
   const base = Number(c.perM2Base), step = Number(c.perFloorStep);
   if (base > 0) {
