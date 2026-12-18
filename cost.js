@@ -7,18 +7,9 @@
 const USD_RATE_DEFAULT = 12500;
 
 const COST_RATES = {
-  design: {
-    rows: [
-      { floors: '0', label: 'أرضي فقط', million: '3.2' },
-      { floors: '1', label: 'أرضي + 1', million: '3.8' },
-      { floors: '2', label: 'أرضي + 2', million: '5.4' },
-      { floors: '3', label: 'أرضي + 3', million: '6.7' },
-      { floors: '4', label: 'أرضي + 4', million: '7.8' },
-      { floors: '5', label: 'أرضي + 5', million: '8.9' },
-      { floors: '6', label: 'أرضي + 6', million: '10.9' },
-      { floors: '7', label: 'أرضي + 7', million: '11.7' }
-    ]
-  },
+  /* التصميم: الطابق الأرضي 350,000، وكل طابق فوق الأرضي +10% — قاعدة العميل (18/12/2026).
+     الأرقام الثمانية الثابتة القديمة اتشالت، والسعر مخفي عن نص الصفحة. */
+  design: { ground: 350000, perFloorPct: 10 },
   /* دراسة الجدوى وحساب الكميات — بالطابق، كما حدّده العميل (17/12/2026):
      الطابق الأرضي 350,000، وكل طابق إضافي +10% من قيمة الأرضي (35,000)، بحد أقصى 7 طوابق.
      الحساب جمعي لا تراكمي: 350,000 + (عدد الطوابق الإضافية × 35,000).
@@ -44,6 +35,7 @@ const COST_RATES = {
        يخالف الحاسبة. الرقم هنا احتياطي بس لو تعذّر الاتصال باللوحة. */
     api: 'https://abufares-panel.pages.dev/api/price',
     perMetre: 700000,
+    floorPct: 10,          // زيادة كل طابق فوق الأرضي — نفس نسبة اللوحة
     maxArea: 400,
     byType: {
       suspended: '', f0: '', f1: '', f2: '', f3: '', f4: '', f5: '', f6: '', f7: ''
@@ -52,9 +44,12 @@ const COST_RATES = {
   /* الأعمدة الطويلة: 1,800,000 للعمود الواحد، والعميل بيدخل عدد الأعمدة اللي في موقعه
      (17، 18، 20…) بحد أقصى 32. السعر يُقرأ من لوحة الإدارة (kind=cols&v=1).
      العميل لغى خطوة «عدد الأدوار» في 18/12/2026: بند واحد بعدد أعمدة. */
-  longColumns: { perColumn: 1800000, maxColumns: 32 },
+  longColumns: { perColumn: 1800000, floorPct: 10, maxColumns: 32 },
   /* السلم قلبتين: 12,000,000 للسلم الواحد، والعميل بيدخل العدد ويشوف الإجمالي. */
-  stairs: { perStair: 12000000 }
+  stairs: { perStair: 12000000 },
+  /* الزيارة الميدانية: داخل ولاية الخرطوم بسعر معتمد. خارجها ما بنسعّرش —
+     الزيارة بتتسعّر من المهندس المختص حسب الموقع. */
+  visit: { inside: 350000, insideLabel: 'داخل ولاية الخرطوم' }
 };
 
 (function () {
@@ -67,10 +62,11 @@ const COST_RATES = {
 
   const API = COST_RATES.foundations.api;
   const apiCache = new Map();
-  function apiPrice(kind, v, base) {
-    const key = kind + ':' + v;
+  function apiPrice(kind, v, base, floor) {
+    const f = Number.isFinite(floor) ? floor : 0;
+    const key = kind + ':' + v + ':' + f;
     if (apiCache.has(key)) return apiCache.get(key);
-    const pr = fetch((base || API) + '?kind=' + encodeURIComponent(kind) + '&v=' + encodeURIComponent(v), { cache: 'no-store' })
+    const pr = fetch((base || API) + '?kind=' + encodeURIComponent(kind) + '&v=' + encodeURIComponent(v) + '&f=' + encodeURIComponent(f), { cache: 'no-store' })
       .then(r => r.json())
       .then(d => (d && d.ok && Number.isFinite(d.sdg)) ? d.sdg : null)
       .catch(() => null);
@@ -113,11 +109,14 @@ const COST_RATES = {
 
   function compute() {
     if (item === 'design') {
+      const R = COST_RATES.design;
       const sel = $('c-floors'), area = num($('c-area'));
-      const row = COST_RATES.design.rows.find(r => r.floors === sel.value);
-      if (!row) return show('need', null, 'اختر عدد الطوابق.');
-      const total = Math.round(parseFloat(row.million) * 1000000);
-      return show('total', total, (area > 0 ? 'مساحة الأرض: ' + fmt(area) + ' م² — ' : '') + 'سعر التصميم حسب عدد الطوابق: ' + row.label + '.');
+      const n = sel && sel.value !== '' ? Number(sel.value) : null;
+      if (n === null || !Number.isFinite(n)) { breakLines([]); return show('need', null, 'اختر عدد الطوابق.'); }
+      const label = sel.options[sel.selectedIndex].textContent.trim();
+      const total = Math.round(R.ground * (1 + R.perFloorPct * n / 100));
+      breakLines([['عدد الطوابق', label], ['التصميم', fmt(total) + ' ج.س']]);
+      return show('total', total, (area > 0 ? 'مساحة الأرض: ' + fmt(area) + ' م² — ' : '') + 'عدد الطوابق: ' + label + '، بالجنيه السوداني والدولار.');
     }
     if (item === 'feasibility') {
       const r = COST_RATES.feasibility;
@@ -154,6 +153,11 @@ const COST_RATES = {
       const type = sel ? sel.value : '';
       if (!type) { breakLines([]); return show('need', null, 'اختر نوع السقف من القائمة.'); }
       if (!(area > 0)) { breakLines([]); return show('need', null, 'سجّل مساحة السقف بالمتر المسطح.'); }
+      const floorSel = $('c-floor');
+      const floor = floorSel ? floorSel.value : '';
+      if (!floor) { breakLines([]); return show('need', null, 'اختر الطابق.'); }
+      const floorLabel = floorSel.options[floorSel.selectedIndex].textContent.trim();
+      const floorShort = floorLabel.replace(/^الطابق\s+/, '');
       const R = COST_RATES.roofs;
       if (area > R.maxArea) { breakLines([]); return show('need', null, 'أقصى مساحة في الحاسبة ' + fmt(R.maxArea) + ' م². للمساحات الأكبر تواصل مع المهندس المختص.'); }
       const label = sel.options[sel.selectedIndex].textContent.trim();
@@ -167,10 +171,11 @@ const COST_RATES = {
       // المساحة حرّة: أي مساحة من 1 إلى 400 تتحسب على السيرفر بنفس سعر المتر المعتمد،
       // فاللوحة والحاسبة ما بيختلفوش على أي مساحة. ولا سعر متر مكتوب في نص الصفحة.
       const A = Math.round(area);
-      apiPrice('roofs', A, R.api).then(sdg => {
-        const total = (Number.isFinite(sdg) && sdg > 0) ? sdg : A * R.perMetre;
-        breakLines([['مساحة السقف', fmt(A) + ' م²'], [label, fmt(total) + ' ج.س']]);
-        show('total', total, label + ' — مساحة السقف: ' + fmt(A) + ' م². السعر معتمد من الإدارة الهندسية للمتر المسطح، ويراجع المهندس تفاصيل النوع.');
+      const f = Number(floor) || 0;
+      apiPrice('roofs', A, R.api, f).then(sdg => {
+        const total = (Number.isFinite(sdg) && sdg > 0) ? sdg : Math.round(A * R.perMetre * (1 + R.floorPct * f / 100));
+        breakLines([['الطابق', floorShort], ['مساحة السقف', fmt(A) + ' م²'], [label, fmt(total) + ' ج.س']]);
+        show('total', total, label + ' — ' + floorLabel + ' — مساحة السقف: ' + fmt(A) + ' م². السعر معتمد من الإدارة الهندسية للمتر المسطح، ويراجع المهندس تفاصيل النوع.');
       });
       return;
     }
@@ -179,14 +184,35 @@ const COST_RATES = {
       const q = Math.round(num($('c-count')) || 0);
       if (!(q > 0)) { breakLines([]); return show('need', null, 'سجّل عدد الأعمدة الطويلة.'); }
       if (q > r.maxColumns) { breakLines([]); return show('need', null, 'أقصى عدد أعمدة في الحاسبة ' + r.maxColumns + '. للاكتر تواصل مع المهندس المختص.'); }
+      const floorSel = $('c-floor');
+      const floor = floorSel ? floorSel.value : '';
+      if (!floor) { breakLines([]); return show('need', null, 'اختر الطابق.'); }
+      const floorLabel = floorSel.options[floorSel.selectedIndex].textContent.trim();
+      const floorShort = floorLabel.replace(/^الطابق\s+/, '');
       // سعر العمود الواحد من اللوحة عند كل حساب؛ لو تعذّر الاتصال يُستخدم نفس السعر المعتمد
-      apiPrice('cols', 1).then(unit => {
-        const rate = (Number.isFinite(unit) && unit > 0) ? unit : r.perColumn;
-        const total = q * rate;
-        breakLines([['عدد الأعمدة الطويلة', fmt(total) + ' ج.س', fmt(q) + ' عمود']]);
-        show('total', total, 'إجمالي ' + fmt(q) + ' عمود طويل، بالجنيه السوداني والدولار.');
+      const f = Number(floor) || 0;
+      apiPrice('cols', q, undefined, f).then(oneFloorTotal => {
+        const total = (Number.isFinite(oneFloorTotal) && oneFloorTotal > 0)
+          ? oneFloorTotal
+          : Math.round(q * r.perColumn * (1 + r.floorPct * f / 100));
+        breakLines([['الطابق', floorShort], ['عدد الأعمدة الطويلة', fmt(total) + ' ج.س', fmt(q) + ' عمود']]);
+        show('total', total, 'إجمالي ' + fmt(q) + ' عمود طويل — ' + floorLabel + '، بالجنيه السوداني والدولار.');
       });
       return;
+    }
+    if (item === 'visit') {
+      const r = COST_RATES.visit;
+      const sel = $('c-loc');
+      const loc = sel ? sel.value : '';
+      if (!loc) { breakLines([]); return show('need', null, 'اختر مكان الزيارة.'); }
+      const locLabel = sel.options[sel.selectedIndex].textContent.trim();
+      if (loc !== 'khartoum') {
+        // خارج ولاية الخرطوم: ما بنعرضش رقم. الزيارة بتتسعّر من المهندس.
+        breakLines([]);
+        return show('need', null, 'الزيارة خارج ولاية الخرطوم تُسعَّر من المهندس المختص حسب الموقع. سجّل بياناتك وتواصل معه قبل الزيارة.');
+      }
+      breakLines([['مكان الزيارة', locLabel], ['الزيارة الميدانية', fmt(r.inside) + ' ج.س']]);
+      return show('total', r.inside, 'زيارة ميدانية ' + r.insideLabel + '، بالجنيه السوداني والدولار.');
     }
     if (item === 'stairs') {
       const r = COST_RATES.stairs;

@@ -182,7 +182,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <div style="clear:both"></div>
     <p class="dwelcome" style="margin:8px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);border-inline-start:3px solid #c8971f;font-size:13px;line-height:1.65;font-weight:600;opacity:.95">وعليكم السلام، مرحباً بك في موقع شركة أبو فارس الهندسية. اختر البند الذي تريده من القائمة، ونحسب لك التكلفة خطوة بخطوة.</p>
     <a href="index.html" style="font-weight:900">الرئيسية</a>
-    <h4 data-dept-nav>الأقسام</h4><a href="cost-design.html">1. تصميم الخارطة المعمارية والإنشائية</a><a href="cost-feasibility.html">2. دراسة الجدوى وحساب الكميات</a><a href="cost-foundations.html">3. تكلفة القواعد والأعمدة القصيرة</a><a href="cost-roofs.html">4. تكلفة السقف (المعلق والسقف العادي)</a><a href="cost-longcolumns.html">5. الأعمدة الطويلة</a><a href="cost-stairs.html">6. تكلفة السلم (قلبتين)</a>
+    <h4 data-dept-nav>الأقسام</h4><a href="cost-design.html">1. تصميم الخارطة المعمارية والإنشائية</a><a href="cost-feasibility.html">2. دراسة الجدوى وحساب الكميات</a><a href="cost-foundations.html">3. تكلفة القواعد والأعمدة القصيرة</a><a href="cost-roofs.html">4. تكلفة السقف (المعلق والسقف العادي)</a><a href="cost-longcolumns.html">5. الأعمدة الطويلة</a><a href="cost-stairs.html">6. تكلفة السلم (قلبتين)</a><a href="cost-visit.html">7. تكلفة الزيارة الميدانية</a>
     <h4>المراحل</h4><a href="stage-2.html">الهيكل الخرساني</a><a href="stage-3.html">التشطيبات</a><a href="dept-interior.html">الديكورات</a><a href="stage-4.html">التسليم المفتاح</a>
     <h4>المشاريع والمناطق</h4><a href="projects.html">كل المشاريع</a><a href="area-kafouri.html">كافوري</a><a href="area-sharq.html">شرق النيل</a><a href="area-azhari.html">الأزهري</a><a href="area-omdurman.html">أم درمان</a><a href="area-thawrat.html">الثورات</a><a href="area-abusad.html">أبو سعد</a>
     <h4>المعرض</h4><a href="gallery-facades.html">الواجهات</a><a href="gallery-gypsum.html">أعمال الجبس</a><a href="gallery-structural.html">الأعمال الإنشائية</a><a href="gallery-finishes.html">التشطيبات</a>
@@ -234,6 +234,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
     <label for="c-area">مساحة الأرض (م²)</label>
     <input type="number" id="c-area" min="1" step="1" inputmode="numeric" placeholder="مثال: 300">
     <div class="costout" id="cost-out" hidden><span class="costnum" id="cost-num"></span><span class="costnote" id="cost-note"></span></div>
+    <div class="costbreak" id="cost-break" hidden></div>
     <p class="costpending" id="cost-pending" hidden>السعر قيد التأكيد. الإدارة الهندسية لم تثبّت سعر هذا البند بعد، فلا نعرض رقماً غير مؤكد. سجّل بياناتك وأرسلها، وسيتواصل معك المهندس المختص بالتكلفة النهائية.</p>
     <p class="costhint" id="cost-hint" hidden></p>
     <div class="costactions">
@@ -241,7 +242,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <a href="tel:+249922390460">اتصال</a>
       <button class="pdf" type="button" id="cost-pdf">حفظ النتيجة PDF</button>
     </div>
-    <p class="costline">يرجى التواصل مع المهندس المختص لمراجعة تفاصيل التكاليف، ويمكنك حفظ النتيجة كملف PDF وإرسالها له.</p>
+    <p class="costline">حسابات مبدئية لتقدير التكلفة — الأسعار النهائية وتفاصيل المواد يراجعها المهندس المختص. يمكنك حفظ النتيجة كملف PDF وإرسالها له.</p>
   </div>
 </div></section>
 <div class="printonly pfoot" aria-hidden="true">
@@ -271,6 +272,11 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 #cost .costnum .sdg{display:block}
 #cost .costnum .usd{display:block;margin-top:4px;font-size:16px;font-weight:800;color:var(--muted)}
 #cost .costnote{display:block;margin-top:6px;font-size:13px;font-weight:700;color:var(--muted);line-height:1.6}
+#cost .costbreak{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fbfaf7;border:1px solid rgba(12,23,48,.12)}
+#cost .costbreak .brow{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-weight:800;color:var(--ink);padding:4px 0}
+#cost .costbreak .bl{color:var(--muted)}
+#cost .costbreak .bv{white-space:nowrap}
+#cost .costbreak .bl em{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
 #cost .costpending{margin:18px 0 6px;padding:16px;border-radius:14px;background:#fff6e0;
   border:1px dashed rgba(200,151,31,.9);font-weight:800;font-size:14px;line-height:1.7;color:#6b4d06}
 #cost .costhint{margin:14px 0 0;font-weight:700;font-size:14px;color:var(--muted)}
@@ -300,6 +306,9 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   #cost .costnum{color:#0c1730 !important;font-size:20pt}
   #cost .costnum .usd{color:#3a3a3a !important;font-size:10pt}
   #cost .costnote{color:#3a3a3a !important;font-size:9.5pt}
+  #cost .costbreak{background:#fff !important;border:1px solid #b9b09a !important}
+  #cost .costbreak .brow{color:#0c1730 !important;font-size:10pt}
+  #cost .costbreak .bl{color:#3a3a3a !important}
   #cost .costpending{border:1.5px solid #b07c00 !important;background:#fff6e0 !important;color:#5a3d00 !important;font-size:10.5pt}
   #cost .costline{color:#2b2b2b !important;font-size:10pt}
   /* ترويسة الهوية والتذييل */
@@ -349,7 +358,7 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
   <a class="c2" href="https://wa.me/249922390460" aria-label="واتساب" title="واتساب"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.3-.5-.5-.9-1.1-1.2-1.8-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.6.6-.9 1.3-.9 2.1 0 1.2.9 2.4 1 2.6.1.2 1.7 2.7 4.2 3.7 1.5.6 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2z"/></svg></a>
 </div>
 
-<script src="cost.js?v=ec180e8250"></script>
+<script src="cost.js?v=c2be029a39"></script>
 <script src="app.js?v=43259cb67119"></script>
 </body>
 </html>
