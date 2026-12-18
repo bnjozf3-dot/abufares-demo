@@ -7,9 +7,21 @@
 const USD_RATE_DEFAULT = 12500;
 
 const COST_RATES = {
-  /* التصميم: الطابق الأرضي 350,000، وكل طابق فوق الأرضي +10% — قاعدة العميل (18/12/2026).
-     الأرقام الثمانية الثابتة القديمة اتشالت، والسعر مخفي عن نص الصفحة. */
-  design: { ground: 350000, perFloorPct: 10 },
+  /* التصميم: ثمانية أسعار ثابتة حسب عدد الطوابق، كما وردت من العميلة (13/12/2026) بلا تعديل.
+     رجعت زي ما كانت بأمر أحمد (18/12/2026): معادلة الأرضي +10% بتاعة دراسة الجدوى ما بتنفعش
+     للتصميم. والسعر مخفي عن نص الصفحة. */
+  design: {
+    rows: [
+      { floors: '0', label: 'أرضي فقط', million: '3.2' },
+      { floors: '1', label: 'أرضي + 1', million: '3.8' },
+      { floors: '2', label: 'أرضي + 2', million: '5.4' },
+      { floors: '3', label: 'أرضي + 3', million: '6.7' },
+      { floors: '4', label: 'أرضي + 4', million: '7.8' },
+      { floors: '5', label: 'أرضي + 5', million: '8.9' },
+      { floors: '6', label: 'أرضي + 6', million: '10.9' },
+      { floors: '7', label: 'أرضي + 7', million: '11.7' }
+    ]
+  },
   /* دراسة الجدوى وحساب الكميات — بالطابق، كما حدّده العميل (17/12/2026):
      الطابق الأرضي 350,000، وكل طابق إضافي +10% من قيمة الأرضي (35,000)، بحد أقصى 7 طوابق.
      الحساب جمعي لا تراكمي: 350,000 + (عدد الطوابق الإضافية × 35,000).
@@ -109,14 +121,12 @@ const COST_RATES = {
 
   function compute() {
     if (item === 'design') {
-      const R = COST_RATES.design;
       const sel = $('c-floors'), area = num($('c-area'));
-      const n = sel && sel.value !== '' ? Number(sel.value) : null;
-      if (n === null || !Number.isFinite(n)) { breakLines([]); return show('need', null, 'اختر عدد الطوابق.'); }
-      const label = sel.options[sel.selectedIndex].textContent.trim();
-      const total = Math.round(R.ground * (1 + R.perFloorPct * n / 100));
-      breakLines([['عدد الطوابق', label], ['التصميم', fmt(total) + ' ج.س']]);
-      return show('total', total, (area > 0 ? 'مساحة الأرض: ' + fmt(area) + ' م² — ' : '') + 'عدد الطوابق: ' + label + '، بالجنيه السوداني والدولار.');
+      const row = COST_RATES.design.rows.find(r => r.floors === sel.value);
+      if (!row) { breakLines([]); return show('need', null, 'اختر عدد الطوابق.'); }
+      const total = Math.round(parseFloat(row.million) * 1000000);
+      breakLines([['عدد الطوابق', row.label], ['التصميم', fmt(total) + ' ج.س']]);
+      return show('total', total, (area > 0 ? 'مساحة الأرض: ' + fmt(area) + ' م² — ' : '') + 'سعر التصميم حسب عدد الطوابق: ' + row.label + '.');
     }
     if (item === 'feasibility') {
       const r = COST_RATES.feasibility;
