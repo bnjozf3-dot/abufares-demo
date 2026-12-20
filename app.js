@@ -460,3 +460,30 @@ if (window.AF_EN) {
     }
   } catch (e) {}
 })();
+
+/* --- أسعار الصفحة تتحدّث من اللوحة عند الفتح، والرقم الثابت يبقى في HTML للزواحف --- */
+(function () {
+  var els = document.querySelectorAll('[data-plive]');
+  if (!els.length) return;
+  var API = 'https://abufares-panel.pages.dev/api/price';
+  var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
+  var jobs = {};
+  Array.prototype.forEach.call(els, function (el) {
+    var k = el.getAttribute('data-plive');
+    if (k === 'design' || k === 'design-high') {
+      jobs.design = jobs.design || fetch('content/site.json', { cache: 'no-store' }).then(function (r) { return r.json(); });
+      jobs.design.then(function (d) {
+        var rows = (d && d.prices && d.prices.rows) || [];
+        var row = k === 'design' ? rows[0] : rows[rows.length - 1];
+        if (row && row.million) el.textContent = fmt(Math.round(Number(row.million) * 1000000));
+      }).catch(function () {});
+      return;
+    }
+    var q = { foundations: 'kind=foundations&v=1', roofs: 'kind=roofs&v=1&f=0', cols: 'kind=cols&v=1&f=0' }[k];
+    if (!q) return;
+    jobs[k] = jobs[k] || fetch(API + '?' + q).then(function (r) { return r.json(); });
+    jobs[k].then(function (d) {
+      if (d && d.ok && d.sdg) el.textContent = fmt(d.sdg);
+    }).catch(function () {});
+  });
+})();
