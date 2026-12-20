@@ -468,6 +468,23 @@ if (window.AF_EN) {
   var API = 'https://abufares-panel.pages.dev/api/price';
   var fmt = function (n) { return Number(n).toLocaleString('en-US'); };
   var jobs = {};
+  /* نفس الرقم اللي في النص بيتكتب في البيانات المنظمة، عشان الاتنين ما يختلفوش */
+  function setLdPrice(kind, value) {
+    var scripts = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < scripts.length; i++) {
+      var d;
+      try { d = JSON.parse(scripts[i].textContent); } catch (e) { continue; }
+      if (!d || d['@type'] !== 'Service' || !d.offers) continue;
+      if (kind === 'design' || kind === 'design-high') {
+        if (d.offers['@type'] !== 'AggregateOffer') return;
+        if (kind === 'design') d.offers.lowPrice = String(value); else d.offers.highPrice = String(value);
+      } else {
+        d.offers.price = String(value);
+      }
+      scripts[i].textContent = JSON.stringify(d, null, 1);
+      return;
+    }
+  }
   Array.prototype.forEach.call(els, function (el) {
     var k = el.getAttribute('data-plive');
     if (k === 'design' || k === 'design-high') {
@@ -475,15 +492,20 @@ if (window.AF_EN) {
       jobs.design.then(function (d) {
         var rows = (d && d.prices && d.prices.rows) || [];
         var row = k === 'design' ? rows[0] : rows[rows.length - 1];
-        if (row && row.million) el.textContent = fmt(Math.round(Number(row.million) * 1000000));
+        if (row && row.million) {
+          var v = Math.round(Number(row.million) * 1000000);
+          el.textContent = fmt(v);
+          setLdPrice(k, v);
+        }
       }).catch(function () {});
       return;
     }
-    var q = { foundations: 'kind=foundations&v=1', roofs: 'kind=roofs&v=1&f=0', cols: 'kind=cols&v=1&f=0' }[k];
+    var q = { foundations: 'kind=foundations&v=1', roofs: 'kind=roofs&v=1&f=0', cols: 'kind=cols&v=1&f=0',
+              stairs: 'kind=stairs&v=1', visit: 'kind=visit&v=1', feasibility: 'kind=feasibility&v=1' }[k];
     if (!q) return;
     jobs[k] = jobs[k] || fetch(API + '?' + q).then(function (r) { return r.json(); });
     jobs[k].then(function (d) {
-      if (d && d.ok && d.sdg) el.textContent = fmt(d.sdg);
+      if (d && d.ok && d.sdg) { el.textContent = fmt(d.sdg); setLdPrice(k, d.sdg); }
     }).catch(function () {});
   });
 })();

@@ -244,6 +244,16 @@ const COST_RATES = {
     if (v > 0) { USD_RATE = v; compute(); }
   }).catch(() => {});
 
+  /* السلم والزيارة والجدوى: أسعارها بقت في اللوحة زي باقي الحاسبات.
+     بنقرأ سعر الوحدة مرة عند التحميل، ولو ما وصلش، الأرقام الاحتياطية فوق بتشتغل. */
+  Promise.all([apiPrice('stairs', 1), apiPrice('visit', 1), apiPrice('feasibility', 1)]).then(function (vals) {
+    let changed = false;
+    if (Number.isFinite(vals[0]) && vals[0] > 0) { COST_RATES.stairs.perStair = vals[0]; changed = true; }
+    if (Number.isFinite(vals[1]) && vals[1] > 0) { COST_RATES.visit.inside = vals[1]; changed = true; }
+    if (Number.isFinite(vals[2]) && vals[2] > 0) { COST_RATES.feasibility.ground = vals[2]; changed = true; }
+    if (changed) compute();
+  }).catch(function () {});
+
   if (pdfBtn) pdfBtn.addEventListener('click', () => { document.body.classList.add('printing-cost'); window.print(); });
   window.addEventListener('afterprint', () => document.body.classList.remove('printing-cost'));
 })();
