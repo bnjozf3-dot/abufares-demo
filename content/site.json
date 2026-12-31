@@ -741,9 +741,6 @@
     }
   },
   "prices": {
-    "showDiscount": true,
-    "discountPct": 10,
-    "validUntil": "2026-12-17",
     "rows": [
       {
         "floors": 0,

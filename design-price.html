@@ -228,7 +228,6 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
       <span id="dp-exact" style="display:block;font-size:12.5px;font-weight:700;opacity:.85;margin-top:2px"></span>
     </div>
     <p class="note" id="dp-ctx" hidden></p>
-    <p class="estimate-note" id="dp-offer">السعر بعد خصم 10% — الفترة محدودة لغاية 17/12/2026.</p>
     <p class="estimate-note">تقديري: الأسعار تقديرية، والسعر النهائي يُثبَّت بعد مراجعة المخطط.</p>
     <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;font-size:13.5px">أسعار التصميم حسب عدد الطوابق</summary>
       <table class="brk" id="dp-rates"></table>
@@ -299,12 +298,8 @@ h2.t{font-size:clamp(1.45rem,6vw,2.4rem);line-height:1.2;margin:14px 0 8px;font-
 </div>
 <script>
 /* ====== أسعار تصميم الخرط — بيانات العميلة كما وردت (13/12/2026) ======
-   لتوقيف شريط الخصم: بدّل showDiscount إلى false أو عدّل validUntil.
    الأسعار نفسها لا تُعدّل ولا تُقرَّب. */
 const DESIGN_PRICES = {
-  showDiscount: true,
-  discountPct: 10,
-  validUntil: "2026-12-17",
   rows: [
     { floors: 0, label: "أرضي فقط", million: "3.2" },
     { floors: 1, label: "أرضي + 1", million: "3.8" },
@@ -326,12 +321,9 @@ const DESIGN_PRICES = {
   const ctx = $("dp-ctx"), prompt = $("dp-prompt"), summary = $("dp-summary");
   const form = $("dpf"), err = $("dp-err"), ok = $("dp-ok");
   const reopen = ok ? ok.querySelector("[data-wa-reopen]") : null;
-  const offer = $("dp-offer"), rates = $("dp-rates");
+  const rates = $("dp-rates");
   if (!sel || !out) return;
 
-  const today = new Date(); today.setHours(0,0,0,0);
-  const until = new Date(DESIGN_PRICES.validUntil + "T00:00:00");
-  if (offer && (!DESIGN_PRICES.showDiscount || today > until)) offer.hidden = true;
 
   const money = m => m + " مليون ج.س";
   const digits = m => String(Math.round(parseFloat(m) * 1000000)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " ج.س";
